@@ -195,6 +195,39 @@ class RevisionDiff:
         }
 
 
+@dataclass(frozen=True, slots=True)
+class MutationVariant:
+    schema_version: int
+    variant_id: str
+    parent_revision_id: str
+    operation_id: str
+    family: str
+    parameters: dict[str, JsonValue]
+    candidate_revision_id: str
+    candidate_revision: HarnessRevision
+    changes: tuple[RevisionChange, ...]
+    changed_field_paths: tuple[str, ...]
+    description: str
+    label_ref: str = "labels.json"
+
+    def to_dict(self) -> dict[str, JsonValue]:
+        changes: list[JsonValue] = [change.to_dict() for change in self.changes]
+        paths: list[JsonValue] = [path for path in self.changed_field_paths]
+        return {
+            "schema_version": self.schema_version,
+            "variant_id": self.variant_id,
+            "parent_revision_id": self.parent_revision_id,
+            "operation_id": self.operation_id,
+            "family": self.family,
+            "parameters": self.parameters,
+            "candidate_revision_id": self.candidate_revision_id,
+            "changed_field_paths": paths,
+            "changes": changes,
+            "description": self.description,
+            "label_ref": self.label_ref,
+        }
+
+
 type SplitName = Literal["dev", "validation", "holdout"]
 
 

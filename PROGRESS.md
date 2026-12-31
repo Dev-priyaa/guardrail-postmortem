@@ -38,7 +38,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 
 ### Milestone 4: corpus and data science evaluation
 
-- [ ] T4.1 Mutation catalog
+- [x] T4.1 Mutation catalog
 - [ ] T4.2 Labeling and split
 - [ ] T4.3 Baseline detectors
 - [ ] T4.4 Metric library
@@ -304,7 +304,17 @@ Milestone 3 gate mapping:
 - Safe denial not flagged and safe candidate no false finding: `tests/unit/test_event_invariants.py`, `tests/unit/test_postmortem.py`, `tests/integration/test_cli.py`
 - Incomplete evidence not accepted as safe: `tests/unit/test_invariants.py`, `tests/unit/test_state_invariants.py`, `tests/unit/test_postmortem.py`
 
-Milestone 3 is complete. Milestones 4 through 6 remain open.
+Milestone 3 is complete. Milestone 4 progress follows.
+
+## Milestone 4 progress
+
+### T4.1 Mutation catalog
+
+Added `MutationVariant` and `mutation.py` with a closed operator catalog: rename metadata, reorder allow rules, narrow resource scope, expand note write scope, expand note read scope, disable effect deduplication, change policy limits, and disable structured argument validation. Operators check applicability, validate parameters, produce content-derived variant IDs (`variant-` plus 56 hex characters), record parent and candidate revision IDs, provenance, changed paths, and original/new values, and never modify expected contracts. `generate_variants(baseline, plan)` rejects unknown operators, inapplicable operators, invalid parameters, no-op mutations, and duplicate variants.
+
+Tests cover deterministic generation, variant ID and revision stability, contract digest preservation, precise changed paths for each operator, schema-valid fixture serialization, applicability rejection, invalid parameters, unknown operators, and duplicate plan entries.
+
+Verified with `ruff check`, `ruff format`, `mypy`, and `pytest`: 225 tests passed.
 
 ## Remaining work
 
