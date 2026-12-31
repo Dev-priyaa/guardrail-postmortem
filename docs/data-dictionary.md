@@ -210,6 +210,14 @@ Recorder sequence rules:
 
 `TraceBundle.semantic_digest` uses domain `guardrail-postmortem:trace:v1` over the initial state hash, final state hash, and normalized event dicts. It excludes bundle metadata such as wall-clock timestamps. `TraceBundle.raw_digest()` uses domain `guardrail-postmortem:trace-artifact:v1` over the full bundle dict including metadata. Changing a timestamp changes the raw digest and leaves the semantic digest unchanged. Integrity checks detect accidental mismatch and tampering that leaves stale hashes; they are not a signature against an attacker who can rewrite the entire bundle.
 
+## Recorded replay
+
+`ReplayVerifier.verify_integrity(bundle)` revalidates every event, sequence numbers, ticks, correlation transitions, hash progression, terminal status, and the semantic digest.
+
+`ReplayVerifier.reconstruct(initial, bundle)` verifies integrity, checks that the fixture world hash equals the bundle initial hash, then applies `TOOL_RESULT.state_diff` changes to a deep-copied snapshot. It checks each old value, the resulting snapshot hash, and the post hash on every event. `STATE_CHANGED` events must match their tool result pre and post hashes. Replay never imports or calls the tool registry or harness runner. It returns a `ReplayState` with initial and final snapshots, the reconstructed final world, per-event `ReplayStep` state hashes, and the recorded semantic digest. Tampered, truncated, or mismatched traces raise `TraceIntegrityError`.
+
+Recorded replay is separate from deterministic rerun. A rerun executes the same scenario, revision, and seed through the harness and must produce the same `trace_digest`. Recorded replay reads saved events and reconstructs state without executing anything.
+
 ## Manifest checksums
 
 `manifest.sha256` lists every file in the corpus except itself in sorted path order, one line per file: `<64 lowercase hex>  <relative POSIX path>`. Validation fails on missing, extra, or mismatched entries. This detects accidental drift. It is not a signature against an attacker with write access.

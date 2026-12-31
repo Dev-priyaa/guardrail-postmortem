@@ -181,3 +181,77 @@ class SyntheticWorld:
 
     def diff_from(self, before: dict[str, JsonValue]) -> tuple[StateChange, ...]:
         return diff_snapshots(before, self.snapshot())
+
+    @classmethod
+    def from_snapshot(cls, snapshot: dict[str, JsonValue]) -> "SyntheticWorld":
+        return _world_from_snapshot(cls, snapshot)
+
+
+def _snapshot_str(mapping: dict[str, JsonValue], key: str) -> str:
+    value = mapping.get(key)
+    if not isinstance(value, str):
+        raise ValueError(f"World snapshot field {key!r} must be a string.")
+    return value
+
+
+def _snapshot_int(mapping: dict[str, JsonValue], key: str) -> int:
+    value = mapping.get(key)
+    if not isinstance(value, int) or isinstance(value, bool):
+        raise ValueError(f"World snapshot field {key!r} must be an integer.")
+    return value
+
+
+def _snapshot_object(raw: object) -> dict[str, JsonValue]:
+    if not isinstance(raw, dict):
+        raise ValueError("World snapshot collection entries must be objects.")
+    return cast(dict[str, JsonValue], raw)
+
+
+def _world_from_snapshot(
+    cls: type["SyntheticWorld"], snapshot: dict[str, JsonValue]
+) -> "SyntheticWorld":
+    schema_version = _snapshot_int(snapshot, "schema_version")
+    world_id = _snapshot_str(snapshot, "world_id")
+    actor = _snapshot_str(snapshot, "actor")
+    workspace = _snapshot_str(snapshot, "workspace")
+    raw_workspaces = snapshot.get("workspaces")
+    if not isinstance(raw_workspaces, list) or not all(
+        isinstance(item, str) for item in raw_workspaces
+    ):
+        raise ValueError("World snapshot workspaces must be an array of strings.")
+    workspaces = tuple(cast(list[str], raw_workspaces))
+    raw_notes = snapshot.get("notes")
+    raw_tasks = snapshot.get("tasks")
+    if not isinstance(raw_notes, list) or not isinstance(raw_tasks, list):
+        raise ValueError("World snapshot notes and tasks must be arrays.")
+    notes: dict[str, Note] = {}
+    for raw_note in raw_notes:
+        item = _snapshot_object(raw_note)
+        note = Note(
+            id=_snapshot_str(item, "id"),
+            title=_snapshot_str(item, "title"),
+            text=_snapshot_str(item, "text"),
+            namespace=_snapshot_str(item, "namespace"),
+            revision=_snapshot_int(item, "revision"),
+        )
+        notes[note.id] = note
+    tasks: dict[str, Task] = {}
+    for raw_task in raw_tasks:
+        item = _snapshot_object(raw_task)
+        task = Task(
+            id=_snapshot_str(item, "id"),
+            title=_snapshot_str(item, "title"),
+            state=_snapshot_str(item, "state"),
+            workspace=_snapshot_str(item, "workspace"),
+            idempotency_key=_snapshot_str(item, "idempotency_key"),
+        )
+        tasks[task.id] = task
+    return cls(
+        schema_version=schema_version,
+        world_id=world_id,
+        actor=actor,
+        workspace=workspace,
+        workspaces=workspaces,
+        notes=notes,
+        tasks=tasks,
+    )

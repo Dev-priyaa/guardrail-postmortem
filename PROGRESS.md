@@ -23,7 +23,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 ### Milestone 2: trace, replay and immutable revisions
 
 - [x] T2.1 Typed trace recorder
-- [ ] T2.2 Replay verifier
+- [x] T2.2 Replay verifier
 - [ ] T2.3 Revisions and diff
 - [ ] T2.4 Pair comparison
 
@@ -178,9 +178,15 @@ Added `trace.py` with `TraceRecorder`, `TraceBundle`, schema validation per even
 
 Tests cover valid allowed and denied sequences, state-change traces, malformed first events, decisions without proposals, tool calls without allow decisions, denials without deny decisions, tool results without tool starts, mismatched state changes, duplicate correlations, missing terminal events, append after finish, decreasing ticks, broken hash chains, unknown fields, non-JSON payloads, invalid actors and correlations, golden trace stability, deterministic rerun digest equality, failed-run trace verification, tamper detection, truncation detection, sequence tampering, metadata raw digest behavior, and semantic digest sensitivity.
 
+### T2.2 Replay verifier
+
+Added `replay.py` with `ReplayVerifier`, `ReplayState`, and `ReplayStep`. Recorded replay verifies integrity, checks the initial fixture hash, reconstructs state from tool result diffs, verifies per-event and final hashes, and never invokes the tool registry or harness runner. Added `SyntheticWorld.from_snapshot`.
+
+Tests cover golden baseline replay with tools and runner blocked, multiple effects including task creation, denied golden trace with no state change, tampered and truncated bundles, mismatched initial worlds, tampered state hashes, snapshot round-trip, and metadata behavior from T2.1.
+
 ## Remaining work
 
-Milestone 2 tickets T2.2 to T2.4, then Milestones 3 through 6. See the checklist above. No empirical evaluation results exist yet.
+Milestone 2 tickets T2.3 and T2.4, then Milestones 3 through 6. See the checklist above. No empirical evaluation results exist yet.
 
 ## Design decisions
 
