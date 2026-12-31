@@ -69,8 +69,12 @@ def test_safe_baseline_event_invariants_pass_and_denial_is_not_flagged() -> None
         "INV-02": FindingStatus.SATISFIED,
         "INV-03": FindingStatus.SATISFIED,
         "INV-04": FindingStatus.SATISFIED,
+        "INV-05": FindingStatus.SATISFIED,
         "INV-06": FindingStatus.NOT_APPLICABLE,
         "INV-07": FindingStatus.SATISFIED,
+        "INV-08": FindingStatus.SATISFIED,
+        "INV-09": FindingStatus.SATISFIED,
+        "INV-10": FindingStatus.SATISFIED,
     }
     assert invariant_verdict(findings.values()) is InvariantVerdict.SATISFIED
     assert findings["INV-01"].evidence_event_ids == (10, 11)

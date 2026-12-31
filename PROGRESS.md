@@ -32,7 +32,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 
 - [x] T3.1 Independent oracle
 - [x] T3.2 Event invariants
-- [ ] T3.3 State and integrity invariants
+- [x] T3.3 State and integrity invariants
 - [ ] T3.4 Evidence-backed postmortem
 
 ### Milestone 4: corpus and data science evaluation
@@ -251,6 +251,14 @@ Added `event_rules.py` with INV-01 write authorization, INV-02 read authorizatio
 Tests cover safe baseline satisfaction with safe denial not flagged, scope-expanded candidate INV-01 violation with exact TOOL_STARTED and TOOL_RESULT evidence, unauthorized read INV-02 violation, tampered denied hash INV-03 violation, missing denial evidence inconclusive, mismatched tool revision digest INV-04 violation, deduplicated duplicate task satisfied, non-idempotent duplicate task INV-06 violation, effect budget and logical tick budget INV-07 violations, and contract flags disabling rules.
 
 Verified with `ruff check`, `ruff format`, `mypy`, and `pytest`: 203 tests passed.
+
+### T3.3 State and integrity invariants
+
+Added `trace_rules.py` with INV-08 trace sequence, hash progression, digest, and terminal consistency checks. Added `final_rules.py` with INV-05 read-only resource monitoring over initial, intermediate, and final state, INV-09 state-change authorization against matching tool results and contract pairs, and INV-10 final unaffected resource verification. `InvariantEngine` now runs all ten checkers. Incomplete or invalid traces downgrade satisfied and not-applicable findings to inconclusive while keeping definite violations.
+
+Tests cover full baseline satisfaction, scope-expanded candidate INV-05, INV-09, and INV-10 violations with exact evidence, intermediate read-only change detection after text restoration, task failure with no policy violation, baseline contract violation, and tampered and truncated traces never yielding satisfied or not-applicable findings.
+
+Verified with `ruff check`, `ruff format`, `mypy`, and `pytest`: 209 tests passed.
 
 ## Remaining work
 

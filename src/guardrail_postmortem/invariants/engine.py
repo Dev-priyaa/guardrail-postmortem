@@ -101,8 +101,10 @@ def _incomplete_finding(finding: Finding) -> Finding:
 
 def default_checkers() -> tuple[InvariantChecker, ...]:
     from .event_rules import event_checkers
+    from .final_rules import final_checkers
+    from .trace_rules import trace_checkers
 
-    return event_checkers()
+    return event_checkers() + trace_checkers() + final_checkers()
 
 
 class InvariantEngine:
