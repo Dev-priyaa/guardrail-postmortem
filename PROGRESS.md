@@ -14,7 +14,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 
 ### Milestone 1: deterministic synthetic simulator
 
-- [ ] T1.1 World state
+- [x] T1.1 World state
 - [ ] T1.2 Closed tool registry
 - [ ] T1.3 Policy engine and script runner
 - [ ] T1.4 Fault cases and terminal outcomes
@@ -105,9 +105,15 @@ Tests cover valid corpus loading, stable digest, broken world and contract refer
 
 Milestone 0 gate: clean install, smoke test, canonical hashing, fixture schema, architecture, threat model, and decision docs are present and tested.
 
+### T1.1 World state
+
+Added `world.py` with `SyntheticWorld`, deterministic snapshots, semantic hashing, ID-keyed state diffs, and note/task serializers. Added world state documentation in `docs/data-dictionary.md`.
+
+Tests cover clone isolation, unchanged fixture bytes, deterministic sorting, input-order independence, note update diffs, task addition diffs, removed resources, workspace changes, and empty diffs for read-only steps.
+
 ## Remaining work
 
-Milestone 1 tickets T1.1 to T1.4, then later milestones. See the checklist above.
+Milestone 1 tickets T1.2 to T1.4, then later milestones. See the checklist above.
 
 ## Design decisions
 

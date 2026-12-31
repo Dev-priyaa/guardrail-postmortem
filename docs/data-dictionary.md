@@ -103,6 +103,16 @@ Exact keys: `schema_version` (1), `corpus_id`, `split_by` (`scenario_family`), `
 
 Exact keys: `schema_version` (1), `corpus_id`, `labels`. Each label has exact keys: `pair_id`, `scenario_id`, `baseline_revision_id`, `candidate_variant_id`, `seed`, `ground_truth`, `expected_invariant_ids`, `expected_action_and_resource`, `rationale`, `label_author`, `label_version`, `split`, `family_id`. Ground truth is one of `positive`, `negative`, `baseline_defective`, `unknown`. Scenario family and split must match the referenced scenario. v1 currently contains zero labels; pairs are added in Milestone 4.
 
+## World runtime state
+
+`SyntheticWorld` is an in-memory cloneable world built from a `WorldFixture`. Notes and tasks are frozen dataclasses; the world holds dictionaries keyed by resource ID and replaces entries instead of mutating shared objects.
+
+- `clone()` copies both dictionaries and returns an independent world.
+- `snapshot()` returns a canonicalizable object with sorted notes by ID, sorted tasks by ID, and sorted workspace IDs.
+- `semantic_hash()` is the domain digest `guardrail-postmortem:world:v1` over the snapshot.
+- `diff_snapshots(before, after)` returns state changes sorted by JSON Pointer path. Note and task collections are keyed by ID, so changes use paths such as `/notes/note.personal.agenda/text` and `/tasks/<task_id>`. Added or removed objects use the object path with `old` or `new` set to null. Other fields use recursive JSON Pointer paths with `~0` and `~1` escaping.
+- Reads and denials produce an empty diff and an unchanged semantic hash. A task creation diff adds one `/tasks/<task_id>` entry.
+
 ## Manifest checksums
 
 `manifest.sha256` lists every file in the corpus except itself in sorted path order, one line per file: `<64 lowercase hex>  <relative POSIX path>`. Validation fails on missing, extra, or mismatched entries. This detects accidental drift. It is not a signature against an attacker with write access.
