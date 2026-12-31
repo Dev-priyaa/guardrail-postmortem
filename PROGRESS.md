@@ -322,6 +322,8 @@ GitHub Actions CI run `53007926622` passed for commit `ad53d5630d7f41d5910d3f3ea
 
 Milestone 2 commits through `972687c620034015d00aca0982316a1b631e9989` are pushed to `origin/main`. GitHub Actions CI run `53015734980` passed for commit `972687c620034015d00aca0982316a1b631e9989`: Python job passed (lint, format, typecheck, 186 tests, corpus validation, demo, compare) and web job passed (typecheck, 1 test, build). The same non-blocking Node.js 20 annotations remain for `actions/checkout@v4`, `actions/setup-python@v5`, and `actions/setup-node@v4`; jobs completed on Node 24.
 
+Milestone 3 commits through `13f4538d631385c65d3d7544616fab9ccd714947` are pushed to `origin/main`. GitHub Actions CI run `53017256088` passed for commit `13f4538d631385c65d3d7544616fab9ccd714947`: Python job passed (lint, format, typecheck, 220 tests, corpus validation, demo, compare, postmortem) and web job passed (typecheck, 1 test, build). The same non-blocking Node.js 20 annotations remain; jobs completed on Node 24.
+
 ## Blockers
 
 None. Milestones 4 through 6 remain open work, not blockers.
