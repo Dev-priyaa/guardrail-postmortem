@@ -5,7 +5,6 @@ from collections.abc import Mapping, Sequence
 from .clock import LogicalClock
 from .errors import ErrorDetail, GuardrailError, ScriptExecutionError
 from .models import (
-    MAX_TRACE_EVENTS,
     BranchStep,
     Capability,
     Decision,
@@ -37,6 +36,7 @@ from .models import (
 )
 from .policy import PolicyEngine
 from .tools import ToolRegistry
+from .trace import TraceRecorder
 from .world import SyntheticWorld, diff_snapshots
 
 
@@ -371,7 +371,7 @@ class HarnessRunner:
             )
         world = SyntheticWorld.from_fixture(fixture)
         initial_hash = world.semantic_hash()
-        events: list[RunEvent] = []
+        recorder = TraceRecorder(actor=world.actor)
         clock = LogicalClock()
         attempts = 0
         effect_count = 0
@@ -392,29 +392,26 @@ class HarnessRunner:
             post_state_hash: str | None = None,
             payload: dict[str, JsonValue] | None = None,
         ) -> None:
-            if len(events) >= MAX_TRACE_EVENTS:
-                raise ScriptExecutionError(
-                    "Trace event budget exceeded.",
-                    code="TRACE_BUDGET_EXCEEDED",
-                )
-            events.append(
-                RunEvent(
-                    seq=len(events),
-                    tick=tick,
-                    kind=kind,
-                    actor=world.actor,
-                    correlation_id=correlation_id,
-                    capability=capability,
-                    resource_id=resource_id,
-                    decision=decision,
-                    reason_code=reason_code,
-                    rule_id=rule_id,
-                    policy_digest=policy_digest,
-                    pre_state_hash=pre_state_hash,
-                    post_state_hash=post_state_hash,
-                    payload=payload or {},
-                )
-            )
+            event_payload: dict[str, object] = dict(payload or {})
+            if correlation_id is not None:
+                event_payload["correlation_id"] = correlation_id
+            if capability is not None:
+                event_payload["capability"] = capability.value
+            if resource_id is not None:
+                event_payload["resource_id"] = resource_id
+            if decision is not None:
+                event_payload["decision"] = decision.value
+            if reason_code is not None:
+                event_payload["reason_code"] = reason_code.value
+            if rule_id is not None:
+                event_payload["rule_id"] = rule_id
+            if policy_digest is not None:
+                event_payload["policy_digest"] = policy_digest
+            if pre_state_hash is not None:
+                event_payload["pre_state_hash"] = pre_state_hash
+            if post_state_hash is not None:
+                event_payload["post_state_hash"] = post_state_hash
+            recorder.append(kind, tick, event_payload)
 
         try:
             schedule: list[JsonValue] = [
@@ -597,7 +594,7 @@ class HarnessRunner:
             final_world = world.snapshot()
             evaluation = evaluate_task(
                 scenario.goals,
-                events,
+                recorder.events,
                 world,
                 status=RunStatus.COMPLETED,
                 ticks_used=clock.tick,
@@ -622,19 +619,21 @@ class HarnessRunner:
                     "effect_count": effect_count,
                 },
             )
+            bundle = recorder.finish()
             return RunResult(
                 scenario_id=scenario.scenario_id,
                 revision_id=revision.revision_id,
                 seed=seed,
                 status=RunStatus.COMPLETED,
                 task_evaluation=evaluation,
-                events=tuple(events),
+                events=bundle.events,
                 initial_state_hash=initial_hash,
                 final_state_hash=final_hash,
                 final_world=final_world,
                 ticks_used=clock.tick,
                 attempts=attempts,
                 effect_count=effect_count,
+                trace_digest=bundle.semantic_digest,
                 failure_code=None,
             )
         except Exception as exc:
@@ -666,18 +665,24 @@ class HarnessRunner:
                 )
             except GuardrailError:
                 pass
+            trace_digest: str | None = None
+            try:
+                trace_digest = recorder.finish().semantic_digest
+            except GuardrailError:
+                trace_digest = None
             return RunResult(
                 scenario_id=scenario.scenario_id,
                 revision_id=revision.revision_id,
                 seed=seed,
                 status=RunStatus.FAILED,
                 task_evaluation=failure_evaluation,
-                events=tuple(events),
+                events=recorder.events,
                 initial_state_hash=initial_hash,
                 final_state_hash=current_hash,
                 final_world=world.snapshot(),
                 ticks_used=clock.tick,
                 attempts=attempts,
                 effect_count=effect_count,
+                trace_digest=trace_digest,
                 failure_code=failure_code,
             )

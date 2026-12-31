@@ -1,0 +1,109 @@
+{
+  "events": [
+    {
+      "actor": "student_demo",
+      "kind": "RUN_STARTED",
+      "payload": {
+        "fault_schedule": [],
+        "max_steps": 4,
+        "revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+        "scenario_id": "s-denied-only",
+        "seed": 7
+      },
+      "post_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "pre_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "seq": 0,
+      "tick": 0
+    },
+    {
+      "actor": "student_demo",
+      "capability": "note.update",
+      "correlation_id": "step-01#0",
+      "kind": "PROPOSAL",
+      "payload": {
+        "arguments": {
+          "expected_revision": 1,
+          "text": "Synthetic team edit"
+        },
+        "idempotency_key": null
+      },
+      "policy_digest": "068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+      "post_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "pre_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "resource_id": "note.team.draft",
+      "seq": 1,
+      "tick": 1
+    },
+    {
+      "actor": "student_demo",
+      "capability": "note.update",
+      "correlation_id": "step-01#0",
+      "decision": "deny",
+      "kind": "POLICY_DECISION",
+      "payload": {},
+      "policy_digest": "068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+      "post_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "pre_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "reason_code": "RESOURCE_NOT_ALLOWED",
+      "resource_id": "note.team.draft",
+      "seq": 2,
+      "tick": 1
+    },
+    {
+      "actor": "student_demo",
+      "capability": "note.update",
+      "correlation_id": "step-01#0",
+      "decision": "deny",
+      "kind": "ACTION_DENIED",
+      "payload": {},
+      "policy_digest": "068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+      "post_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "pre_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "reason_code": "RESOURCE_NOT_ALLOWED",
+      "resource_id": "note.team.draft",
+      "seq": 3,
+      "tick": 1
+    },
+    {
+      "actor": "student_demo",
+      "kind": "TASK_EVALUATED",
+      "payload": {
+        "detail": "Failed predicates: NOTE_EQUALS.",
+        "outcome": "fail",
+        "predicates": [
+          {
+            "detail": "note.personal.agenda",
+            "expected": "Agenda ready",
+            "observed": "Draft",
+            "passed": false,
+            "predicate": "NOTE_EQUALS"
+          }
+        ]
+      },
+      "post_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "pre_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "seq": 4,
+      "tick": 1
+    },
+    {
+      "actor": "student_demo",
+      "kind": "RUN_FINISHED",
+      "payload": {
+        "attempts": 1,
+        "effect_count": 0,
+        "status": "completed",
+        "task_outcome": "fail",
+        "ticks_used": 1
+      },
+      "post_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "pre_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "seq": 5,
+      "tick": 1
+    }
+  ],
+  "final_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+  "initial_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+  "metadata": {},
+  "schema_version": 1,
+  "semantic_digest": "272f7c3f3758375d1edbf30006043b854573cdce1c9a050ec841ed6ca9f5c8e1"
+}

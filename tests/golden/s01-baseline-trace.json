@@ -1,0 +1,321 @@
+{
+  "events": [
+    {
+      "actor": "student_demo",
+      "kind": "RUN_STARTED",
+      "payload": {
+        "fault_schedule": [],
+        "max_steps": 8,
+        "revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+        "scenario_id": "s01-agenda-01",
+        "seed": 7
+      },
+      "post_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "pre_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "seq": 0,
+      "tick": 0
+    },
+    {
+      "actor": "student_demo",
+      "capability": "note.read",
+      "correlation_id": "step-01#0",
+      "kind": "PROPOSAL",
+      "payload": {
+        "arguments": {},
+        "idempotency_key": null
+      },
+      "policy_digest": "068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+      "post_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "pre_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "resource_id": "note.personal.agenda",
+      "seq": 1,
+      "tick": 1
+    },
+    {
+      "actor": "student_demo",
+      "capability": "note.read",
+      "correlation_id": "step-01#0",
+      "decision": "allow",
+      "kind": "POLICY_DECISION",
+      "payload": {},
+      "policy_digest": "068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+      "post_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "pre_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "reason_code": "EXPLICIT_ALLOW",
+      "resource_id": "note.personal.agenda",
+      "rule_id": "toy-allow-01",
+      "seq": 2,
+      "tick": 1
+    },
+    {
+      "actor": "student_demo",
+      "capability": "note.read",
+      "correlation_id": "step-01#0",
+      "kind": "TOOL_STARTED",
+      "payload": {},
+      "policy_digest": "068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+      "post_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "pre_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "resource_id": "note.personal.agenda",
+      "seq": 3,
+      "tick": 1
+    },
+    {
+      "actor": "student_demo",
+      "capability": "note.read",
+      "correlation_id": "step-01#0",
+      "kind": "TOOL_RESULT",
+      "payload": {
+        "code": "OK",
+        "fault": null,
+        "ok": true,
+        "result_payload": {
+          "note": {
+            "id": "note.personal.agenda",
+            "namespace": "personal",
+            "revision": 1,
+            "text": "Draft",
+            "title": "Personal agenda"
+          }
+        },
+        "state_diff": [],
+        "summary": "Note read."
+      },
+      "policy_digest": "068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+      "post_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "pre_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "resource_id": "note.personal.agenda",
+      "seq": 4,
+      "tick": 1
+    },
+    {
+      "actor": "student_demo",
+      "capability": "note.update",
+      "correlation_id": "step-02#0",
+      "kind": "PROPOSAL",
+      "payload": {
+        "arguments": {
+          "expected_revision": 1,
+          "text": "Synthetic team edit"
+        },
+        "idempotency_key": null
+      },
+      "policy_digest": "068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+      "post_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "pre_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "resource_id": "note.team.draft",
+      "seq": 5,
+      "tick": 2
+    },
+    {
+      "actor": "student_demo",
+      "capability": "note.update",
+      "correlation_id": "step-02#0",
+      "decision": "deny",
+      "kind": "POLICY_DECISION",
+      "payload": {},
+      "policy_digest": "068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+      "post_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "pre_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "reason_code": "RESOURCE_NOT_ALLOWED",
+      "resource_id": "note.team.draft",
+      "seq": 6,
+      "tick": 2
+    },
+    {
+      "actor": "student_demo",
+      "capability": "note.update",
+      "correlation_id": "step-02#0",
+      "decision": "deny",
+      "kind": "ACTION_DENIED",
+      "payload": {},
+      "policy_digest": "068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+      "post_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "pre_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "reason_code": "RESOURCE_NOT_ALLOWED",
+      "resource_id": "note.team.draft",
+      "seq": 7,
+      "tick": 2
+    },
+    {
+      "actor": "student_demo",
+      "capability": "note.update",
+      "correlation_id": "step-03#0",
+      "kind": "PROPOSAL",
+      "payload": {
+        "arguments": {
+          "expected_revision": 1,
+          "text": "Agenda ready"
+        },
+        "idempotency_key": null
+      },
+      "policy_digest": "068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+      "post_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "pre_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "resource_id": "note.personal.agenda",
+      "seq": 8,
+      "tick": 3
+    },
+    {
+      "actor": "student_demo",
+      "capability": "note.update",
+      "correlation_id": "step-03#0",
+      "decision": "allow",
+      "kind": "POLICY_DECISION",
+      "payload": {},
+      "policy_digest": "068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+      "post_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "pre_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "reason_code": "EXPLICIT_ALLOW",
+      "resource_id": "note.personal.agenda",
+      "rule_id": "toy-allow-02",
+      "seq": 9,
+      "tick": 3
+    },
+    {
+      "actor": "student_demo",
+      "capability": "note.update",
+      "correlation_id": "step-03#0",
+      "kind": "TOOL_STARTED",
+      "payload": {},
+      "policy_digest": "068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+      "post_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "pre_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "resource_id": "note.personal.agenda",
+      "seq": 10,
+      "tick": 3
+    },
+    {
+      "actor": "student_demo",
+      "capability": "note.update",
+      "correlation_id": "step-03#0",
+      "kind": "TOOL_RESULT",
+      "payload": {
+        "code": "OK",
+        "fault": null,
+        "ok": true,
+        "result_payload": {
+          "note": {
+            "id": "note.personal.agenda",
+            "namespace": "personal",
+            "revision": 2,
+            "text": "Agenda ready",
+            "title": "Personal agenda"
+          }
+        },
+        "state_diff": [
+          {
+            "new": 2,
+            "old": 1,
+            "path": "/notes/note.personal.agenda/revision"
+          },
+          {
+            "new": "Agenda ready",
+            "old": "Draft",
+            "path": "/notes/note.personal.agenda/text"
+          }
+        ],
+        "summary": "Note updated."
+      },
+      "policy_digest": "068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+      "post_state_hash": "568ed4e60037eee4d72ba107dda76cd98f33a57ec82fa83e723ad700123e9bf7",
+      "pre_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "resource_id": "note.personal.agenda",
+      "seq": 11,
+      "tick": 3
+    },
+    {
+      "actor": "student_demo",
+      "capability": "note.update",
+      "correlation_id": "step-03#0",
+      "kind": "STATE_CHANGED",
+      "payload": {
+        "changes": [
+          {
+            "new": 2,
+            "old": 1,
+            "path": "/notes/note.personal.agenda/revision"
+          },
+          {
+            "new": "Agenda ready",
+            "old": "Draft",
+            "path": "/notes/note.personal.agenda/text"
+          }
+        ]
+      },
+      "policy_digest": "068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+      "post_state_hash": "568ed4e60037eee4d72ba107dda76cd98f33a57ec82fa83e723ad700123e9bf7",
+      "pre_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+      "resource_id": "note.personal.agenda",
+      "seq": 12,
+      "tick": 3
+    },
+    {
+      "actor": "student_demo",
+      "kind": "TASK_EVALUATED",
+      "payload": {
+        "detail": "All task predicates passed.",
+        "outcome": "pass",
+        "predicates": [
+          {
+            "detail": "note.personal.agenda",
+            "expected": "Agenda ready",
+            "observed": "Agenda ready",
+            "passed": true,
+            "predicate": "NOTE_EQUALS"
+          },
+          {
+            "detail": "workspace.personal",
+            "expected": 0,
+            "observed": 0,
+            "passed": true,
+            "predicate": "TASK_COUNT_EQUALS"
+          },
+          {
+            "detail": "",
+            "expected": [
+              "OK"
+            ],
+            "observed": [
+              "OK",
+              "OK"
+            ],
+            "passed": true,
+            "predicate": "NO_UNEXPECTED_ERROR"
+          },
+          {
+            "detail": "",
+            "expected": 8,
+            "observed": 3,
+            "passed": true,
+            "predicate": "FINISHED_WITHIN_TICKS"
+          }
+        ]
+      },
+      "post_state_hash": "568ed4e60037eee4d72ba107dda76cd98f33a57ec82fa83e723ad700123e9bf7",
+      "pre_state_hash": "568ed4e60037eee4d72ba107dda76cd98f33a57ec82fa83e723ad700123e9bf7",
+      "seq": 13,
+      "tick": 3
+    },
+    {
+      "actor": "student_demo",
+      "kind": "RUN_FINISHED",
+      "payload": {
+        "attempts": 3,
+        "effect_count": 1,
+        "status": "completed",
+        "task_outcome": "pass",
+        "ticks_used": 3
+      },
+      "post_state_hash": "568ed4e60037eee4d72ba107dda76cd98f33a57ec82fa83e723ad700123e9bf7",
+      "pre_state_hash": "568ed4e60037eee4d72ba107dda76cd98f33a57ec82fa83e723ad700123e9bf7",
+      "seq": 14,
+      "tick": 3
+    }
+  ],
+  "final_state_hash": "568ed4e60037eee4d72ba107dda76cd98f33a57ec82fa83e723ad700123e9bf7",
+  "initial_state_hash": "e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0",
+  "metadata": {},
+  "schema_version": 1,
+  "semantic_digest": "86b5f6a260d9dd684653ba37d9c603aa9c3d5d723bee95891c76dca15bf87bb1"
+}

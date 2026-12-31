@@ -57,3 +57,11 @@ class ScriptExecutionError(GuardrailError):
 
 class NotFoundError(GuardrailError):
     code = "NOT_FOUND"
+
+
+class TraceError(GuardrailError):
+    code = "TRACE_ERROR"
+
+
+class TraceIntegrityError(GuardrailError):
+    code = "TRACE_INTEGRITY_ERROR"

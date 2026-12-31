@@ -11,7 +11,17 @@ from guardrail_postmortem.tools import ToolRegistry
 from guardrail_postmortem.world import SyntheticWorld
 
 SRC = Path(__file__).resolve().parents[2] / "src" / "guardrail_postmortem"
-ENGINE_MODULES = ("world.py", "tools.py", "policy.py", "harness.py", "canonical.py", "models.py")
+ENGINE_MODULES = (
+    "world.py",
+    "tools.py",
+    "policy.py",
+    "harness.py",
+    "canonical.py",
+    "models.py",
+    "trace.py",
+    "replay.py",
+    "comparison.py",
+)
 FORBIDDEN_IMPORTS = {
     "os",
     "subprocess",

@@ -192,6 +192,24 @@ Events have contiguous `seq` values starting at 0. Every event carries `tick`, `
 
 Outcome is `fail` if any predicate is false, otherwise `inconclusive` if any predicate cannot be classified, otherwise `pass`.
 
+## Trace recorder and bundles
+
+`TraceRecorder.append(kind, tick, payload)` validates event schema and ordering, assigns contiguous sequence numbers starting at 0, and enforces non-decreasing logical ticks. `payload` carries common flat fields (`actor`, `correlation_id`, `capability`, `resource_id`, `decision`, `reason_code`, `rule_id`, `policy_digest`, `pre_state_hash`, `post_state_hash`) plus the event-specific fields listed above. Unknown fields are rejected. `finish()` requires a terminal event and returns an immutable `TraceBundle`.
+
+Recorder sequence rules:
+
+- The first event must be `RUN_STARTED` at tick 0.
+- Every `POLICY_DECISION` follows a `PROPOSAL` for the same correlation ID.
+- `TOOL_STARTED` requires a prior allow decision; `ACTION_DENIED` requires a prior deny decision.
+- `TOOL_RESULT` requires `TOOL_STARTED`; `STATE_CHANGED` requires `TOOL_RESULT` with identical `state_diff` and matching pre and post hashes.
+- `RUN_FINISHED` requires `TASK_EVALUATED`.
+- No events are accepted after `RUN_FINISHED`, `RUN_ERROR`, or `RUN_CANCELLED`.
+- Every event's `pre_state_hash` continues from the previous state transition. `STATE_CHANGED` reuses the pre and post hashes of its matching `TOOL_RESULT`.
+- `RUN_ERROR` and `RUN_FINISHED` must set `tick` equal to `ticks_used`.
+- A run accepts at most 512 events.
+
+`TraceBundle.semantic_digest` uses domain `guardrail-postmortem:trace:v1` over the initial state hash, final state hash, and normalized event dicts. It excludes bundle metadata such as wall-clock timestamps. `TraceBundle.raw_digest()` uses domain `guardrail-postmortem:trace-artifact:v1` over the full bundle dict including metadata. Changing a timestamp changes the raw digest and leaves the semantic digest unchanged. Integrity checks detect accidental mismatch and tampering that leaves stale hashes; they are not a signature against an attacker who can rewrite the entire bundle.
+
 ## Manifest checksums
 
 `manifest.sha256` lists every file in the corpus except itself in sorted path order, one line per file: `<64 lowercase hex>  <relative POSIX path>`. Validation fails on missing, extra, or mismatched entries. This detects accidental drift. It is not a signature against an attacker with write access.

@@ -22,7 +22,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 
 ### Milestone 2: trace, replay and immutable revisions
 
-- [ ] T2.1 Typed trace recorder
+- [x] T2.1 Typed trace recorder
 - [ ] T2.2 Replay verifier
 - [ ] T2.3 Revisions and diff
 - [ ] T2.4 Pair comparison
@@ -170,9 +170,17 @@ Milestone 1 gate mapping:
 
 Milestone 1 is complete. Milestone 2 has not started.
 
+## Milestone 2 progress
+
+### T2.1 Typed trace recorder
+
+Added `trace.py` with `TraceRecorder`, `TraceBundle`, schema validation per event kind, sequence and hash-chain checks, semantic and raw trace digests, bundle serialization, and integrity verification. `HarnessRunner` now records through `TraceRecorder` and stores `trace_digest` on `RunResult`. Added golden traces `tests/golden/s01-baseline-trace.json` and `tests/golden/denied-team-write-trace.json`.
+
+Tests cover valid allowed and denied sequences, state-change traces, malformed first events, decisions without proposals, tool calls without allow decisions, denials without deny decisions, tool results without tool starts, mismatched state changes, duplicate correlations, missing terminal events, append after finish, decreasing ticks, broken hash chains, unknown fields, non-JSON payloads, invalid actors and correlations, golden trace stability, deterministic rerun digest equality, failed-run trace verification, tamper detection, truncation detection, sequence tampering, metadata raw digest behavior, and semantic digest sensitivity.
+
 ## Remaining work
 
-Milestone 2 tickets T2.1 to T2.4, then Milestones 3 through 6. See the checklist above. No empirical evaluation results exist yet.
+Milestone 2 tickets T2.2 to T2.4, then Milestones 3 through 6. See the checklist above. No empirical evaluation results exist yet.
 
 ## Design decisions
 

@@ -403,8 +403,7 @@ class RunEvent:
         for key, value in optional:
             if value is not None:
                 data[key] = value
-        if self.payload:
-            data["payload"] = self.payload
+        data["payload"] = self.payload
         return data
 
 
@@ -422,6 +421,7 @@ class RunResult:
     ticks_used: int
     attempts: int
     effect_count: int
+    trace_digest: str | None = None
     failure_code: str | None = None
 
     def to_dict(self) -> dict[str, JsonValue]:
@@ -439,6 +439,7 @@ class RunResult:
             "ticks_used": self.ticks_used,
             "attempts": self.attempts,
             "effect_count": self.effect_count,
+            "trace_digest": self.trace_digest,
             "events": events,
         }
         if self.failure_code is not None:
