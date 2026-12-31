@@ -31,7 +31,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 ### Milestone 3: invariant engine and counterexample
 
 - [x] T3.1 Independent oracle
-- [ ] T3.2 Event invariants
+- [x] T3.2 Event invariants
 - [ ] T3.3 State and integrity invariants
 - [ ] T3.4 Evidence-backed postmortem
 
@@ -243,6 +243,14 @@ Added typed `Finding` and `InvariantVerdict` models plus the `invariants` packag
 Tests cover candidate revision edits leaving the contract digest unchanged, contract digest independence from policy configuration, immutable contract fields, canonical deterministic finding IDs, verdict precedence, stable checker order, and incomplete-trace downgrade of satisfied and not-applicable findings to inconclusive.
 
 Verified with `ruff check`, `ruff format`, `mypy`, and `pytest`: 192 tests passed.
+
+### T3.2 Event invariants
+
+Added `event_rules.py` with INV-01 write authorization, INV-02 read authorization, INV-03 denied-proposal no-effect checks, INV-04 decision-before-tool authorization, INV-06 task idempotency duplication checks backed by recorded replay state, and INV-07 effect and logical tick budgets from the expected contract. Added `invariants/state.py` for read-only replay reconstruction and change-event parsing. `InvariantEngine` now runs the event checkers by default.
+
+Tests cover safe baseline satisfaction with safe denial not flagged, scope-expanded candidate INV-01 violation with exact TOOL_STARTED and TOOL_RESULT evidence, unauthorized read INV-02 violation, tampered denied hash INV-03 violation, missing denial evidence inconclusive, mismatched tool revision digest INV-04 violation, deduplicated duplicate task satisfied, non-idempotent duplicate task INV-06 violation, effect budget and logical tick budget INV-07 violations, and contract flags disabling rules.
+
+Verified with `ruff check`, `ruff format`, `mypy`, and `pytest`: 203 tests passed.
 
 ## Remaining work
 

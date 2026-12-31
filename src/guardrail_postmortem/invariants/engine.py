@@ -100,7 +100,9 @@ def _incomplete_finding(finding: Finding) -> Finding:
 
 
 def default_checkers() -> tuple[InvariantChecker, ...]:
-    return ()
+    from .event_rules import event_checkers
+
+    return event_checkers()
 
 
 class InvariantEngine:
