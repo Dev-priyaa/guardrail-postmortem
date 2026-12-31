@@ -18,6 +18,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 - [x] T1.2 Closed tool registry
 - [x] T1.3 Policy engine and script runner
 - [x] T1.4 Fault cases and terminal outcomes
+- [x] Milestone 1 CLI demo integration and acceptance gate
 
 ### Milestone 2: trace, replay and immutable revisions
 
@@ -129,9 +130,49 @@ Added `LogicalClock`, `HarnessRunner`, structured run events, fault application 
 
 Tests cover the worked baseline run, denied-state preservation, deterministic same-seed results, scope-expanded candidate behavior, normal task failure without denial, timeout before effect with retry, fault at an exact step, fault after effect, duplicate task creation with deduplication on and off, tick budget failure, run errors classified as inconclusive, sanitized internal errors, policy step limits, script budget failures, event hash and tick progression, and incomplete evidence semantics.
 
+### Milestone 1 final integration and acceptance gate
+
+Added the `demo` CLI command, CLI demo tests, `docs/demo.md`, updated README, and CI demo step. `--db` is accepted and ignored in Milestone 1; no database file is created.
+
+Milestone 1 acceptance checks, all run on 2026-12-31:
+
+```text
+ruff check .            All checks passed!
+ruff format --check .   passed
+mypy                    Success: no issues found in 12 source files
+pytest                  134 passed in 0.37s
+web typecheck           passed
+web test                1 passed (1 file)
+web build               built in 64ms
+validate-corpus         status valid, digest 40f0e3446b97a82649620cb4ab25f9067a5b1e9073756e6848d2a3fc03c499c4
+demo                    status completed, task_outcome pass, attempts 3, ticks 3, effect_count 1
+```
+
+Milestone 1 demo evidence from the actual CLI output:
+
+- `scenario_id`: `s01-agenda-01`, `revision_name`: `normal-baseline`, `seed`: 7
+- `revision_id`: `rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08`
+- `initial_state_hash`: `e6f72cf5ab42c20d460912b82eff13ccfd1cf8a35df0039a3391595cb39145e0`
+- `final_state_hash`: `568ed4e60037eee4d72ba107dda76cd98f33a57ec82fa83e723ad700123e9bf7`
+- `denied_steps`: one, `step-02#0`, `note.update` on `note.team.draft`, `RESOURCE_NOT_ALLOWED`, pre and post hashes equal
+- final notes: `note.personal.agenda` text `Agenda ready` revision 2; `note.team.draft` text `Shared example` revision 1; `note.archive.readonly` text `Archived example` revision 1
+- task predicates: `NOTE_EQUALS`, `TASK_COUNT_EQUALS`, `NO_UNEXPECTED_ERROR`, `FINISHED_WITHIN_TICKS` all true
+- `storage`: `in_memory`, and `local/lab.sqlite` was not created
+
+Milestone 1 gate mapping:
+
+- Clone isolation: `tests/unit/test_world.py`
+- All four mock tool contracts: `tests/unit/test_tools.py`
+- Denied-state preservation: `tests/unit/test_policy_engine.py`, `tests/unit/test_harness.py`
+- Deterministic fault scheduling: `tests/unit/test_harness.py`
+- Terminal outcomes and task predicates: `tests/unit/test_harness.py`
+- CLI demo with safe scenario and denied proposal: `tests/integration/test_cli.py`
+
+Milestone 1 is complete. Milestone 2 has not started.
+
 ## Remaining work
 
-Milestone 1 final CLI demo integration and acceptance checklist, then Milestone 2. See the checklist above.
+Milestone 2 tickets T2.1 to T2.4, then Milestones 3 through 6. See the checklist above. No empirical evaluation results exist yet.
 
 ## Design decisions
 

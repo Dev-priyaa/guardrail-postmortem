@@ -29,6 +29,8 @@ jobs:
         run: pytest
       - name: Validate frozen fixture corpus
         run: python -m guardrail_postmortem.cli validate-corpus --corpus fixtures/v1
+      - name: Run synthetic demo
+        run: python -m guardrail_postmortem.cli demo --db local/lab.sqlite > /dev/null
 
   web:
     runs-on: ubuntu-latest

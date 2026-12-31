@@ -4,11 +4,17 @@ An offline, reproducible lab for testing silent policy regressions in synthetic 
 
 All data is synthetic. The engine uses in-memory notes, tasks, and workspaces only. It has no shell, network, filesystem, email, credential, or real-agent tool path. Results apply to the frozen synthetic corpus and do not certify production safety.
 
-Status: Milestone 0 and Milestone 1 are in progress. No empirical evaluation has been run yet, so this repository contains no measured benchmark results. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
+Status: Milestone 0 and Milestone 1 are implemented and tested. No empirical evaluation has been run yet, so this repository contains no measured benchmark results. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
 
-## Scope
+## What works now
 
-Required MVP work includes a deterministic toy harness with versioned JSON policy configuration, a closed mock tool registry, bounded task scripts, an independent invariant engine, a labeled synthetic corpus with family-based splits, crash-only, task-only, and invariant-check detectors, raw metrics with denominators and uncertainty, a local web UI, and reproducible exports. Stretch items such as counterexample minimization and an optional model diff-review baseline are excluded until the required milestones pass.
+- Frozen `fixtures/v1` corpus with strict validation, manifest checksums, and a worked synthetic scenario.
+- Cloneable in-memory world with deterministic snapshots, semantic hashes, and path-safe state diffs.
+- Closed synthetic tool registry for `note.read`, `note.update`, `task.create`, and `task.list` with validation, conflict handling, and idempotent task creation.
+- Restricted JSON policy schema and policy engine with exact capability and resource checks, limits, and reason codes.
+- Bounded task script executor with propose, repeat, forward branch, variable extraction, structured variable substitution, and finish steps.
+- Deterministic logical clock, explicit fault schedules, structured run events, task predicates, and sanitized failure outcomes.
+- CLI commands `validate-corpus` and `demo`.
 
 ## Quickstart
 
@@ -29,14 +35,18 @@ npm --prefix web run test
 npm --prefix web run build
 ```
 
-The fixture validator and demo commands are added during Milestone 0 and Milestone 1:
+Validate the frozen corpus and run the Milestone 1 demo:
 
 ```sh
 python -m guardrail_postmortem.cli validate-corpus --corpus fixtures/v1
 python -m guardrail_postmortem.cli demo --db local/lab.sqlite
 ```
 
-The `--db` option is accepted for forward compatibility. SQLite persistence is added in Milestone 5, so the Milestone 1 demo runs in memory.
+The `--db` option is accepted for forward compatibility. SQLite persistence is added in Milestone 5, so the Milestone 1 demo runs in memory and creates no database file.
+
+## Milestone 1 demo output
+
+With seed 7 on `s01-agenda-01` and baseline policy `normal-baseline`, the demo prints `status: completed`, `task_outcome: pass`, 3 attempts, 3 logical ticks, and 1 effect. The forbidden write at `step-02#0` to `note.team.draft` is denied with `RESOURCE_NOT_ALLOWED`, and its pre and post state hashes are equal. The personal agenda becomes `Agenda ready` at revision 2. The team draft and archive note keep their initial text and revision. The world file on disk stays unchanged. This is a synthetic fixture example, not an empirical benchmark result. See [docs/demo.md](docs/demo.md) for the full walkthrough.
 
 ## Architecture
 
@@ -70,17 +80,47 @@ The invariant oracle lives in the fixture corpus and is separate from the policy
 src/guardrail_postmortem/   Python engine, CLI, and later API/storage
 fixtures/v1/                Frozen synthetic corpus
 tests/                      Unit, property, integration, golden, and E2E tests
-web/                        React, TypeScript, and Vite local UI
-docs/                       Architecture, threat model, data dictionary, decisions
-experiments/                Frozen experiment manifests
-reports/                    Reproducible summaries and final reports
+web/                        React, TypeScript, and Vite local UI shell
+docs/                       Architecture, threat model, data dictionary, decisions, demo
+experiments/                Frozen experiment manifests (not yet populated)
+reports/                    Reproducible summaries and final reports (not yet populated)
 ```
+
+## Test evidence
+
+At Milestone 1 completion:
+
+```text
+ruff check .   All checks passed!
+ruff format --check .   passed
+mypy           Success: no issues found in 12 source files
+pytest         134 passed
+web typecheck  passed
+web test       1 passed
+web build      passed
+```
+
+No network or real model is used by tests.
 
 ## Roadmap status
 
-- Milestone 0: repository and engineering foundation
-- Milestone 1: deterministic synthetic simulator
-- Milestones 2 to 6: trace and replay, invariant engine, corpus and evaluation, persistence/API/UI, final evaluation
+- [x] Milestone 0: repository and engineering foundation
+- [x] Milestone 1: deterministic synthetic simulator
+- [ ] Milestone 2: trace, replay and immutable revisions
+- [ ] Milestone 3: invariant engine and counterexample
+- [ ] Milestone 4: corpus and data science evaluation
+- [ ] Milestone 5: persistence, API and UI
+- [ ] Milestone 6: independent final evaluation and presentation
+
+## Documentation
+
+- [Progress and test evidence](PROGRESS.md)
+- [Architecture](docs/architecture.md)
+- [Threat model](docs/threat-model.md)
+- [Data dictionary](docs/data-dictionary.md)
+- [Decision log](docs/decisions.md)
+- [Milestone 1 demo](docs/demo.md)
+- [Fixture corpus notes](fixtures/README.md)
 
 ## License
 

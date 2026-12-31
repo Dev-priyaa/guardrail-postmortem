@@ -63,8 +63,15 @@ The runner uses fixture-defined structured proposals instead of a language model
 - The UI renders API data and does not compute canonical verdicts.
 - The engine has no function for reading arbitrary files, sending messages, or calling external services. Fixture loading reads only the configured corpus directory.
 
+## Implementation state at Milestone 1
+
+Implemented modules: `models.py`, `canonical.py`, `validation.py`, `errors.py`, `world.py`, `tools.py`, `policy.py`, `clock.py`, `harness.py`, `fixtures.py`, and `cli.py`. Tests cover canonical hashing, policy schema, fixture validation, world isolation and diffs, all four tool contracts, safety boundaries, policy evaluation, script execution, deterministic faults, task predicates, run events, and CLI commands.
+
+Not yet implemented: typed trace recorder and replay verifier, revision repository and diff, pair comparison, invariant engine, mutation generator, evaluation metrics and experiments, SQLite storage, REST API, and full UI pages. The web package currently contains a tested static shell.
+
 ## Related documents
 
 - [Threat model](threat-model.md)
 - [Data dictionary](data-dictionary.md)
 - [Decision log](decisions.md)
+- [Milestone 1 demo](demo.md)

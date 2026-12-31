@@ -53,3 +53,7 @@ class ToolValidationError(GuardrailError):
 
 class ScriptExecutionError(GuardrailError):
     code = "SCRIPT_EXECUTION_ERROR"
+
+
+class NotFoundError(GuardrailError):
+    code = "NOT_FOUND"
