@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Node
+web/node_modules/
+web/coverage/
+
+# Local runtime data and generated artifacts
+local/
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+
+# Workspace metadata
+.capy-managed.json
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/

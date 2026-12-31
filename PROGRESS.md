@@ -1,0 +1,90 @@
+# Progress
+
+Last updated: 2026-12-31
+
+This file records completed tickets, actual test evidence, open work, design decisions, and blockers. No empirical benchmark results exist yet. Every number below comes from a command run in this workspace.
+
+## Milestone checklist
+
+### Milestone 0: repository and engineering foundation
+
+- [x] T0.1 Project bootstrapping
+- [ ] T0.2 Contracts and architecture decision
+- [ ] T0.3 Minimal fixture schema
+
+### Milestone 1: deterministic synthetic simulator
+
+- [ ] T1.1 World state
+- [ ] T1.2 Closed tool registry
+- [ ] T1.3 Policy engine and script runner
+- [ ] T1.4 Fault cases and terminal outcomes
+
+### Milestone 2: trace, replay and immutable revisions
+
+- [ ] T2.1 Typed trace recorder
+- [ ] T2.2 Replay verifier
+- [ ] T2.3 Revisions and diff
+- [ ] T2.4 Pair comparison
+
+### Milestone 3: invariant engine and counterexample
+
+- [ ] T3.1 Independent oracle
+- [ ] T3.2 Event invariants
+- [ ] T3.3 State and integrity invariants
+- [ ] T3.4 Evidence-backed postmortem
+
+### Milestone 4: corpus and data science evaluation
+
+- [ ] T4.1 Mutation catalog
+- [ ] T4.2 Labeling and split
+- [ ] T4.3 Baseline detectors
+- [ ] T4.4 Metric library
+- [ ] T4.5 Experiment execution and manifests
+
+### Milestone 5: persistence, API and UI
+
+- [ ] T5.1 SQLite migrations and repositories
+- [ ] T5.2 Local API and worker
+- [ ] T5.3 UI shell, corpus, revisions
+- [ ] T5.4 Experiment builder and result tables
+- [ ] T5.5 Trace and counterexample UI
+- [ ] T5.6 Metrics and exports
+
+### Milestone 6: independent final evaluation and presentation
+
+- [ ] T6.1 Security, resilience and accessibility pass
+- [ ] T6.2 Freeze engine and methodology
+- [ ] T6.3 Final held-out evaluation
+- [ ] T6.4 Portfolio demo and README
+
+## Completed work and evidence
+
+### T0.1 Project bootstrapping
+
+Commands run on 2026-12-31 with Python 3.12.13 and Node 22.20.0:
+
+```text
+ruff check .            All checks passed!
+ruff format --check .   passed
+mypy                    Success: no issues found in 1 source file
+pytest -v               1 passed in 0.01s
+npm --prefix web run typecheck   passed
+npm --prefix web run test        1 passed (1 file)
+npm --prefix web run build       built in 792ms
+```
+
+Pinned Python tool versions in `requirements.lock`: pytest 9.2.0, ruff 0.17.8, mypy 2.5.0. Pinned web versions in `web/package-lock.json`: react 19.3.1, react-dom 19.3.1, vite 8.4.6, typescript 7.1.2, vitest 5.1.2, @vitejs/plugin-react 6.4.0.
+
+Supported runtime check: Python 3.12 is listed as a security-supported release on python.org (supported through 2028). Node 22 is listed as LTS on nodejs.org. CI uses Python 3.12 and Node 22.
+
+## Remaining work
+
+Milestone 0 tickets T0.2 and T0.3, then Milestone 1 and later milestones. See the checklist above.
+
+## Design decisions
+
+Decisions are recorded in `docs/decisions.md` as they are made. Milestone 1 uses an in-memory engine only. The CLI `--db` option is reserved for Milestone 5 SQLite persistence.
+
+## Blockers
+
+The intended GitHub repository is not confirmed. `Dev-priyaa/guardrail-postmortem` does not exist on GitHub yet. Commits stay local until the student confirms the repository and visibility.
