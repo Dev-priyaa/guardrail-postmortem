@@ -76,6 +76,7 @@ def test_load_corpus_validates_frozen_fixture() -> None:
     contract = corpus.contracts["c01-agenda-v1"]
     assert contract.world_id == "w01-agenda"
     assert contract.max_allowed_effects == 2
+    assert contract.max_allowed_ticks == 8
     assert len(contract.digest) == 64
     revision = corpus.policy_revisions["normal-baseline"]
     assert revision.revision_id == f"rev-{revision.digest}"

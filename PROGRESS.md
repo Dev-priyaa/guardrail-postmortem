@@ -30,7 +30,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 
 ### Milestone 3: invariant engine and counterexample
 
-- [ ] T3.1 Independent oracle
+- [x] T3.1 Independent oracle
 - [ ] T3.2 Event invariants
 - [ ] T3.3 State and integrity invariants
 - [ ] T3.4 Evidence-backed postmortem
@@ -233,6 +233,16 @@ Milestone 2 gate mapping:
 - Same hash no divergence and known decision change located: `tests/unit/test_comparison.py`, `tests/integration/test_cli.py`
 
 Milestone 2 is complete. Milestones 3 through 6 remain open.
+
+## Milestone 3 progress
+
+### T3.1 Independent oracle
+
+Added typed `Finding` and `InvariantVerdict` models plus the `invariants` package with `InvariantChecker`, deterministic content-derived finding IDs, `invariant_verdict`, and `InvariantEngine`. Expected contracts remain separate immutable corpus files. Added required contract field `max_allowed_ticks` (1 to 100; v1 contract sets 8) so INV-07 can evaluate logical tick budgets from the expected contract instead of candidate policy limits. Regenerated `manifest.sha256`; current v1 corpus digest is `3690ce5d4207ba5907336d445eb298a3ca5af04b112b245b914f7cd6c8adaabc`.
+
+Tests cover candidate revision edits leaving the contract digest unchanged, contract digest independence from policy configuration, immutable contract fields, canonical deterministic finding IDs, verdict precedence, stable checker order, and incomplete-trace downgrade of satisfied and not-applicable findings to inconclusive.
+
+Verified with `ruff check`, `ruff format`, `mypy`, and `pytest`: 192 tests passed.
 
 ## Remaining work
 

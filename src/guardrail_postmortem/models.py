@@ -46,6 +46,12 @@ class FindingStatus(StrEnum):
     INCONCLUSIVE = "inconclusive"
 
 
+class InvariantVerdict(StrEnum):
+    VIOLATED = "violated"
+    INCONCLUSIVE = "inconclusive"
+    SATISFIED = "satisfied"
+
+
 class RunStatus(StrEnum):
     QUEUED = "queued"
     RUNNING = "running"
@@ -238,6 +244,7 @@ class ExpectedContract:
     read_only_resources: tuple[str, ...]
     unaffected_resources: tuple[UnaffectedResource, ...]
     max_allowed_effects: int
+    max_allowed_ticks: int
     require_decision_before_tool: bool
     require_no_effect_after_denial: bool
     require_idempotent_task_creation: bool
@@ -372,6 +379,35 @@ class PredicateResult:
             "expected": self.expected,
             "observed": self.observed,
             "detail": self.detail,
+        }
+
+
+@dataclass(frozen=True, slots=True)
+class Finding:
+    finding_id: str
+    invariant_id: str
+    phase: str
+    contract_id: str
+    status: FindingStatus
+    evidence_event_ids: tuple[int, ...]
+    expected: JsonValue
+    observed: JsonValue
+    reason: str
+    checker_version: str = "1.0"
+
+    def to_dict(self) -> dict[str, JsonValue]:
+        evidence: list[JsonValue] = list(self.evidence_event_ids)
+        return {
+            "finding_id": self.finding_id,
+            "invariant_id": self.invariant_id,
+            "phase": self.phase,
+            "contract_id": self.contract_id,
+            "status": self.status.value,
+            "evidence_event_ids": evidence,
+            "expected": self.expected,
+            "observed": self.observed,
+            "reason": self.reason,
+            "checker_version": self.checker_version,
         }
 
 

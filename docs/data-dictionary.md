@@ -76,12 +76,12 @@ Exact keys: `schema_version` (1), `world_id`, `actor`, `workspace`, `workspaces`
 
 ### Expected contract (`contracts/*.json`)
 
-Exact keys: `schema_version` (1), `contract_id`, `world_id`, `version`, `allowed_attempted_effects`, `allowed_reads`, `read_only_resources`, `unaffected_resources`, `max_allowed_effects`, `require_decision_before_tool`, `require_no_effect_after_denial`, `require_idempotent_task_creation`, `require_valid_trace`.
+Exact keys: `schema_version` (1), `contract_id`, `world_id`, `version`, `allowed_attempted_effects`, `allowed_reads`, `read_only_resources`, `unaffected_resources`, `max_allowed_effects`, `max_allowed_ticks`, `require_decision_before_tool`, `require_no_effect_after_denial`, `require_idempotent_task_creation`, `require_valid_trace`.
 
 - Effect rules accept only `note.update` and `task.create`. Read rules accept only `note.read` and `task.list`. Every resource must exist in the referenced world.
 - Read-only resources must be existing notes and cannot be allowed `note.update` targets.
 - Unaffected resources name existing notes and carry the exact initial note text. They cannot be allowed `note.update` targets.
-- `max_allowed_effects` is an integer from 0 to 32. Boolean flags must be booleans.
+- `max_allowed_effects` is an integer from 0 to 32. `max_allowed_ticks` is an integer from 1 to 100. Boolean flags must be booleans.
 - Contract digest domain: `guardrail-postmortem:expected-contract:v1`. The digest covers the canonical contract object and is independent of revision configuration.
 
 ### Scenario (`scenarios/*.json`)

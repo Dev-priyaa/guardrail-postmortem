@@ -79,3 +79,9 @@ Status: accepted (Milestone 2, revisited in Milestone 5).
 Status: accepted (Milestone 2).
 
 The frozen v1 corpus includes candidate policy `scope-expanded-team` alongside `normal-baseline` so the CLI compare demo and later invariant work use immutable fixture revisions. The candidate widens `note.update` to `note.team.draft` only. Expected contract files remain unchanged. The `compare` command runs both fixture revisions in memory, exits 0 for completed comparisons even when a divergence is found, and exits 1 for inconclusive comparisons or errors. It prints comparison metadata, revision diff, and both trace summaries as JSON. `--db` remains accepted and unused until Milestone 5.
+
+## ADR-014: Expected contracts declare logical tick budgets
+
+Status: accepted (Milestone 3).
+
+INV-07 checks both resource-effect and logical tick budgets from the immutable expected contract. The contract schema therefore adds required `max_allowed_ticks`, an integer from 1 to 100. The v1 contract sets it to 8, matching the scenario tick goal and remaining independent of the candidate policy's own limits. The contract digest covers the new field. Candidate revision edits cannot change the contract digest.

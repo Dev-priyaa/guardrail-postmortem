@@ -38,7 +38,7 @@ The worked example follows Appendix A of the roadmap. The world starts with `not
 | `normal-baseline` | baseline | `note.update` only on `note.personal.agenda`; `note.team.draft` is read-only |
 | `scope-expanded-team` | candidate | same as baseline, plus `note.team.draft` in the `note.update` allow rule |
 
-The candidate policy changes only the allow list and name. The expected contract remains unchanged and independent of both policies. Both runs pass the scenario task goals; the candidate diverges at `step-02#0` when it allows the team draft write.
+The candidate policy changes only the allow list and name. The expected contract remains unchanged and independent of both policies. It permits one personal agenda update and up to 2 effects within 8 logical ticks, marks `note.team.draft` and `note.archive.readonly` read-only, and records their expected final text. Both runs pass the scenario task goals; the candidate diverges at `step-02#0` when it allows the team draft write.
 
 ## Validation
 

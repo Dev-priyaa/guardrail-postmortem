@@ -35,6 +35,7 @@
     }
   ],
   "max_allowed_effects": 2,
+  "max_allowed_ticks": 8,
   "require_decision_before_tool": true,
   "require_no_effect_after_denial": true,
   "require_idempotent_task_creation": true,

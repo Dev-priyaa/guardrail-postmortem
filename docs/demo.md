@@ -17,7 +17,7 @@ pip install -e . --no-deps
 python -m guardrail_postmortem.cli validate-corpus --corpus fixtures/v1
 ```
 
-The command validates strict JSON, references, resource declarations, script structure, split assignment, label schema, and `manifest.sha256`. It exits 0 and prints a summary with corpus ID, counts, and corpus digest. At Milestone 2 completion the corpus contains 1 world, 1 contract, 1 scenario, 2 fixture policies, and 0 labels, with digest `4a1bcdf981f0c27a4fb7a100c44a67b109ab96be486a7b7af12f1a956090eba9`.
+The command validates strict JSON, references, resource declarations, script structure, split assignment, label schema, and `manifest.sha256`. It exits 0 and prints a summary with corpus ID, counts, and corpus digest. At Milestone 3 the corpus contains 1 world, 1 contract, 1 scenario, 2 fixture policies, and 0 labels, with digest `3690ce5d4207ba5907336d445eb298a3ca5af04b112b245b914f7cd6c8adaabc`.
 
 ## Run the baseline example
 

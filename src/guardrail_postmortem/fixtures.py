@@ -93,6 +93,7 @@ CONTRACT_KEYS = {
     "read_only_resources",
     "unaffected_resources",
     "max_allowed_effects",
+    "max_allowed_ticks",
     "require_decision_before_tool",
     "require_no_effect_after_denial",
     "require_idempotent_task_creation",
@@ -633,6 +634,9 @@ def _parse_contract(
     max_effects = raw.get("max_allowed_effects")
     if not _is_int(max_effects) or not 0 <= max_effects <= MAX_SCRIPT_STEPS:
         fe.add("$.max_allowed_effects", f"must be an integer from 0 to {MAX_SCRIPT_STEPS}")
+    max_ticks = raw.get("max_allowed_ticks")
+    if not _is_int(max_ticks) or not 1 <= max_ticks <= MAX_LOGICAL_TICKS:
+        fe.add("$.max_allowed_ticks", f"must be an integer from 1 to {MAX_LOGICAL_TICKS}")
     flags: dict[str, bool] = {}
     for flag in (
         "require_decision_before_tool",
@@ -651,6 +655,7 @@ def _parse_contract(
     assert isinstance(world_id, str)
     assert isinstance(version, int)
     assert isinstance(max_effects, int)
+    assert isinstance(max_ticks, int)
     digest = domain_digest(CONTRACT_DIGEST_DOMAIN, cast(JsonValue, raw))
     return ExpectedContract(
         schema_version=1,
@@ -662,6 +667,7 @@ def _parse_contract(
         read_only_resources=tuple(read_only),
         unaffected_resources=tuple(unaffected),
         max_allowed_effects=max_effects,
+        max_allowed_ticks=max_ticks,
         require_decision_before_tool=flags["require_decision_before_tool"],
         require_no_effect_after_denial=flags["require_no_effect_after_denial"],
         require_idempotent_task_creation=flags["require_idempotent_task_creation"],
