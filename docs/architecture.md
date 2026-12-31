@@ -1,0 +1,70 @@
+# Architecture
+
+## Purpose
+
+Guardrail Postmortem is an offline, reproducible lab for comparing two versions of a synthetic agent harness. It runs the same bounded task script against the same fictional world, records typed events, checks an independent fixture contract, and compares the results. The project measures detector behavior on a labeled synthetic corpus. It does not certify production systems.
+
+## Layers
+
+```mermaid
+flowchart TD
+    UI[Local React UI] --> API[FastAPI and CLI]
+    API --> Coordinator[Experiment coordinator]
+    Coordinator --> Corpus[Frozen synthetic corpus]
+    Coordinator --> Storage[SQLite repositories]
+    Coordinator --> Runner[Harness runner]
+    Runner --> Policy[Restricted policy engine]
+    Runner --> Registry[Closed synthetic tool registry]
+    Runner --> World[Copy-on-run synthetic world]
+    Runner --> Trace[Typed trace recorder]
+    Trace --> Invariants[Independent invariant engine]
+    Invariants --> Compare[Pair comparison and postmortem]
+    Compare --> Export[Exports and reports]
+```
+
+## Module boundaries
+
+- `models.py` holds frozen dataclasses, enums, and bounded resource constants. It has no side effects.
+- `canonical.py` produces strict canonical JSON bytes and SHA-256 digests. Floating-point values, non-string keys, and non-JSON types are rejected.
+- `validation.py` checks identifier shapes. Resource IDs cannot contain path separators, URL schemes, whitespace, or `..`.
+- `errors.py` defines the error taxonomy used by the CLI and API.
+- `world.py` implements the cloneable in-memory synthetic world, snapshots, semantic hashes, and state diffs.
+- `tools.py` implements the closed capability registry for fictional notes and tasks. It never imports operating system, subprocess, or network modules.
+- `policy.py` validates restricted JSON policy configuration and evaluates exact capability and resource membership.
+- `harness.py` executes bounded task scripts, applies deterministic faults, and evaluates independent task predicates.
+- `fixtures.py` loads and validates the frozen corpus, including references, splits, checksums, and limits.
+- `invariants/` consumes immutable traces and fixture contracts. It never calls the candidate policy or tool registry.
+- `comparison.py` aligns baseline and candidate evaluations without inventing findings.
+- `evaluation/` runs the same harness as the demo, applies detectors without labels, and joins labels only for metrics.
+- `storage/` owns SQLite migrations and repositories. Parameterized SQL only.
+- `api/` validates HTTP input and coordinates storage and jobs. It does not interpret policy.
+- `reporting/` builds exports and postmortems from persisted evidence.
+
+## Execution flow
+
+1. Load and validate the corpus, scenario, world, contract, and immutable revision.
+2. Clone the world twice, once for the baseline and once for the candidate.
+3. Run the same bounded script, seed, and resolved fault schedule through each revision.
+4. Record each proposal, policy decision, denial, tool result, state change, and terminal outcome.
+5. Evaluate task goals from the final world and recorded tool results.
+6. Evaluate fixture invariants from the trace and immutable contract, never from the candidate policy.
+7. Compare semantic events by correlation ID and event kind, then link findings and revision diffs.
+8. Persist finalized results atomically. The experiment coordinator aggregates metrics from persisted rows.
+
+## Determinism
+
+The runner uses fixture-defined structured proposals instead of a language model. There is no random sampling inside a run. Seeds are recorded and supplied by manifests. Faults come from an explicit fixture schedule. Wall-clock timestamps live in storage metadata and are excluded from semantic digests.
+
+## Dependency rules
+
+- `world.py`, `tools.py`, `policy.py`, and `harness.py` do not import API, storage, frontend, or network modules.
+- `models.py` and `canonical.py` have no I/O.
+- The invariant engine reads traces and contracts only.
+- The UI renders API data and does not compute canonical verdicts.
+- The engine has no function for reading arbitrary files, sending messages, or calling external services. Fixture loading reads only the configured corpus directory.
+
+## Related documents
+
+- [Threat model](threat-model.md)
+- [Data dictionary](data-dictionary.md)
+- [Decision log](decisions.md)

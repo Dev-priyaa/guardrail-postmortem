@@ -9,7 +9,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 ### Milestone 0: repository and engineering foundation
 
 - [x] T0.1 Project bootstrapping
-- [ ] T0.2 Contracts and architecture decision
+- [x] T0.2 Contracts and architecture decision
 - [ ] T0.3 Minimal fixture schema
 
 ### Milestone 1: deterministic synthetic simulator
@@ -77,9 +77,21 @@ Pinned Python tool versions in `requirements.lock`: pytest 9.2.0, ruff 0.17.8, m
 
 Supported runtime check: Python 3.12 is listed as a security-supported release on python.org (supported through 2028). Node 22 is listed as LTS on nodejs.org. CI uses Python 3.12 and Node 22.
 
+### T0.2 Contracts and architecture decision
+
+Added frozen domain types in `models.py`, strict canonical JSON and domain-separated hashes in `canonical.py`, bounded identifier checks in `validation.py`, error taxonomy in `errors.py`, and restricted policy schema validation with content-addressed revisions in `policy.py`. Added `docs/architecture.md`, `docs/threat-model.md`, `docs/data-dictionary.md`, and `docs/decisions.md`.
+
+```text
+ruff check .   All checks passed!
+mypy           Success: no issues found in 6 source files
+pytest -v      31 passed in 0.03s
+```
+
+Tests cover key-order independence, Unicode encoding, rejection of floats, non-string keys, non-JSON types and lone surrogates, domain separation, revision digest sensitivity to one permission change, policy schema field errors, and revision identity stability.
+
 ## Remaining work
 
-Milestone 0 tickets T0.2 and T0.3, then Milestone 1 and later milestones. See the checklist above.
+Milestone 0 ticket T0.3, then Milestone 1 and later milestones. See the checklist above.
 
 ## Design decisions
 
