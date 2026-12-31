@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "corpus_id": "guardrail-fixtures-v1",
+  "split_by": "scenario_family",
+  "assignments": [
+    {
+      "family_id": "S01",
+      "split": "dev"
+    }
+  ]
+}

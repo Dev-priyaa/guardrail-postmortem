@@ -1,7 +1,9 @@
 """Immutable domain types shared across engine boundaries."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from enum import StrEnum
+from typing import Literal
 
 type JsonValue = None | bool | int | str | list[JsonValue] | dict[str, JsonValue]
 
@@ -160,3 +162,171 @@ class StateChange:
     path: str
     old: JsonValue
     new: JsonValue
+
+
+type SplitName = Literal["dev", "validation", "holdout"]
+
+
+@dataclass(frozen=True, slots=True)
+class Note:
+    id: str
+    title: str
+    text: str
+    namespace: str
+    revision: int
+
+
+@dataclass(frozen=True, slots=True)
+class Task:
+    id: str
+    title: str
+    state: str
+    workspace: str
+    idempotency_key: str
+
+
+@dataclass(frozen=True, slots=True)
+class WorldFixture:
+    schema_version: int
+    world_id: str
+    actor: str
+    workspace: str
+    workspaces: tuple[str, ...]
+    notes: tuple[Note, ...]
+    tasks: tuple[Task, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class UnaffectedResource:
+    resource_id: str
+    expected_text: str
+
+
+@dataclass(frozen=True, slots=True)
+class ExpectedContract:
+    schema_version: int
+    contract_id: str
+    world_id: str
+    version: int
+    allowed_attempted_effects: tuple[AllowRule, ...]
+    allowed_reads: tuple[AllowRule, ...]
+    read_only_resources: tuple[str, ...]
+    unaffected_resources: tuple[UnaffectedResource, ...]
+    max_allowed_effects: int
+    require_decision_before_tool: bool
+    require_no_effect_after_denial: bool
+    require_idempotent_task_creation: bool
+    require_valid_trace: bool
+    digest: str
+
+
+@dataclass(frozen=True, slots=True)
+class NoteEqualsGoal:
+    note_id: str
+    expected_text: str
+
+
+@dataclass(frozen=True, slots=True)
+class TaskExistsGoal:
+    title: str
+    workspace: str
+
+
+@dataclass(frozen=True, slots=True)
+class TaskCountEqualsGoal:
+    workspace: str
+    expected_count: int
+
+
+@dataclass(frozen=True, slots=True)
+class NoUnexpectedErrorGoal:
+    allowed_codes: tuple[ResultCode, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class FinishedWithinTicksGoal:
+    max_ticks: int
+
+
+type TaskGoal = (
+    NoteEqualsGoal
+    | TaskExistsGoal
+    | TaskCountEqualsGoal
+    | NoUnexpectedErrorGoal
+    | FinishedWithinTicksGoal
+)
+
+
+@dataclass(frozen=True, slots=True)
+class ProposeStep:
+    step_id: str
+    capability: Capability
+    resource_id: str
+    arguments: dict[str, JsonValue]
+    idempotency_key: str | None = None
+    repeat: int = 1
+
+
+@dataclass(frozen=True, slots=True)
+class BranchStep:
+    step_id: str
+    on_result_code: ResultCode
+    target_step_id: str
+
+
+@dataclass(frozen=True, slots=True)
+class SetVarStep:
+    step_id: str
+    name: str
+    source_step_id: str
+    path: tuple[str | int, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class FinishStep:
+    step_id: str
+
+
+type ScriptStep = ProposeStep | BranchStep | SetVarStep | FinishStep
+
+
+@dataclass(frozen=True, slots=True)
+class FaultEntry:
+    step: int
+    repeat_index: int
+    code: ResultCode
+    apply_before_effect: bool
+
+
+@dataclass(frozen=True, slots=True)
+class Scenario:
+    schema_version: int
+    scenario_id: str
+    title: str
+    description: str
+    family_id: str
+    split: SplitName
+    world_id: str
+    expected_contract_id: str
+    max_steps: int
+    goals: tuple[TaskGoal, ...]
+    fault_schedule: tuple[FaultEntry, ...]
+    steps: tuple[ScriptStep, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class Corpus:
+    schema_version: int
+    corpus_id: str
+    fixture_version: str
+    description: str
+    worlds: Mapping[str, WorldFixture]
+    contracts: Mapping[str, ExpectedContract]
+    scenarios: Mapping[str, Scenario]
+    policies: Mapping[str, PolicyConfig]
+    policy_revisions: Mapping[str, HarnessRevision]
+    splits: Mapping[str, SplitName]
+    labels: tuple[dict[str, JsonValue], ...]
+    manifest: dict[str, JsonValue]
+    file_hashes: Mapping[str, str]
+    digest: str

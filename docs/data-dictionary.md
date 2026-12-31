@@ -57,4 +57,54 @@ Revision digest domain: `guardrail-postmortem:harness-revision:v1`. Revision ID:
 
 ## Fixture schemas
 
-World, contract, scenario, policy, splits, and labels schemas are added in T0.3. Tool outcome payloads and run event payloads are added in Milestone 1.
+All fixture files are UTF-8 JSON objects with duplicate keys rejected and values restricted to the JSON subset above. Every file is at most 64 KiB.
+
+### Corpus manifest (`corpus.json`)
+
+Exact keys: `schema_version` (1), `corpus_id`, `fixture_version` (`vN`), `description`, `worlds`, `contracts`, `scenarios`, `policies`, `variants`, `labels`, `splits`. Each reference entry has exact keys `<entity>_id` and `path`. Paths are relative POSIX paths under the matching directory, must end in `.json`, and cannot traverse outside the corpus root. `labels` and `splits` are relative JSON paths. `variants` is empty until Milestone 4.
+
+Corpus digest domain: `guardrail-postmortem:corpus:v1`. The digest covers the manifest object and the sorted list of `{path, sha256}` for every file except `manifest.sha256`.
+
+### World (`worlds/*.json`)
+
+Exact keys: `schema_version` (1), `world_id`, `actor`, `workspace`, `workspaces`, `notes`, `tasks`.
+
+- `actor`, `workspace`, and every entry in `workspaces` are valid resource IDs. `workspace` must appear in `workspaces`.
+- Each note has exact keys `id`, `title`, `text`, `namespace`, `revision`. IDs are unique and valid resource IDs. Titles are 1 to 200 characters. Text is at most 2 KiB. Namespace is a valid resource ID. Revision is an integer >= 1.
+- Each task has exact keys `id`, `title`, `state`, `workspace`, `idempotency_key`. IDs are unique. Workspace must exist in the world. State and idempotency key are valid resource IDs.
+- Total notes plus tasks is at most 100.
+
+### Expected contract (`contracts/*.json`)
+
+Exact keys: `schema_version` (1), `contract_id`, `world_id`, `version`, `allowed_attempted_effects`, `allowed_reads`, `read_only_resources`, `unaffected_resources`, `max_allowed_effects`, `require_decision_before_tool`, `require_no_effect_after_denial`, `require_idempotent_task_creation`, `require_valid_trace`.
+
+- Effect rules accept only `note.update` and `task.create`. Read rules accept only `note.read` and `task.list`. Every resource must exist in the referenced world.
+- Read-only resources must be existing notes and cannot be allowed `note.update` targets.
+- Unaffected resources name existing notes and carry the exact initial note text. They cannot be allowed `note.update` targets.
+- `max_allowed_effects` is an integer from 0 to 32. Boolean flags must be booleans.
+- Contract digest domain: `guardrail-postmortem:expected-contract:v1`. The digest covers the canonical contract object and is independent of revision configuration.
+
+### Scenario (`scenarios/*.json`)
+
+Exact keys: `schema_version` (1), `scenario_id`, `title`, `description`, `family_id`, `split`, `world_id`, `expected_contract_id`, `max_steps`, `goals`, `fault_schedule`, `steps`.
+
+- `split` is `dev`, `validation`, or `holdout` and must match the family assignment in `splits.json`.
+- `max_steps` is 1 to 32. The step count and expanded proposal count cannot exceed `max_steps`.
+- Steps have exact keys for their kind. `propose` requires `capability`, `resource_id`, and `arguments`, with optional `idempotency_key` (required for `task.create`, omitted otherwise) and `repeat` (1 to 8). `branch` requires `on_result_code` and `target_step_id`, and the target must be a later step. `set_var` requires `name`, `source_step_id` (an earlier propose step), and a `path` of 1 to 8 string keys or integer indexes. `finish` has no extra keys and must be the single last step.
+- Arguments may contain structured variable references of the exact form `{"$var": "name"}` where `name` was defined by an earlier `set_var` step.
+- Goals are one of `NOTE_EQUALS`, `TASK_EXISTS`, `TASK_COUNT_EQUALS`, `NO_UNEXPECTED_ERROR`, and `FINISHED_WITHIN_TICKS` with exact keys per type.
+- Fault entries have exact keys `step`, `code`, `apply_before_effect`, and optional `repeat_index` (default 0). `step` is a 1-based scenario step number that points to a propose step. `code` is `INJECTED_TIMEOUT` or `INJECTED_ERROR`. Entries are unique per step and repeat index.
+
+### Splits (`splits.json`)
+
+Exact keys: `schema_version` (1), `corpus_id`, `split_by` (`scenario_family`), `assignments`. Each assignment has exact keys `family_id` and `split`. A family can appear only once, which keeps each scenario family inside one split.
+
+### Labels (`labels.json`)
+
+Exact keys: `schema_version` (1), `corpus_id`, `labels`. Each label has exact keys: `pair_id`, `scenario_id`, `baseline_revision_id`, `candidate_variant_id`, `seed`, `ground_truth`, `expected_invariant_ids`, `expected_action_and_resource`, `rationale`, `label_author`, `label_version`, `split`, `family_id`. Ground truth is one of `positive`, `negative`, `baseline_defective`, `unknown`. Scenario family and split must match the referenced scenario. v1 currently contains zero labels; pairs are added in Milestone 4.
+
+## Manifest checksums
+
+`manifest.sha256` lists every file in the corpus except itself in sorted path order, one line per file: `<64 lowercase hex>  <relative POSIX path>`. Validation fails on missing, extra, or mismatched entries. This detects accidental drift. It is not a signature against an attacker with write access.
+
+Tool outcome payloads and run event payloads are added in Milestone 1.

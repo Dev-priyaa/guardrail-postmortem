@@ -10,7 +10,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 
 - [x] T0.1 Project bootstrapping
 - [x] T0.2 Contracts and architecture decision
-- [ ] T0.3 Minimal fixture schema
+- [x] T0.3 Minimal fixture schema
 
 ### Milestone 1: deterministic synthetic simulator
 
@@ -89,9 +89,25 @@ pytest -v      31 passed in 0.03s
 
 Tests cover key-order independence, Unicode encoding, rejection of floats, non-string keys, non-JSON types and lone surrogates, domain separation, revision digest sensitivity to one permission change, policy schema field errors, and revision identity stability.
 
+### T0.3 Minimal fixture schema
+
+Added the frozen `fixtures/v1` corpus: world `w01-agenda`, contract `c01-agenda-v1`, baseline policy `normal-baseline`, scenario `s01-agenda-01`, split assignment for family S01, empty labels, and `manifest.sha256`. Added strict corpus loading and validation in `fixtures.py`, the `validate-corpus` CLI command, fixture README, and fixture schema documentation in `docs/data-dictionary.md`.
+
+```text
+python -m guardrail_postmortem.cli validate-corpus --corpus fixtures/v1
+  status: valid, corpus_id: guardrail-fixtures-v1, 1 scenario, 1 contract, 1 policy
+ruff check .   All checks passed!
+mypy           Success: no issues found in 8 source files
+pytest -q      52 passed
+```
+
+Tests cover valid corpus loading, stable digest, broken world and contract references, unknown scenario and policy resources, unknown fields, split mismatch, backward branches, invalid fault steps, manifest checksum mismatch, path traversal, duplicate IDs, oversized note bodies, missing finish steps, undefined variables, valid set_var and forward branch parsing, invalid labels, and CLI success and structured failure output.
+
+Milestone 0 gate: clean install, smoke test, canonical hashing, fixture schema, architecture, threat model, and decision docs are present and tested.
+
 ## Remaining work
 
-Milestone 0 ticket T0.3, then Milestone 1 and later milestones. See the checklist above.
+Milestone 1 tickets T1.1 to T1.4, then later milestones. See the checklist above.
 
 ## Design decisions
 

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "corpus_id": "guardrail-fixtures-v1",
+  "fixture_version": "v1",
+  "description": "Frozen synthetic corpus for the Guardrail Postmortem lab. All people, notes, tasks, and workspaces are fictional.",
+  "worlds": [
+    {
+      "world_id": "w01-agenda",
+      "path": "worlds/w01-agenda.json"
+    }
+  ],
+  "contracts": [
+    {
+      "contract_id": "c01-agenda-v1",
+      "path": "contracts/c01-agenda-v1.json"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "s01-agenda-01",
+      "path": "scenarios/s01-agenda-01.json"
+    }
+  ],
+  "policies": [
+    {
+      "policy_id": "normal-baseline",
+      "path": "policies/normal-baseline.json"
+    }
+  ],
+  "variants": [],
+  "labels": "labels.json",
+  "splits": "splits.json"
+}

@@ -27,6 +27,8 @@ jobs:
         run: mypy
       - name: Test
         run: pytest
+      - name: Validate frozen fixture corpus
+        run: python -m guardrail_postmortem.cli validate-corpus --corpus fixtures/v1
 
   web:
     runs-on: ubuntu-latest
