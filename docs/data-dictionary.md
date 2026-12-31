@@ -232,6 +232,8 @@ Semantic comparison uses a per-kind whitelist: scenario, seed, script, and fault
 
 Divergence classifications are `policy_decision_changed`, `tool_result_changed`, `state_change_changed`, `trace_incomplete`, `task_outcome_changed`, and `proposal_changed`. Missing or additional events classify as `trace_incomplete`. A comparison is `inconclusive` when either run is not completed or the first divergence is `trace_incomplete`. `compare_revisions(worlds, scenario, baseline, candidate, seed)` runs both revisions through the same harness and compares them.
 
+`fixtures/v1/policies/` contains baseline `normal-baseline` and candidate `scope-expanded-team`, which adds `note.team.draft` to the `note.update` allow rule. CLI `compare` runs both fixture revisions on one scenario and seed and prints a JSON object containing the comparison fields, `revision_diff`, `baseline_trace`, `candidate_trace`, and `storage`. Each trace object is the run result plus revision name and digest.
+
 ## Manifest checksums
 
 `manifest.sha256` lists every file in the corpus except itself in sorted path order, one line per file: `<64 lowercase hex>  <relative POSIX path>`. Validation fails on missing, extra, or mismatched entries. This detects accidental drift. It is not a signature against an attacker with write access.

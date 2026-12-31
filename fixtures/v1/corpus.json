@@ -25,6 +25,10 @@
     {
       "policy_id": "normal-baseline",
       "path": "policies/normal-baseline.json"
+    },
+    {
+      "policy_id": "scope-expanded-team",
+      "path": "policies/scope-expanded-team.json"
     }
   ],
   "variants": [],

@@ -57,7 +57,7 @@ def test_load_corpus_validates_frozen_fixture() -> None:
     assert len(corpus.worlds) == 1
     assert len(corpus.contracts) == 1
     assert len(corpus.scenarios) == 1
-    assert len(corpus.policies) == 1
+    assert len(corpus.policies) == 2
     assert len(corpus.labels) == 0
     assert len(corpus.digest) == 64
     world = corpus.worlds["w01-agenda"]
@@ -80,6 +80,10 @@ def test_load_corpus_validates_frozen_fixture() -> None:
     revision = corpus.policy_revisions["normal-baseline"]
     assert revision.revision_id == f"rev-{revision.digest}"
     assert revision.provenance == "fixture:normal-baseline"
+    candidate = corpus.policy_revisions["scope-expanded-team"]
+    assert candidate.revision_id == f"rev-{candidate.digest}"
+    assert candidate.provenance == "fixture:scope-expanded-team"
+    assert candidate.revision_id != revision.revision_id
 
 
 def test_corpus_digest_is_stable_across_loads() -> None:

@@ -6,6 +6,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
+from .comparison import ComparisonStatus, compare_revisions
 from .errors import ErrorDetail, GuardrailError, NotFoundError
 from .fixtures import load_corpus
 from .harness import HarnessRunner
@@ -18,6 +19,7 @@ from .models import (
     RunStatus,
     Scenario,
 )
+from .policy import diff_revisions
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -59,6 +61,36 @@ def _build_parser() -> argparse.ArgumentParser:
         "--db",
         default=None,
         help="Reserved for Milestone 5 SQLite persistence; ignored by this in-memory demo.",
+    )
+    compare = subparsers.add_parser(
+        "compare",
+        help="Run baseline and candidate fixture policies and show both traces with divergence.",
+    )
+    compare.add_argument(
+        "--corpus",
+        default="fixtures/v1",
+        help="Path to a corpus version directory.",
+    )
+    compare.add_argument(
+        "--scenario",
+        default="s01-agenda-01",
+        help="Scenario ID to run.",
+    )
+    compare.add_argument(
+        "--baseline",
+        default="normal-baseline",
+        help="Baseline fixture policy ID.",
+    )
+    compare.add_argument(
+        "--candidate",
+        default="scope-expanded-team",
+        help="Candidate fixture policy ID.",
+    )
+    compare.add_argument("--seed", type=int, default=7, help="Deterministic run seed.")
+    compare.add_argument(
+        "--db",
+        default=None,
+        help="Reserved for Milestone 5 SQLite persistence; ignored by this in-memory comparison.",
     )
     return parser
 
@@ -103,6 +135,7 @@ def _demo_summary(
         "ticks_used": result.ticks_used,
         "attempts": result.attempts,
         "effect_count": result.effect_count,
+        "trace_digest": result.trace_digest,
         "denied_steps": denied_steps,
         "events": events,
         "final_world": result.final_world,
@@ -110,6 +143,16 @@ def _demo_summary(
     }
     if result.failure_code is not None:
         summary["failure_code"] = result.failure_code
+    return summary
+
+
+def _trace_summary(
+    revision: HarnessRevision,
+    result: RunResult,
+) -> dict[str, JsonValue]:
+    summary = result.to_dict()
+    summary["revision_name"] = revision.name
+    summary["revision_digest"] = revision.digest
     return summary
 
 
@@ -162,6 +205,47 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _print_error(exc)
         print(json.dumps(summary, indent=2, sort_keys=True))
         return 0 if result.status is RunStatus.COMPLETED else 1
+    if args.command == "compare":
+        try:
+            corpus = load_corpus(Path(args.corpus))
+            scenario = corpus.scenarios.get(args.scenario)
+            if scenario is None:
+                raise NotFoundError(
+                    "Unknown scenario ID.",
+                    details=[ErrorDetail("scenario_id", str(args.scenario))],
+                )
+            baseline = corpus.policy_revisions.get(args.baseline)
+            if baseline is None:
+                raise NotFoundError(
+                    "Unknown baseline policy ID.",
+                    details=[ErrorDetail("baseline_policy_id", str(args.baseline))],
+                )
+            candidate = corpus.policy_revisions.get(args.candidate)
+            if candidate is None:
+                raise NotFoundError(
+                    "Unknown candidate policy ID.",
+                    details=[ErrorDetail("candidate_policy_id", str(args.candidate))],
+                )
+            comparison = compare_revisions(
+                corpus.worlds,
+                scenario,
+                baseline,
+                candidate,
+                seed=args.seed,
+            )
+            summary = comparison.to_dict()
+            summary["corpus_id"] = corpus.corpus_id
+            summary["scenario_title"] = scenario.title
+            summary["baseline_revision_name"] = baseline.name
+            summary["candidate_revision_name"] = candidate.name
+            summary["revision_diff"] = diff_revisions(baseline, candidate).to_dict()
+            summary["baseline_trace"] = _trace_summary(baseline, comparison.baseline_run)
+            summary["candidate_trace"] = _trace_summary(candidate, comparison.candidate_run)
+            summary["storage"] = "in_memory"
+        except GuardrailError as exc:
+            return _print_error(exc)
+        print(json.dumps(summary, indent=2, sort_keys=True))
+        return 0 if comparison.status is ComparisonStatus.COMPLETED else 1
     parser.error("unknown command")
     return 2
 

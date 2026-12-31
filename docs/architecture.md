@@ -34,6 +34,8 @@ flowchart TD
 - `harness.py` executes bounded task scripts, applies deterministic faults, and evaluates independent task predicates.
 - `fixtures.py` loads and validates the frozen corpus, including references, splits, checksums, and limits.
 - `invariants/` consumes immutable traces and fixture contracts. It never calls the candidate policy or tool registry.
+- `trace.py` records typed event sequences with correlation, state hashes, schema checks, and semantic digests.
+- `replay.py` reconstructs recorded state from a verified trace without invoking the harness or tool registry.
 - `comparison.py` aligns baseline and candidate evaluations without inventing findings.
 - `evaluation/` runs the same harness as the demo, applies detectors without labels, and joins labels only for metrics.
 - `storage/` owns SQLite migrations and repositories. Parameterized SQL only.
@@ -63,15 +65,15 @@ The runner uses fixture-defined structured proposals instead of a language model
 - The UI renders API data and does not compute canonical verdicts.
 - The engine has no function for reading arbitrary files, sending messages, or calling external services. Fixture loading reads only the configured corpus directory.
 
-## Implementation state at Milestone 1
+## Implementation state at Milestone 2
 
-Implemented modules: `models.py`, `canonical.py`, `validation.py`, `errors.py`, `world.py`, `tools.py`, `policy.py`, `clock.py`, `harness.py`, `fixtures.py`, and `cli.py`. Tests cover canonical hashing, policy schema, fixture validation, world isolation and diffs, all four tool contracts, safety boundaries, policy evaluation, script execution, deterministic faults, task predicates, run events, and CLI commands.
+Implemented modules: `models.py`, `canonical.py`, `validation.py`, `errors.py`, `world.py`, `tools.py`, `policy.py`, `clock.py`, `trace.py`, `replay.py`, `comparison.py`, `harness.py`, `fixtures.py`, and `cli.py`. Tests cover canonical hashing, policy schema, fixture validation, world isolation and diffs, all four tool contracts, safety boundaries, policy evaluation, script execution, deterministic faults, task predicates, typed traces and tamper detection, recorded replay without tool calls, immutable revisions and diffs, pair comparison, and CLI commands.
 
-Not yet implemented: typed trace recorder and replay verifier, revision repository and diff, pair comparison, invariant engine, mutation generator, evaluation metrics and experiments, SQLite storage, REST API, and full UI pages. The web package currently contains a tested static shell.
+Not yet implemented: invariant engine and postmortems, mutation generator, evaluation metrics and experiments, SQLite storage, REST API, and full UI pages. The web package currently contains a tested static shell.
 
 ## Related documents
 
 - [Threat model](threat-model.md)
 - [Data dictionary](data-dictionary.md)
 - [Decision log](decisions.md)
-- [Milestone 1 demo](demo.md)
+- [Demo walkthrough](demo.md)

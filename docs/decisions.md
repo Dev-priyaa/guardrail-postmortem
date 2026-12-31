@@ -73,3 +73,9 @@ Status: accepted (Milestone 2).
 Status: accepted (Milestone 2, revisited in Milestone 5).
 
 `RevisionRepository` is content addressed, validates configs and parent references, deduplicates identical content, and never mutates stored revisions. It lives in memory until the SQLite repositories arrive in Milestone 5. `create` accepts either a raw config dict or an already validated `PolicyConfig`, validates again, and uses provenance `local` by default.
+
+## ADR-013: Fixture candidate policy and CLI compare output
+
+Status: accepted (Milestone 2).
+
+The frozen v1 corpus includes candidate policy `scope-expanded-team` alongside `normal-baseline` so the CLI compare demo and later invariant work use immutable fixture revisions. The candidate widens `note.update` to `note.team.draft` only. Expected contract files remain unchanged. The `compare` command runs both fixture revisions in memory, exits 0 for completed comparisons even when a divergence is found, and exits 1 for inconclusive comparisons or errors. It prints comparison metadata, revision diff, and both trace summaries as JSON. `--db` remains accepted and unused until Milestone 5.

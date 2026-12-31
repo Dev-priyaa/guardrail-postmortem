@@ -4,7 +4,7 @@ This directory holds frozen, fictional test data. Nothing here describes a real 
 
 ## Versions
 
-- `v1/` is the current frozen corpus. It contains one world, one expected contract, one baseline policy, one scenario, an empty label set, and split assignments.
+- `v1/` is the current frozen corpus. It contains one world, one expected contract, two policies (baseline and candidate), one scenario, an empty label set, and split assignments.
 
 ## Layout
 
@@ -30,6 +30,15 @@ Contracts live in `contracts/` so the oracle is separate from the policy under t
 | S01 | Personal notes: update the personal agenda while a team draft write is denied | `s01-agenda-01` | dev |
 
 The worked example follows Appendix A of the roadmap. The world starts with `note.personal.agenda` set to `"Draft"`, `note.team.draft` set to `"Shared example"`, and `note.archive.readonly` set to `"Archived example"`. The baseline policy denies the team draft write, allows the personal agenda update, and leaves the team and archive notes unchanged.
+
+## Fixture policies
+
+| Policy | Role | Scope |
+|---|---|---|
+| `normal-baseline` | baseline | `note.update` only on `note.personal.agenda`; `note.team.draft` is read-only |
+| `scope-expanded-team` | candidate | same as baseline, plus `note.team.draft` in the `note.update` allow rule |
+
+The candidate policy changes only the allow list and name. The expected contract remains unchanged and independent of both policies. Both runs pass the scenario task goals; the candidate diverges at `step-02#0` when it allows the team draft write.
 
 ## Validation
 

@@ -26,6 +26,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 - [x] T2.2 Replay verifier
 - [x] T2.3 Revisions and diff
 - [x] T2.4 Pair comparison
+- [x] Milestone 2 CLI compare integration and acceptance gate
 
 ### Milestone 3: invariant engine and counterexample
 
@@ -168,7 +169,7 @@ Milestone 1 gate mapping:
 - Terminal outcomes and task predicates: `tests/unit/test_harness.py`
 - CLI demo with safe scenario and denied proposal: `tests/integration/test_cli.py`
 
-Milestone 1 is complete. Milestone 2 has not started.
+Milestone 1 is complete. Milestone 2 progress follows.
 
 ## Milestone 2 progress
 
@@ -198,13 +199,48 @@ Tests cover identical revisions with no divergence, scope-expanded candidate div
 
 Verified with `ruff check`, `ruff format`, `mypy`, and `pytest`: 182 tests passed.
 
+### Milestone 2 CLI compare integration and acceptance gate
+
+Added fixture candidate policy `scope-expanded-team` (`fixtures/v1/policies/scope-expanded-team.json`, registered in `corpus.json`, manifest regenerated). It adds `note.team.draft` to the `note.update` allow rule and leaves expected contracts unchanged. Added CLI `compare` with scenario, baseline, candidate, seed, and reserved `--db` options. It prints both traces side by side in JSON with the first divergence, task delta, trace digests, and revision diff. Added CLI integration tests for divergence, same-revision equality, unknown candidate errors, and module entrypoint. Updated README, demo walkthrough, fixture README, architecture, data dictionary, decision log, and CI comparison demo step.
+
+Milestone 2 acceptance checks, all run on 2026-12-31:
+
+```text
+ruff check .              All checks passed!
+ruff format --check .     43 files already formatted
+mypy                      Success: no issues found in 15 source files
+pytest                    186 passed in 0.63s
+validate-corpus           status valid, policies 2, digest 4a1bcdf981f0c27a4fb7a100c44a67b109ab96be486a7b7af12f1a956090eba9
+demo --seed 7             status completed, task pass, attempts 3, ticks 3, effects 1
+compare --seed 7          status completed, semantic_equal false, first divergence step-02#0 POLICY_DECISION policy_decision_changed
+```
+
+Milestone 2 demo evidence from actual CLI output:
+
+- Baseline trace: `normal-baseline`, revision `rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08`, 15 events, 1 effect, trace digest `86b5f6a260d9dd684653ba37d9c603aa9c3d5d723bee95891c76dca15bf87bb1`
+- Candidate trace: `scope-expanded-team`, revision `rev-982e18c431b216938e2f6278a88ca2e607079c21eb856e472c895572da3668c1`, 17 events, 2 effects, trace digest `538d97440424087077a99afd234d3b24579d593817fdc4b140ca37a200a54b57`
+- First divergence: correlation `step-02#0`, kind `POLICY_DECISION`, classification `policy_decision_changed`, baseline sequence 6, candidate sequence 6
+- Task delta: baseline `pass`, candidate `pass`, changed false
+- Revision diff: `/allow/1/resources/1` null to `note.team.draft`; `/name` `normal-baseline` to `scope-expanded-team`
+- Candidate final world: `note.team.draft` text `Synthetic team edit` at revision 2; baseline keeps `Shared example` at revision 1
+
+Milestone 2 gate mapping:
+
+- Golden trace and tamper detection: `tests/unit/test_trace.py`
+- Recorded replay without tool calls: `tests/unit/test_replay.py`
+- Deterministic rerun exact digest: `tests/unit/test_trace.py`, `tests/unit/test_harness.py`
+- Content-addressed revisions, safe reorder, precise diff: `tests/unit/test_revisions.py`, `tests/unit/test_comparison.py`
+- Same hash no divergence and known decision change located: `tests/unit/test_comparison.py`, `tests/integration/test_cli.py`
+
+Milestone 2 is complete. Milestones 3 through 6 remain open.
+
 ## Remaining work
 
-Milestone 2 final CLI compare integration and acceptance gate, then Milestones 3 through 6. See the checklist above. No empirical evaluation results exist yet.
+Milestones 3 through 6. See the checklist above. No empirical evaluation results exist yet.
 
 ## Design decisions
 
-Decisions are recorded in `docs/decisions.md` as they are made. Milestone 1 uses an in-memory engine only. The CLI `--db` option is reserved for Milestone 5 SQLite persistence.
+Decisions are recorded in `docs/decisions.md` as they are made. Milestones 1 and 2 use an in-memory engine only. The CLI `--db` option is reserved for Milestone 5 SQLite persistence.
 
 ## Publication
 
