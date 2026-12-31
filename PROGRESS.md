@@ -25,7 +25,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 - [x] T2.1 Typed trace recorder
 - [x] T2.2 Replay verifier
 - [x] T2.3 Revisions and diff
-- [ ] T2.4 Pair comparison
+- [x] T2.4 Pair comparison
 
 ### Milestone 3: invariant engine and counterexample
 
@@ -190,9 +190,17 @@ Added `RevisionRepository`, `diff_revisions`, `RevisionChange`, and `RevisionDif
 
 Tests cover content-addressed deduplication, parent references, previous-revision immutability, unknown parent and revision errors, invalid config rejection, scope-expansion diff paths, limit and execution-flag diffs, empty diffs for identical configs, allow-list reorder behavior equivalence, fixture revision seeding, and provenance preservation.
 
+### T2.4 Pair comparison
+
+Added `comparison.py` with correlation-based event alignment, per-kind semantic views, divergence classification, task delta, comparison status, `compare_runs`, and `compare_revisions`.
+
+Tests cover identical revisions with no divergence, scope-expanded candidate divergence at `step-02#0` policy decision, safe metadata and allow-list reorder revisions with no behavioral divergence, tool result divergence on the deduplication flag, truncated trace inconclusiveness, failed run inconclusiveness, mismatched scenario or seed rejection, and correlation alignment when sequence positions shift.
+
+Verified with `ruff check`, `ruff format`, `mypy`, and `pytest`: 182 tests passed.
+
 ## Remaining work
 
-Milestone 2 ticket T2.4, then Milestones 3 through 6. See the checklist above. No empirical evaluation results exist yet.
+Milestone 2 final CLI compare integration and acceptance gate, then Milestones 3 through 6. See the checklist above. No empirical evaluation results exist yet.
 
 ## Design decisions
 

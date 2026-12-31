@@ -61,3 +61,15 @@ Every proposal advances the logical clock by 1 before policy evaluation. A timeo
 Status: accepted (Milestone 1).
 
 `HarnessRunner.run(scenario, revision, seed)` matches the roadmap signature. Because a scenario stores `world_id` rather than the full world object, the runner constructor receives a mapping of world IDs to validated `WorldFixture` values. It clones the selected fixture into a fresh `SyntheticWorld` for every run. The CLI passes the loaded corpus worlds.
+
+## ADR-011: Trace digest excludes metadata; divergence excludes revision identity and rule IDs
+
+Status: accepted (Milestone 2).
+
+`TraceBundle.semantic_digest` covers the initial and final state hashes and normalized event dicts. Bundle metadata such as wall-clock timestamps is excluded from the semantic digest and included in `raw_digest()`. Pair comparison uses a per-kind semantic whitelist that excludes `policy_digest`, `revision_id`, `rule_id`, and raw sequence numbers. Different revisions with identical behavior therefore compare equal. Rule IDs remain on events for later attribution when a rule change is logged.
+
+## ADR-012: RevisionRepository is in-memory for Milestone 2
+
+Status: accepted (Milestone 2, revisited in Milestone 5).
+
+`RevisionRepository` is content addressed, validates configs and parent references, deduplicates identical content, and never mutates stored revisions. It lives in memory until the SQLite repositories arrive in Milestone 5. `create` accepts either a raw config dict or an already validated `PolicyConfig`, validates again, and uses provenance `local` by default.
