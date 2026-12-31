@@ -17,7 +17,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 - [x] T1.1 World state
 - [x] T1.2 Closed tool registry
 - [x] T1.3 Policy engine and script runner
-- [ ] T1.4 Fault cases and terminal outcomes
+- [x] T1.4 Fault cases and terminal outcomes
 
 ### Milestone 2: trace, replay and immutable revisions
 
@@ -123,9 +123,15 @@ Added `PolicyEngine.evaluate` with exact capability and resource matching, typed
 
 Tests cover allowed and denied scopes, missing capability rules, empty allow lists, invalid proposals, attempt and tick limits, the unstructured-arguments flag boundary, denied-state preservation, allow-list permutation invariance, worked scenario correlations, repeats, taken and untaken branches, variable extraction and substitution, missing paths, undefined variables, runtime step budgets, cursor mismatches, and policy/script agreement.
 
+### T1.4 Fault cases and terminal outcomes
+
+Added `LogicalClock`, `HarnessRunner`, structured run events, fault application before or after tool effects, task predicate evaluation, and sanitized failure outcomes. Added data dictionary and decision records for clock, fault, event, and effect semantics.
+
+Tests cover the worked baseline run, denied-state preservation, deterministic same-seed results, scope-expanded candidate behavior, normal task failure without denial, timeout before effect with retry, fault at an exact step, fault after effect, duplicate task creation with deduplication on and off, tick budget failure, run errors classified as inconclusive, sanitized internal errors, policy step limits, script budget failures, event hash and tick progression, and incomplete evidence semantics.
+
 ## Remaining work
 
-Milestone 1 ticket T1.4, then later milestones. See the checklist above.
+Milestone 1 final CLI demo integration and acceptance checklist, then Milestone 2. See the checklist above.
 
 ## Design decisions
 

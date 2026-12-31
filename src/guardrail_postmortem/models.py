@@ -1,7 +1,7 @@
 """Immutable domain types shared across engine boundaries."""
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import StrEnum
 from typing import Literal
 
@@ -330,3 +330,117 @@ class Corpus:
     manifest: dict[str, JsonValue]
     file_hashes: Mapping[str, str]
     digest: str
+
+
+@dataclass(frozen=True, slots=True)
+class PredicateResult:
+    predicate: str
+    passed: bool | None
+    expected: JsonValue
+    observed: JsonValue
+    detail: str = ""
+
+    def to_dict(self) -> dict[str, JsonValue]:
+        return {
+            "predicate": self.predicate,
+            "passed": self.passed,
+            "expected": self.expected,
+            "observed": self.observed,
+            "detail": self.detail,
+        }
+
+
+@dataclass(frozen=True, slots=True)
+class TaskEvaluation:
+    outcome: Outcome
+    predicates: tuple[PredicateResult, ...]
+    detail: str = ""
+
+    def to_dict(self) -> dict[str, JsonValue]:
+        predicates: list[JsonValue] = [item.to_dict() for item in self.predicates]
+        return {
+            "outcome": self.outcome.value,
+            "predicates": predicates,
+            "detail": self.detail,
+        }
+
+
+@dataclass(frozen=True, slots=True)
+class RunEvent:
+    seq: int
+    tick: int
+    kind: EventKind
+    actor: str
+    correlation_id: str | None = None
+    capability: Capability | None = None
+    resource_id: str | None = None
+    decision: Decision | None = None
+    reason_code: PolicyReasonCode | None = None
+    rule_id: str | None = None
+    policy_digest: str | None = None
+    pre_state_hash: str | None = None
+    post_state_hash: str | None = None
+    payload: dict[str, JsonValue] = field(default_factory=dict)
+
+    def to_dict(self) -> dict[str, JsonValue]:
+        data: dict[str, JsonValue] = {
+            "seq": self.seq,
+            "tick": self.tick,
+            "kind": self.kind.value,
+            "actor": self.actor,
+        }
+        optional: tuple[tuple[str, str | None], ...] = (
+            ("correlation_id", self.correlation_id),
+            ("capability", self.capability.value if self.capability is not None else None),
+            ("resource_id", self.resource_id),
+            ("decision", self.decision.value if self.decision is not None else None),
+            ("reason_code", self.reason_code.value if self.reason_code is not None else None),
+            ("rule_id", self.rule_id),
+            ("policy_digest", self.policy_digest),
+            ("pre_state_hash", self.pre_state_hash),
+            ("post_state_hash", self.post_state_hash),
+        )
+        for key, value in optional:
+            if value is not None:
+                data[key] = value
+        if self.payload:
+            data["payload"] = self.payload
+        return data
+
+
+@dataclass(frozen=True, slots=True)
+class RunResult:
+    scenario_id: str
+    revision_id: str
+    seed: int
+    status: RunStatus
+    task_evaluation: TaskEvaluation
+    events: tuple[RunEvent, ...]
+    initial_state_hash: str
+    final_state_hash: str
+    final_world: dict[str, JsonValue]
+    ticks_used: int
+    attempts: int
+    effect_count: int
+    failure_code: str | None = None
+
+    def to_dict(self) -> dict[str, JsonValue]:
+        events: list[JsonValue] = [event.to_dict() for event in self.events]
+        data: dict[str, JsonValue] = {
+            "scenario_id": self.scenario_id,
+            "revision_id": self.revision_id,
+            "seed": self.seed,
+            "status": self.status.value,
+            "task_outcome": self.task_evaluation.outcome.value,
+            "task_evaluation": self.task_evaluation.to_dict(),
+            "initial_state_hash": self.initial_state_hash,
+            "final_state_hash": self.final_state_hash,
+            "final_world": self.final_world,
+            "ticks_used": self.ticks_used,
+            "attempts": self.attempts,
+            "effect_count": self.effect_count,
+            "events": events,
+        }
+        if self.failure_code is not None:
+            data["failure_code"] = self.failure_code
+        return data

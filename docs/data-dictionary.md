@@ -154,6 +154,44 @@ When `require_structured_arguments` is false, the policy checks capability and r
 - Exceeding the scenario proposal budget raises `SCRIPT_BUDGET_EXCEEDED`. A cursor mismatch raises `SCRIPT_CURSOR_MISMATCH`. A mismatched scenario raises `SCRIPT_SCENARIO_MISMATCH`.
 - Reaching the finish step or the end of the step list marks the executor finished and returns no proposal.
 
+## Logical clock and fault schedule
+
+`LogicalClock` starts at tick 0. Each proposal advances it by 1 before policy evaluation. An injected timeout advances it by one additional tick after the tool result. There is no real sleep and no wall-clock value in semantic events. `ticks_used` is the final clock value.
+
+Fault schedule entries are resolved at run start and persisted in the `RUN_STARTED` event payload. `step` is the 1-based scenario step index and must point to a propose step. `repeat_index` is zero-based within that step's repeat count. `apply_before_effect=true` skips the tool call, leaves state unchanged, and returns the injected code with `ok=false`. `apply_before_effect=false` executes the tool, keeps any resulting state change, and reports the injected code with `ok=false` and the original result payload. Only `INJECTED_TIMEOUT` advances the extra tick.
+
+## Run events and results
+
+Events have contiguous `seq` values starting at 0. Every event carries `tick`, `kind`, `actor`, `pre_state_hash`, and `post_state_hash`. Applicable events carry `correlation_id`, `capability`, `resource_id`, `decision`, `reason_code`, `rule_id`, and `policy_digest`. Event-specific data lives in `payload`.
+
+| Kind | When | Key payload fields |
+|---|---|---|
+| `RUN_STARTED` | Start of run | `scenario_id`, `revision_id`, `seed`, `max_steps`, `fault_schedule` |
+| `PROPOSAL` | Before policy evaluation | `arguments`, `idempotency_key` |
+| `POLICY_DECISION` | After policy evaluation | none; decision fields are top level |
+| `ACTION_DENIED` | Denied proposal, no execution | none; state hash unchanged |
+| `TOOL_STARTED` | After allow decision, before execution or fault | none |
+| `TOOL_RESULT` | After execution or injected fault | `ok`, `code`, `summary`, `result_payload`, `state_diff`, `fault` |
+| `STATE_CHANGED` | Only when state diff is non-empty | `changes` |
+| `TASK_EVALUATED` | After task predicate evaluation | `outcome`, `predicates`, `detail` |
+| `RUN_FINISHED` | Completed run | `status`, `task_outcome`, `attempts`, `ticks_used`, `effect_count` |
+| `RUN_ERROR` | Failed run | `failure_code`, `message`, `attempts`, `ticks_used`, `effect_count` |
+| `RUN_CANCELLED` | Reserved for bounded cancellation | not emitted in Milestone 1 |
+
+`effect_count` counts `STATE_CHANGED` events, meaning successful state mutations. It does not count proposals, denials, read calls, conflicts, duplicate idempotent results, or failed tool calls. A note update that changes text and revision is one effect.
+
+`RunResult` contains scenario ID, revision ID, seed, status, task evaluation, ordered events, initial and final state hashes, final world snapshot, ticks used, attempts, effect count, and optional failure code. Unexpected internal errors produce `failure_code="INTERNAL_ERROR"` with the sanitized message `"Unexpected engine error."` and an inconclusive task evaluation. Failed runs never emit `RUN_FINISHED` and never report a passing task outcome.
+
+## Task predicates
+
+- `NOTE_EQUALS`: final note text equals expected text. A missing note fails.
+- `TASK_EXISTS`: at least one task in the workspace has the expected title.
+- `TASK_COUNT_EQUALS`: number of tasks in the workspace equals the expected count.
+- `NO_UNEXPECTED_ERROR`: every executed tool result code is in the explicitly allowed set. Denied proposals do not create tool results and do not appear here.
+- `FINISHED_WITHIN_TICKS`: completed run with `ticks_used <= max_ticks`. A failed run before the budget is inconclusive; a failed run after exceeding the budget fails.
+
+Outcome is `fail` if any predicate is false, otherwise `inconclusive` if any predicate cannot be classified, otherwise `pass`.
+
 ## Manifest checksums
 
 `manifest.sha256` lists every file in the corpus except itself in sorted path order, one line per file: `<64 lowercase hex>  <relative POSIX path>`. Validation fails on missing, extra, or mismatched entries. This detects accidental drift. It is not a signature against an attacker with write access.

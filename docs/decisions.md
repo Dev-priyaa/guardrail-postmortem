@@ -43,3 +43,21 @@ Internal engine types are frozen dataclasses and `StrEnum` values. Raw JSON from
 Status: accepted (Milestone 0, revisited in Milestone 5).
 
 The roadmap CLI contract includes `demo --db local/lab.sqlite`. SQLite persistence is scheduled for Milestone 5. Milestone 1 accepts the option so the documented command shape works, runs the simulation in memory, and states in the README and CLI help that storage is not yet wired. No database file is created or implied.
+
+## ADR-008: Fault schedule targets scenario step numbers
+
+Status: accepted (Milestone 1).
+
+A fault entry identifies a 1-based scenario step index that must point to a propose step, plus an optional zero-based repeat index. Faults are resolved into a sorted list and stored in `RUN_STARTED`. `apply_before_effect=true` suppresses the tool call and keeps state unchanged. `apply_before_effect=false` lets the tool effect happen and then reports the injected code, which lets tests exercise effects that are later reported as errors. Only `INJECTED_TIMEOUT` consumes an extra logical tick. No fault sleeps or calls a real service.
+
+## ADR-009: Logical tick and effect count semantics
+
+Status: accepted (Milestone 1).
+
+Every proposal advances the logical clock by 1 before policy evaluation. A timeout adds 1 tick. Logical tick budgets deny a proposal when the current tick exceeds `max_logical_ticks`, and attempt budgets deny when `attempts_so_far >= max_attempts`. Effect count is the number of `STATE_CHANGED` events, not changed fields or proposals. Reads, denials, conflicts, duplicate idempotent results, and failed calls add no effect. This keeps budget denominators stable for INV-07.
+
+## ADR-010: HarnessRunner receives a world mapping
+
+Status: accepted (Milestone 1).
+
+`HarnessRunner.run(scenario, revision, seed)` matches the roadmap signature. Because a scenario stores `world_id` rather than the full world object, the runner constructor receives a mapping of world IDs to validated `WorldFixture` values. It clones the selected fixture into a fresh `SyntheticWorld` for every run. The CLI passes the loaded corpus worlds.
