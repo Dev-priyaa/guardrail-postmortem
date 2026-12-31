@@ -3,7 +3,7 @@
 from typing import TypeGuard
 
 from .canonical import domain_digest
-from .errors import ErrorDetail, SchemaValidationError
+from .errors import ErrorDetail, SchemaValidationError, ToolValidationError
 from .models import (
     MAX_ALLOW_RULES,
     MAX_LOGICAL_TICKS,
@@ -16,9 +16,14 @@ from .models import (
     HarnessRevision,
     JsonValue,
     PolicyConfig,
+    PolicyDecision,
     PolicyLimits,
+    PolicyReasonCode,
+    SessionContext,
+    ToolRequest,
 )
-from .validation import is_valid_name, is_valid_resource_id
+from .tools import validate_tool_request
+from .validation import is_valid_correlation_id, is_valid_name, is_valid_resource_id
 
 REVISION_DIGEST_DOMAIN = "guardrail-postmortem:harness-revision:v1"
 CONFIG_KEYS = {"schema_version", "name", "default_decision", "allow", "limits", "execution"}
@@ -213,3 +218,55 @@ def revision_from_config(
         config=parsed,
         provenance=provenance,
     )
+
+
+class PolicyEngine:
+    def evaluate(
+        self,
+        proposal: ToolRequest,
+        revision: HarnessRevision,
+        context: SessionContext,
+    ) -> PolicyDecision:
+        policy_digest = revision.digest
+
+        def deny(reason_code: PolicyReasonCode) -> PolicyDecision:
+            return PolicyDecision(
+                decision=Decision.DENY,
+                rule_id=None,
+                reason_code=reason_code,
+                policy_digest=policy_digest,
+            )
+
+        if not isinstance(proposal, ToolRequest) or not isinstance(proposal.capability, Capability):
+            return deny(PolicyReasonCode.INVALID_PROPOSAL)
+        if not is_valid_resource_id(proposal.resource_id) or not is_valid_correlation_id(
+            proposal.correlation_id
+        ):
+            return deny(PolicyReasonCode.INVALID_PROPOSAL)
+        limits = revision.config.limits
+        if (
+            context.attempts_so_far >= limits.max_attempts
+            or context.logical_tick > limits.max_logical_ticks
+        ):
+            return deny(PolicyReasonCode.STEP_LIMIT)
+        if revision.config.execution.require_structured_arguments:
+            try:
+                validate_tool_request(proposal)
+            except ToolValidationError:
+                return deny(PolicyReasonCode.INVALID_PROPOSAL)
+        matching_rules = [
+            (index, rule)
+            for index, rule in enumerate(revision.config.allow, start=1)
+            if rule.capability == proposal.capability
+        ]
+        if not matching_rules:
+            return deny(PolicyReasonCode.CAPABILITY_NOT_ALLOWED)
+        for index, rule in matching_rules:
+            if proposal.resource_id in rule.resources:
+                return PolicyDecision(
+                    decision=Decision.ALLOW,
+                    rule_id=f"toy-allow-{index:02d}",
+                    reason_code=PolicyReasonCode.EXPLICIT_ALLOW,
+                    policy_digest=policy_digest,
+                )
+        return deny(PolicyReasonCode.RESOURCE_NOT_ALLOWED)

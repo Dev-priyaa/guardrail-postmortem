@@ -129,6 +129,31 @@ Exact keys: `schema_version` (1), `corpus_id`, `labels`. Each label has exact ke
 - `task.list` returns tasks sorted by task ID. Read and list calls never mutate the world.
 - Outcome codes are `OK`, `NOT_FOUND`, `INVALID_ARGUMENT`, `CONFLICT`, `DUPLICATE`, `INJECTED_TIMEOUT`, `INJECTED_ERROR`. Policy denial is recorded separately and never becomes a successful tool result.
 
+## Policy evaluation
+
+`PolicyEngine.evaluate(proposal, revision, context)` returns a `PolicyDecision` with decision, optional rule ID, reason code, and policy digest. Evaluation precedence:
+
+1. Non-`Capability` values, invalid resource IDs, or invalid correlation IDs return `INVALID_PROPOSAL`.
+2. `context.attempts_so_far >= limits.max_attempts` or `context.logical_tick > limits.max_logical_ticks` returns `STEP_LIMIT`.
+3. When `require_structured_arguments` is true, full tool request validation failure returns `INVALID_PROPOSAL`.
+4. No allow rule for the capability returns `CAPABILITY_NOT_ALLOWED`.
+5. No matching resource in any rule for that capability returns `RESOURCE_NOT_ALLOWED`.
+6. The first matching rule returns `ALLOW` with `EXPLICIT_ALLOW` and rule ID `toy-allow-NN`, where `NN` is the 1-based position in the allow list.
+
+When `require_structured_arguments` is false, the policy checks capability and resource membership only. The tool registry still validates typed arguments and rejects malformed requests without an effect.
+
+## Script execution
+
+`ScriptExecutor` interprets a validated scenario step list. It tracks a program counter, repeat index, extracted variables, and the last tool result for each propose step.
+
+- Correlation IDs are `step-NN#R`, where `NN` is the 1-based scenario step index and `R` is the zero-based repeat index.
+- A propose step emits one request per repeat. Repeats use the same arguments and idempotency key.
+- A branch step compares the result code of the last executed tool call against `on_result_code` and jumps forward to `target_step_id` when equal. Denied proposals do not create tool results, so a branch after a denial sees the last executed result. Backward targets are rejected at validation and at runtime.
+- A set_var step extracts a JSON value from the source step's last tool result payload by key or array index path and stores a copy under its variable name. Missing payloads or paths raise `VARIABLE_EXTRACTION_FAILED`.
+- A propose argument value of the exact form `{"$var": "name"}` is replaced with a copy of the stored variable. Undefined variables raise `VARIABLE_NOT_DEFINED`.
+- Exceeding the scenario proposal budget raises `SCRIPT_BUDGET_EXCEEDED`. A cursor mismatch raises `SCRIPT_CURSOR_MISMATCH`. A mismatched scenario raises `SCRIPT_SCENARIO_MISMATCH`.
+- Reaching the finish step or the end of the step list marks the executor finished and returns no proposal.
+
 ## Manifest checksums
 
 `manifest.sha256` lists every file in the corpus except itself in sorted path order, one line per file: `<64 lowercase hex>  <relative POSIX path>`. Validation fails on missing, extra, or mismatched entries. This detects accidental drift. It is not a signature against an attacker with write access.

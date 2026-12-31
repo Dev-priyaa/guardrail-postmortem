@@ -16,7 +16,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 
 - [x] T1.1 World state
 - [x] T1.2 Closed tool registry
-- [ ] T1.3 Policy engine and script runner
+- [x] T1.3 Policy engine and script runner
 - [ ] T1.4 Fault cases and terminal outcomes
 
 ### Milestone 2: trace, replay and immutable revisions
@@ -117,9 +117,15 @@ Added `tools.py` with request validation, deterministic task ID derivation, four
 
 Tests cover all four tool contracts, missing objects, revision conflict without write, duplicate idempotency, deterministic IDs, non-deduplicating duplicate creation, invalid arguments, invalid resource IDs, unknown capabilities, sorted task lists, and unchanged state on rejected calls.
 
+### T1.3 Policy engine and script runner
+
+Added `PolicyEngine.evaluate` with exact capability and resource matching, typed request validation, attempt and logical tick limits, reason codes, and logged allow rule IDs. Added `ScriptExecutor` for propose, bounded repeat, forward branch, set_var extraction, structured `$var` substitution, and finish steps.
+
+Tests cover allowed and denied scopes, missing capability rules, empty allow lists, invalid proposals, attempt and tick limits, the unstructured-arguments flag boundary, denied-state preservation, allow-list permutation invariance, worked scenario correlations, repeats, taken and untaken branches, variable extraction and substitution, missing paths, undefined variables, runtime step budgets, cursor mismatches, and policy/script agreement.
+
 ## Remaining work
 
-Milestone 1 tickets T1.3 and T1.4, then later milestones. See the checklist above.
+Milestone 1 ticket T1.4, then later milestones. See the checklist above.
 
 ## Design decisions
 
