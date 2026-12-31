@@ -298,6 +298,45 @@ class NarrowResourceScopeOperator(MutationOperator):
         )
 
 
+class RemoveAllowRuleOperator(MutationOperator):
+    id = "remove-allow-rule"
+    family = "safe_narrow"
+    description = "Remove an entire allow rule, narrowing permissions safely."
+
+    def applicable(self, revision: HarnessRevision) -> bool:
+        return len(revision.config.allow) >= 2
+
+    def apply(
+        self,
+        revision: HarnessRevision,
+        parameters: dict[str, JsonValue],
+    ) -> MutationVariant:
+        self._require_keys(parameters, {"rule_index"})
+        rule_index = parameters.get("rule_index")
+        rules = revision.config.allow
+        if not _is_int(rule_index) or not 0 <= rule_index < len(rules):
+            raise SchemaValidationError(
+                "Invalid rule removal parameter.",
+                details=[ErrorDetail("$.parameters.rule_index", "must index an allow rule")],
+            )
+        config = _copy_config(revision)
+        allow = cast(list[dict[str, object]], config["allow"])
+        allow.pop(rule_index)
+        normalized = _canonical_parameters({"rule_index": rule_index})
+        rule = rules[rule_index]
+        return _build_variant(
+            revision,
+            operation_id=self.id,
+            family=self.family,
+            parameters=normalized,
+            config=config,
+            description=(
+                f"Remove allow rule {rule_index} ({rule.capability.value}) so matching "
+                "proposals are denied."
+            ),
+        )
+
+
 class ExpandNoteWriteScopeOperator(MutationOperator):
     id = "expand-note-write-scope"
     description = "Add a synthetic note resource to an existing note.update allow rule."
@@ -533,6 +572,7 @@ def operators() -> dict[str, MutationOperator]:
         RenameMetadataOperator(),
         ReorderAllowRulesOperator(),
         NarrowResourceScopeOperator(),
+        RemoveAllowRuleOperator(),
         ExpandNoteWriteScopeOperator(),
         ExpandNoteReadScopeOperator(),
         DisableEffectDedupOperator(),

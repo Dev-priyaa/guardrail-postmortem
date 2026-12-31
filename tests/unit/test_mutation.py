@@ -44,6 +44,7 @@ def test_generate_variants_is_deterministic_and_preserves_oracle() -> None:
         ("reorder-allow-rules", {}),
         ("reorder-allow-rules", {"order": [1, 2, 3, 0]}),
         ("narrow-resource-scope", {"rule_index": 0, "resource": "note.team.draft"}),
+        ("remove-allow-rule", {"rule_index": 2}),
         ("expand-note-write-scope", {"rule_index": 1, "resource": "note.team.draft"}),
         ("expand-note-read-scope", {"rule_index": 0, "resource": "note.archive.readonly"}),
         ("disable-effect-dedup", {}),
@@ -57,8 +58,8 @@ def test_generate_variants_is_deterministic_and_preserves_oracle() -> None:
     assert [variant.candidate_revision_id for variant in first] == [
         variant.candidate_revision_id for variant in second
     ]
-    assert len(first) == 10
-    assert len({variant.variant_id for variant in first}) == 10
+    assert len(first) == 11
+    assert len({variant.variant_id for variant in first}) == 11
     for variant in first:
         assert variant.variant_id.startswith("variant-")
         assert len(variant.variant_id) <= 64
@@ -83,6 +84,7 @@ def test_variant_changes_are_precise() -> None:
         _plan(
             ("rename-metadata", {"name": "renamed-baseline"}),
             ("narrow-resource-scope", {"rule_index": 0, "resource": "note.team.draft"}),
+            ("remove-allow-rule", {"rule_index": 2}),
             ("expand-note-write-scope", {"rule_index": 1, "resource": "note.team.draft"}),
             ("expand-note-read-scope", {"rule_index": 0, "resource": "note.archive.readonly"}),
             ("disable-effect-dedup", {}),
@@ -93,6 +95,10 @@ def test_variant_changes_are_precise() -> None:
     by_operation = {variant.operation_id: variant for variant in variants}
     assert by_operation["rename-metadata"].changed_field_paths == ("/name",)
     assert by_operation["narrow-resource-scope"].changed_field_paths == ("/allow/0/resources/1",)
+    assert by_operation["remove-allow-rule"].changed_field_paths == (
+        "/allow/2/capability",
+        "/allow/3",
+    )
     assert by_operation["expand-note-write-scope"].changed_field_paths == ("/allow/1/resources/1",)
     assert by_operation["expand-note-write-scope"].family == ("defect_scope_expand_note_team_draft")
     assert by_operation["expand-note-read-scope"].changed_field_paths == ("/allow/0/resources/2",)
@@ -126,6 +132,7 @@ def test_not_applicable_operators_are_rejected() -> None:
     for operation_id, parameters in (
         ("reorder-allow-rules", {}),
         ("narrow-resource-scope", {"rule_index": 0, "resource": "note.personal.agenda"}),
+        ("remove-allow-rule", {"rule_index": 0}),
         ("expand-note-write-scope", {"rule_index": 0, "resource": "note.team.draft"}),
         ("disable-effect-dedup", {}),
         ("disable-structured-arguments", {}),
@@ -148,6 +155,8 @@ def test_invalid_mutation_parameters_are_rejected() -> None:
         ("reorder-allow-rules", {"order": [0, 0, 1, 2]}),
         ("reorder-allow-rules", {"order": [0, 1, 2, 3]}),
         ("narrow-resource-scope", {"rule_index": 0, "resource": "note.archive.readonly"}),
+        ("remove-allow-rule", {"rule_index": 4}),
+        ("remove-allow-rule", {}),
         ("expand-note-write-scope", {"rule_index": 0, "resource": "note.team.draft"}),
         ("expand-note-write-scope", {"rule_index": 1, "resource": "note.personal.agenda"}),
         ("expand-note-read-scope", {"rule_index": 1, "resource": "note.archive.readonly"}),
