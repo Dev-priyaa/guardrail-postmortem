@@ -178,6 +178,12 @@ Milestone 2 tickets T2.1 to T2.4, then Milestones 3 through 6. See the checklist
 
 Decisions are recorded in `docs/decisions.md` as they are made. Milestone 1 uses an in-memory engine only. The CLI `--db` option is reserved for Milestone 5 SQLite persistence.
 
+## Publication
+
+Published to the public GitHub repository `Dev-priyaa/guardrail-postmortem` on 2026-12-31. Remote `origin` points to `https://github.com/Dev-priyaa/guardrail-postmortem.git`, branch `main` tracks `origin/main`, and the remote commit matches local `main`.
+
+GitHub Actions CI run `53007926622` passed for commit `ad53d5630d7f41d5910d3f3ea04fcbf057ab05fd`: Python job passed (lint, typecheck, 134 tests, corpus validation, demo) and web job passed (typecheck, 1 test, build). GitHub reported a non-blocking Node.js 20 deprecation annotation for `actions/checkout@v4` and `actions/setup-node@v4`; the jobs still completed on Node 24.
+
 ## Blockers
 
-The intended GitHub repository is not confirmed. `Dev-priyaa/guardrail-postmortem` does not exist on GitHub yet. Commits stay local until the student confirms the repository and visibility.
+None. Milestones 2 through 6 remain open work, not blockers.
