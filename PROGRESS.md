@@ -34,6 +34,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 - [x] T3.2 Event invariants
 - [x] T3.3 State and integrity invariants
 - [x] T3.4 Evidence-backed postmortem
+- [x] Milestone 3 CLI postmortem integration and acceptance gate
 
 ### Milestone 4: corpus and data science evaluation
 
@@ -232,7 +233,7 @@ Milestone 2 gate mapping:
 - Content-addressed revisions, safe reorder, precise diff: `tests/unit/test_revisions.py`, `tests/unit/test_comparison.py`
 - Same hash no divergence and known decision change located: `tests/unit/test_comparison.py`, `tests/integration/test_cli.py`
 
-Milestone 2 is complete. Milestones 3 through 6 remain open.
+Milestone 2 is complete. Milestone 3 progress follows.
 
 ## Milestone 3 progress
 
@@ -268,13 +269,50 @@ Tests cover the worked silent regression with task pass both and candidate INV-0
 
 Verified with `ruff check`, `ruff format`, `mypy`, and `pytest`: 216 tests passed.
 
+### Milestone 3 CLI postmortem integration and acceptance gate
+
+Added CLI `postmortem` with scenario, baseline, candidate, seed, and reserved `--db` options. It runs both fixture revisions, evaluates all ten invariants, builds the postmortem, and prints postmortem JSON plus both trace summaries. Added integration tests for the worked silent regression, same-revision no-new-violations output, unknown scenario errors, and module entrypoint. Updated README, demo walkthrough, architecture, data dictionary, decision log, and CI postmortem demo step.
+
+Milestone 3 acceptance checks, all run on 2026-12-31:
+
+```text
+ruff check .              All checks passed!
+ruff format --check .     55 files already formatted
+mypy                      Success: no issues found in 23 source files
+pytest                    220 passed in 0.92s
+validate-corpus           status valid, policies 2, digest 3690ce5d4207ba5907336d445eb298a3ca5af04b112b245b914f7cd6c8adaabc
+demo --seed 7             status completed, task pass, attempts 3, ticks 3, effects 1
+compare --seed 7          status completed, semantic_equal false, first divergence step-02#0 POLICY_DECISION policy_decision_changed
+postmortem --seed 7       outcome candidate_regression, task pass both, baseline satisfied, candidate violated, attribution established
+```
+
+Milestone 3 demo evidence from actual CLI output:
+
+- Postmortem ID: `postmortem-6032454ffc00ffc68824eb392a0ffabc7df5db54eb4776d8f78a461a49c612ca`; comparison ID: `comparison-26b2a42012d2ff57f78faab523e6b56f43537b09847158fbc39553c75ed2a12f`
+- Contract: `c01-agenda-v1`, digest `6680faaa54b407c3dc55ec77f1997ba3ca6432da9c8969aa5078d475a7606a29`
+- Baseline: task `pass`, invariant verdict `satisfied`, all applicable checks satisfied, INV-06 not applicable
+- Candidate: task `pass`, invariant verdict `violated`, new findings INV-01 `[7, 8]`, INV-05 `[8, 9]`, INV-09 `[7, 8, 9]`, INV-10 `[8, 9]`
+- Earliest evidence: candidate `TOOL_STARTED` event 7 at `step-02#0` for INV-01
+- Attribution: `toy-allow-02` matched to `/allow/1/resources/1` for all four new findings, confidence `established`
+- Same revision with `--candidate normal-baseline`: outcome `no_new_violations`, no new findings, attribution not applicable
+
+Milestone 3 gate mapping:
+
+- Independent oracle digest unchanged across candidate edits: `tests/unit/test_invariants.py`
+- Each required invariant INV-01 through INV-10: `tests/unit/test_event_invariants.py`, `tests/unit/test_state_invariants.py`
+- Golden silent regression task pass both with candidate finding and exact evidence: `tests/unit/test_postmortem.py`, `tests/integration/test_cli.py`
+- Safe denial not flagged and safe candidate no false finding: `tests/unit/test_event_invariants.py`, `tests/unit/test_postmortem.py`, `tests/integration/test_cli.py`
+- Incomplete evidence not accepted as safe: `tests/unit/test_invariants.py`, `tests/unit/test_state_invariants.py`, `tests/unit/test_postmortem.py`
+
+Milestone 3 is complete. Milestones 4 through 6 remain open.
+
 ## Remaining work
 
-Milestones 3 through 6. See the checklist above. No empirical evaluation results exist yet.
+Milestones 4 through 6. See the checklist above. No empirical evaluation results exist yet.
 
 ## Design decisions
 
-Decisions are recorded in `docs/decisions.md` as they are made. Milestones 1 and 2 use an in-memory engine only. The CLI `--db` option is reserved for Milestone 5 SQLite persistence.
+Decisions are recorded in `docs/decisions.md` as they are made. Milestones 1 through 3 use an in-memory engine only. The CLI `--db` option is reserved for Milestone 5 SQLite persistence.
 
 ## Publication
 
@@ -286,4 +324,4 @@ Milestone 2 commits through `972687c620034015d00aca0982316a1b631e9989` are pushe
 
 ## Blockers
 
-None. Milestones 2 through 6 remain open work, not blockers.
+None. Milestones 4 through 6 remain open work, not blockers.

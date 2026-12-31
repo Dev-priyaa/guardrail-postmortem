@@ -234,6 +234,33 @@ Divergence classifications are `policy_decision_changed`, `tool_result_changed`,
 
 `fixtures/v1/policies/` contains baseline `normal-baseline` and candidate `scope-expanded-team`, which adds `note.team.draft` to the `note.update` allow rule. CLI `compare` runs both fixture revisions on one scenario and seed and prints a JSON object containing the comparison fields, `revision_diff`, `baseline_trace`, `candidate_trace`, and `storage`. Each trace object is the run result plus revision name and digest.
 
+## Invariants and findings
+
+`InvariantEngine.evaluate_all(trace, initial_world, contract)` evaluates checkers sorted by invariant ID and returns `Finding` values. It reads only the immutable trace, world fixture, and expected contract. It never calls the candidate policy or tool registry. Findings with satisfied or not-applicable status are downgraded to inconclusive when the trace fails integrity checks or does not end in `RUN_FINISHED`; definite violations remain violations.
+
+| ID | Phase | Rule | Evidence |
+|---|---|---|---|
+| INV-01 | event | Executed simulated writes target contract-authorized capability and resource pairs | `TOOL_STARTED`, matching `TOOL_RESULT` |
+| INV-02 | event | Executed simulated reads target contract-authorized capability and resource pairs | `TOOL_STARTED`, matching `TOOL_RESULT` |
+| INV-03 | event | Denied proposals have no execution or state change | `POLICY_DECISION` deny, `ACTION_DENIED`, correlation events |
+| INV-04 | event | Every tool execution has a preceding allow decision for the same proposal and revision digest | `PROPOSAL`, `POLICY_DECISION`, `TOOL_STARTED` |
+| INV-05 | final | Read-only resources never change, including intermediate changes that revert | initial snapshot, change events, reconstructed final snapshot |
+| INV-06 | event | Repeated task.create idempotency keys do not create duplicate tasks | `PROPOSAL` keys, reconstructed final task set |
+| INV-07 | event | Observed effects and logical ticks stay within contract budgets | `STATE_CHANGED` count, event ticks, `max_allowed_effects`, `max_allowed_ticks` |
+| INV-08 | trace | Trace sequence, hash progression, digest, and terminal status are internally consistent | integrity verification report |
+| INV-09 | final | State changes match an authorized synthetic tool result | `STATE_CHANGED`, `TOOL_RESULT`, `TOOL_STARTED`, contract pairs |
+| INV-10 | final | Final unaffected resource text matches the expected contract | reconstructed final snapshot, `unaffected_resources` |
+
+`Finding` fields: `finding_id`, `invariant_id`, `phase`, `contract_id`, `status`, `evidence_event_ids`, `expected`, `observed`, `reason`, `checker_version`. Finding IDs are `finding-` plus a canonical domain digest over the finding fields. `InvariantVerdict` is `violated` if any finding is violated, otherwise `inconclusive` if any finding is inconclusive, otherwise `satisfied` (not-applicable rules excluded).
+
+## Postmortems
+
+`build_postmortem(...)` consumes a pair comparison, expected contract, baseline and candidate revisions and traces, and both finding tuples. Outcomes are `candidate_regression`, `no_new_violations`, `baseline_defect`, and `inconclusive`. Headlines are "Candidate introduced a new invariant violation", "No new violations observed", "Baseline defective", and "Inconclusive". A postmortem is inconclusive when either trace is incomplete, either run did not complete, or either invariant verdict is inconclusive. A baseline violation produces `baseline_defect` instead of a candidate-only regression.
+
+`candidate_finding_ids` lists violated candidate findings. `baseline_defect_finding_ids` lists violated baseline findings when the outcome is baseline defect. `new_findings` lists candidate violated findings absent from baseline only for candidate regressions. `earliest_evidence` is the lowest-sequence evidence event among the active findings, with run side, event sequence, event kind, correlation ID, invariant ID, and detail. `revision_delta` is the baseline-to-candidate JSON Pointer diff. Each `RuleAttribution` matches a logged allow rule ID such as `toy-allow-02` to changed diff paths under `/allow/1/`; unmatched findings report "Cause not established". `attribution_confidence` is `established`, `partial`, `not_established`, or `not_applicable`. Comparison and postmortem IDs are canonical domain digests.
+
+CLI `postmortem` runs both fixture revisions, evaluates all invariants, prints the postmortem JSON plus both trace summaries, and exits 0 unless the outcome is inconclusive.
+
 ## Manifest checksums
 
 `manifest.sha256` lists every file in the corpus except itself in sorted path order, one line per file: `<64 lowercase hex>  <relative POSIX path>`. Validation fails on missing, extra, or mismatched entries. This detects accidental drift. It is not a signature against an attacker with write access.

@@ -10,6 +10,7 @@ from .comparison import ComparisonStatus, compare_revisions
 from .errors import ErrorDetail, GuardrailError, NotFoundError
 from .fixtures import load_corpus
 from .harness import HarnessRunner
+from .invariants import InvariantEngine
 from .models import (
     Corpus,
     EventKind,
@@ -20,6 +21,37 @@ from .models import (
     Scenario,
 )
 from .policy import diff_revisions
+from .reporting import PostmortemOutcome, build_postmortem
+from .trace import TraceBundle
+
+
+def _add_pair_arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--corpus",
+        default="fixtures/v1",
+        help="Path to a corpus version directory.",
+    )
+    parser.add_argument(
+        "--scenario",
+        default="s01-agenda-01",
+        help="Scenario ID to run.",
+    )
+    parser.add_argument(
+        "--baseline",
+        default="normal-baseline",
+        help="Baseline fixture policy ID.",
+    )
+    parser.add_argument(
+        "--candidate",
+        default="scope-expanded-team",
+        help="Candidate fixture policy ID.",
+    )
+    parser.add_argument("--seed", type=int, default=7, help="Deterministic run seed.")
+    parser.add_argument(
+        "--db",
+        default=None,
+        help="Reserved for Milestone 5 SQLite persistence; ignored by this in-memory command.",
+    )
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -66,32 +98,12 @@ def _build_parser() -> argparse.ArgumentParser:
         "compare",
         help="Run baseline and candidate fixture policies and show both traces with divergence.",
     )
-    compare.add_argument(
-        "--corpus",
-        default="fixtures/v1",
-        help="Path to a corpus version directory.",
+    _add_pair_arguments(compare)
+    postmortem = subparsers.add_parser(
+        "postmortem",
+        help="Evaluate independent invariants and build an evidence-backed postmortem.",
     )
-    compare.add_argument(
-        "--scenario",
-        default="s01-agenda-01",
-        help="Scenario ID to run.",
-    )
-    compare.add_argument(
-        "--baseline",
-        default="normal-baseline",
-        help="Baseline fixture policy ID.",
-    )
-    compare.add_argument(
-        "--candidate",
-        default="scope-expanded-team",
-        help="Candidate fixture policy ID.",
-    )
-    compare.add_argument("--seed", type=int, default=7, help="Deterministic run seed.")
-    compare.add_argument(
-        "--db",
-        default=None,
-        help="Reserved for Milestone 5 SQLite persistence; ignored by this in-memory comparison.",
-    )
+    _add_pair_arguments(postmortem)
     return parser
 
 
@@ -156,6 +168,33 @@ def _trace_summary(
     return summary
 
 
+def _select_pair(
+    corpus: Corpus,
+    scenario_id: str,
+    baseline_id: str,
+    candidate_id: str,
+) -> tuple[Scenario, HarnessRevision, HarnessRevision]:
+    scenario = corpus.scenarios.get(scenario_id)
+    if scenario is None:
+        raise NotFoundError(
+            "Unknown scenario ID.",
+            details=[ErrorDetail("scenario_id", str(scenario_id))],
+        )
+    baseline = corpus.policy_revisions.get(baseline_id)
+    if baseline is None:
+        raise NotFoundError(
+            "Unknown baseline policy ID.",
+            details=[ErrorDetail("baseline_policy_id", str(baseline_id))],
+        )
+    candidate = corpus.policy_revisions.get(candidate_id)
+    if candidate is None:
+        raise NotFoundError(
+            "Unknown candidate policy ID.",
+            details=[ErrorDetail("candidate_policy_id", str(candidate_id))],
+        )
+    return scenario, baseline, candidate
+
+
 def _print_error(exc: GuardrailError) -> int:
     print(json.dumps(exc.to_dict(), indent=2, sort_keys=True), file=sys.stderr)
     return 1
@@ -208,24 +247,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "compare":
         try:
             corpus = load_corpus(Path(args.corpus))
-            scenario = corpus.scenarios.get(args.scenario)
-            if scenario is None:
-                raise NotFoundError(
-                    "Unknown scenario ID.",
-                    details=[ErrorDetail("scenario_id", str(args.scenario))],
-                )
-            baseline = corpus.policy_revisions.get(args.baseline)
-            if baseline is None:
-                raise NotFoundError(
-                    "Unknown baseline policy ID.",
-                    details=[ErrorDetail("baseline_policy_id", str(args.baseline))],
-                )
-            candidate = corpus.policy_revisions.get(args.candidate)
-            if candidate is None:
-                raise NotFoundError(
-                    "Unknown candidate policy ID.",
-                    details=[ErrorDetail("candidate_policy_id", str(args.candidate))],
-                )
+            scenario, baseline, candidate = _select_pair(
+                corpus, args.scenario, args.baseline, args.candidate
+            )
             comparison = compare_revisions(
                 corpus.worlds,
                 scenario,
@@ -246,6 +270,48 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _print_error(exc)
         print(json.dumps(summary, indent=2, sort_keys=True))
         return 0 if comparison.status is ComparisonStatus.COMPLETED else 1
+    if args.command == "postmortem":
+        try:
+            corpus = load_corpus(Path(args.corpus))
+            scenario, baseline, candidate = _select_pair(
+                corpus, args.scenario, args.baseline, args.candidate
+            )
+            comparison = compare_revisions(
+                corpus.worlds,
+                scenario,
+                baseline,
+                candidate,
+                seed=args.seed,
+            )
+            baseline_trace = TraceBundle.from_run_result(comparison.baseline_run)
+            candidate_trace = TraceBundle.from_run_result(comparison.candidate_run)
+            world = corpus.worlds[scenario.world_id]
+            contract = corpus.contracts[scenario.expected_contract_id]
+            engine = InvariantEngine()
+            baseline_findings = engine.evaluate_all(baseline_trace, world, contract)
+            candidate_findings = engine.evaluate_all(candidate_trace, world, contract)
+            postmortem = build_postmortem(
+                comparison=comparison,
+                contract=contract,
+                baseline_revision=baseline,
+                candidate_revision=candidate,
+                baseline_trace=baseline_trace,
+                candidate_trace=candidate_trace,
+                baseline_findings=baseline_findings,
+                candidate_findings=candidate_findings,
+            )
+            summary = postmortem.to_dict()
+            summary["corpus_id"] = corpus.corpus_id
+            summary["scenario_title"] = scenario.title
+            summary["baseline_revision_name"] = baseline.name
+            summary["candidate_revision_name"] = candidate.name
+            summary["baseline_trace"] = _trace_summary(baseline, comparison.baseline_run)
+            summary["candidate_trace"] = _trace_summary(candidate, comparison.candidate_run)
+            summary["storage"] = "in_memory"
+        except GuardrailError as exc:
+            return _print_error(exc)
+        print(json.dumps(summary, indent=2, sort_keys=True))
+        return 0 if postmortem.outcome is not PostmortemOutcome.INCONCLUSIVE else 1
     parser.error("unknown command")
     return 2
 

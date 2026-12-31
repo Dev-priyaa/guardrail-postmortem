@@ -85,3 +85,9 @@ The frozen v1 corpus includes candidate policy `scope-expanded-team` alongside `
 Status: accepted (Milestone 3).
 
 INV-07 checks both resource-effect and logical tick budgets from the immutable expected contract. The contract schema therefore adds required `max_allowed_ticks`, an integer from 1 to 100. The v1 contract sets it to 8, matching the scenario tick goal and remaining independent of the candidate policy's own limits. The contract digest covers the new field. Candidate revision edits cannot change the contract digest.
+
+## ADR-015: Postmortem outcome rules and conservative attribution
+
+Status: accepted (Milestone 3).
+
+Postmortems require complete comparison and trace evidence, a completed run on both sides, and non-inconclusive invariant verdicts before reporting a regression or safe result. Baseline violations produce `baseline_defect`, not a candidate-only regression. Candidate violations of invariant IDs already violated by the baseline do not become new findings. Rule attribution requires both a logged allow rule ID from a related policy decision and a changed revision diff path under that rule's `/allow/<index>/` prefix. Unmatched findings report "Cause not established" even when the revision diff shows other changes. Earliest evidence is chosen by event sequence, invariant ID, and finding ID.

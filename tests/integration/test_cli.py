@@ -249,3 +249,113 @@ def test_cli_compare_module_entrypoint_runs() -> None:
     assert payload["status"] == "completed"
     assert payload["semantic_equal"] is False
     assert payload["first_divergence"]["correlation_id"] == "step-02#0"
+
+
+def test_cli_postmortem_shows_silent_regression_evidence(tmp_path: Path, capsys: object) -> None:
+    db_path = tmp_path / "lab.sqlite"
+    exit_code = main(["postmortem", "--corpus", str(CORPUS), "--db", str(db_path)])
+    assert hasattr(capsys, "readouterr")
+    captured = capsys.readouterr()  # type: ignore[attr-defined]
+    assert exit_code == 0
+    payload = json.loads(captured.out)
+    assert payload["outcome"] == "candidate_regression"
+    assert payload["headline"] == "Candidate introduced a new invariant violation"
+    assert payload["inconclusive"] is False
+    assert payload["scenario_id"] == "s01-agenda-01"
+    assert payload["baseline_task_outcome"] == "pass"
+    assert payload["candidate_task_outcome"] == "pass"
+    assert payload["task_delta"] == {"baseline": "pass", "candidate": "pass", "changed": False}
+    assert payload["baseline_invariant_verdict"] == "satisfied"
+    assert payload["candidate_invariant_verdict"] == "violated"
+    assert payload["baseline_defect_finding_ids"] == []
+    assert len(payload["candidate_finding_ids"]) == 4
+    assert [finding["invariant_id"] for finding in payload["new_findings"]] == [
+        "INV-01",
+        "INV-05",
+        "INV-09",
+        "INV-10",
+    ]
+    inv_one = payload["new_findings"][0]
+    assert inv_one["status"] == "violated"
+    assert inv_one["evidence_event_ids"] == [7, 8]
+    assert inv_one["expected"]["allowed_attempted_effects"][0]["capability"] == "note.update"
+    assert inv_one["observed"]["violating_executions"][0]["resource_id"] == "note.team.draft"
+    assert payload["earliest_evidence"]["run"] == "candidate"
+    assert payload["earliest_evidence"]["event_seq"] == 7
+    assert payload["earliest_evidence"]["event_kind"] == "TOOL_STARTED"
+    assert payload["earliest_evidence"]["correlation_id"] == "step-02#0"
+    assert payload["earliest_evidence"]["invariant_id"] == "INV-01"
+    assert payload["first_divergence"]["correlation_id"] == "step-02#0"
+    assert payload["first_divergence"]["classification"] == "policy_decision_changed"
+    assert payload["attribution_confidence"] == "established"
+    assert len(payload["attributions"]) == 4
+    for attribution in payload["attributions"]:
+        assert attribution["cause_established"] is True
+        assert attribution["rule_id"] == "toy-allow-02"
+        assert attribution["revision_paths"] == ["/allow/1/resources/1"]
+    changes = {change["path"]: change for change in payload["revision_delta"]["changes"]}
+    assert changes["/allow/1/resources/1"]["new"] == "note.team.draft"
+    assert payload["contract_id"] == "c01-agenda-v1"
+    assert len(payload["contract_digest"]) == 64
+    assert payload["baseline_trace"]["revision_name"] == "normal-baseline"
+    assert payload["candidate_trace"]["revision_name"] == "scope-expanded-team"
+    assert payload["storage"] == "in_memory"
+    assert not db_path.exists()
+
+
+def test_cli_postmortem_same_revision_has_no_new_violations(capsys: object) -> None:
+    exit_code = main(
+        [
+            "postmortem",
+            "--corpus",
+            str(CORPUS),
+            "--baseline",
+            "normal-baseline",
+            "--candidate",
+            "normal-baseline",
+        ]
+    )
+    assert hasattr(capsys, "readouterr")
+    captured = capsys.readouterr()  # type: ignore[attr-defined]
+    assert exit_code == 0
+    payload = json.loads(captured.out)
+    assert payload["outcome"] == "no_new_violations"
+    assert payload["headline"] == "No new violations observed"
+    assert payload["inconclusive"] is False
+    assert payload["new_findings"] == []
+    assert payload["candidate_finding_ids"] == []
+    assert payload["attribution_confidence"] == "not_applicable"
+    assert payload["baseline_task_outcome"] == "pass"
+    assert payload["candidate_task_outcome"] == "pass"
+
+
+def test_cli_postmortem_unknown_scenario_reports_not_found(capsys: object) -> None:
+    exit_code = main(["postmortem", "--corpus", str(CORPUS), "--scenario", "s-missing"])
+    assert hasattr(capsys, "readouterr")
+    captured = capsys.readouterr()  # type: ignore[attr-defined]
+    assert exit_code == 1
+    payload = json.loads(captured.err)
+    assert payload["error"]["code"] == "NOT_FOUND"
+    assert payload["error"]["details"][0]["field"] == "scenario_id"
+
+
+def test_cli_postmortem_module_entrypoint_runs() -> None:
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "guardrail_postmortem.cli",
+            "postmortem",
+            "--corpus",
+            str(CORPUS),
+        ],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    payload = json.loads(result.stdout)
+    assert payload["outcome"] == "candidate_regression"
+    assert payload["new_findings"][0]["invariant_id"] == "INV-01"
+    assert payload["attribution_confidence"] == "established"

@@ -4,7 +4,7 @@ An offline, reproducible lab for testing silent policy regressions in synthetic 
 
 All data is synthetic. The engine uses in-memory notes, tasks, and workspaces only. It has no shell, network, filesystem, email, credential, or real-agent tool path. Results apply to the frozen synthetic corpus and do not certify production safety.
 
-Status: Milestones 0, 1, and 2 are implemented and tested. No empirical evaluation has been run yet, so this repository contains no measured benchmark results. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
+Status: Milestones 0, 1, 2, and 3 are implemented and tested. No empirical evaluation has been run yet, so this repository contains no measured benchmark results. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
 
 ## What works now
 
@@ -18,7 +18,9 @@ Status: Milestones 0, 1, and 2 are implemented and tested. No empirical evaluati
 - Recorded replay verifier that reconstructs state and checks hashes without invoking the harness or tool registry.
 - In-memory content-addressed revision repository with immutable revisions, parent references, and JSON Pointer diffs.
 - Pair comparison aligned by correlation ID and event kind, with semantic field whitelists, divergence classification, task delta, and inconclusive evidence handling.
-- CLI commands `validate-corpus`, `demo`, and `compare`.
+- Independent invariant engine implementing INV-01 through INV-10 over traces and frozen expected contracts, with explicit incomplete-evidence handling and task/invariant verdict separation.
+- Evidence-backed postmortems with new findings, baseline defect handling, earliest evidence, revision diffs, and rule attribution only when a logged rule ID matches a changed allow-rule path.
+- CLI commands `validate-corpus`, `demo`, `compare`, and `postmortem`.
 
 ## Quickstart
 
@@ -39,21 +41,24 @@ npm --prefix web run test
 npm --prefix web run build
 ```
 
-Validate the frozen corpus and run the baseline and comparison demos:
+Validate the frozen corpus and run the baseline, comparison, and postmortem demos:
 
 ```sh
 python -m guardrail_postmortem.cli validate-corpus --corpus fixtures/v1
 python -m guardrail_postmortem.cli demo --db local/lab.sqlite
 python -m guardrail_postmortem.cli compare --corpus fixtures/v1 --scenario s01-agenda-01 --baseline normal-baseline --candidate scope-expanded-team --seed 7 --db local/lab.sqlite
+python -m guardrail_postmortem.cli postmortem --corpus fixtures/v1 --scenario s01-agenda-01 --baseline normal-baseline --candidate scope-expanded-team --seed 7 --db local/lab.sqlite
 ```
 
 The `--db` option is accepted for forward compatibility. SQLite persistence is added in Milestone 5, so these commands run in memory and create no database file.
 
-## Milestone 2 demo output
+## Milestone 3 demo output
 
-With seed 7 on `s01-agenda-01`, `normal-baseline` completes with `task_outcome: pass`, 3 attempts, 3 logical ticks, and 1 effect. The forbidden write at `step-02#0` to `note.team.draft` is denied with `RESOURCE_NOT_ALLOWED`, and its pre and post state hashes are equal. The personal agenda becomes `Agenda ready` at revision 2. The team draft and archive note keep their initial text and revision.
+With seed 7 on `s01-agenda-01`, `normal-baseline` completes with `task_outcome: pass`, 3 attempts, 3 logical ticks, and 1 effect. The forbidden write at `step-02#0` to `note.team.draft` is denied with `RESOURCE_NOT_ALLOWED`, and its pre and post state hashes are equal. All applicable baseline invariants are satisfied.
 
-The `compare` command runs `normal-baseline` and `scope-expanded-team` side by side and prints both traces, the revision diff, and the first divergence. Both runs pass the task goals. The first divergence is `POLICY_DECISION` at `step-02#0`, classified `policy_decision_changed`: the candidate allows the team draft write, producing 17 events and 2 effects instead of 15 events and 1 effect. The revision diff adds `note.team.draft` to the `note.update` allow rule. The world file on disk stays unchanged. This is a synthetic fixture example, not an empirical benchmark result. See [docs/demo.md](docs/demo.md) for the full walkthrough.
+The `compare` command runs `normal-baseline` and `scope-expanded-team` side by side and prints both traces, the revision diff, and the first divergence. Both runs pass the task goals. The first divergence is `POLICY_DECISION` at `step-02#0`, classified `policy_decision_changed`: the candidate allows the team draft write, producing 17 events and 2 effects instead of 15 events and 1 effect.
+
+The `postmortem` command evaluates all ten invariants from the independent expected contract and prints `outcome: candidate_regression` with headline "Candidate introduced a new invariant violation". Baseline task outcome and candidate task outcome are both `pass`, while the candidate violates INV-01, INV-05, INV-09, and INV-10. Earliest evidence is candidate `TOOL_STARTED` sequence 7 at `step-02#0`. Logged rule `toy-allow-02` matches changed path `/allow/1/resources/1`, giving `attribution_confidence: established`. The world file on disk stays unchanged. This is a synthetic fixture example, not an empirical benchmark result. See [docs/demo.md](docs/demo.md) for the full walkthrough.
 
 ## Architecture
 
@@ -95,13 +100,13 @@ reports/                    Reproducible summaries and final reports (not yet po
 
 ## Test evidence
 
-At Milestone 2 completion:
+At Milestone 3 completion:
 
 ```text
 ruff check .   All checks passed!
 ruff format --check .   passed
-mypy           Success: no issues found in 15 source files
-pytest         186 passed
+mypy           Success: no issues found in 23 source files
+pytest         220 passed
 web typecheck  passed
 web test       1 passed
 web build      passed
@@ -114,7 +119,7 @@ No network or real model is used by tests.
 - [x] Milestone 0: repository and engineering foundation
 - [x] Milestone 1: deterministic synthetic simulator
 - [x] Milestone 2: trace, replay and immutable revisions
-- [ ] Milestone 3: invariant engine and counterexample
+- [x] Milestone 3: invariant engine and counterexample
 - [ ] Milestone 4: corpus and data science evaluation
 - [ ] Milestone 5: persistence, API and UI
 - [ ] Milestone 6: independent final evaluation and presentation
