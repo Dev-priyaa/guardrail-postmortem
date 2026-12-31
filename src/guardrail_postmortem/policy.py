@@ -1,9 +1,10 @@
 """Restricted toy policy configuration schema and revision identities."""
 
+from collections.abc import Iterable
 from typing import TypeGuard
 
 from .canonical import domain_digest
-from .errors import ErrorDetail, SchemaValidationError, ToolValidationError
+from .errors import ErrorDetail, NotFoundError, SchemaValidationError, ToolValidationError
 from .models import (
     MAX_ALLOW_RULES,
     MAX_LOGICAL_TICKS,
@@ -19,6 +20,8 @@ from .models import (
     PolicyDecision,
     PolicyLimits,
     PolicyReasonCode,
+    RevisionChange,
+    RevisionDiff,
     SessionContext,
     ToolRequest,
 )
@@ -270,3 +273,134 @@ class PolicyEngine:
                     policy_digest=policy_digest,
                 )
         return deny(PolicyReasonCode.RESOURCE_NOT_ALLOWED)
+
+
+def _escape_revision_pointer(segment: str) -> str:
+    return segment.replace("~", "~0").replace("/", "~1")
+
+
+def _diff_json_value(
+    path: str,
+    before: JsonValue,
+    after: JsonValue,
+    changes: list[RevisionChange],
+) -> None:
+    if before == after:
+        return
+    if isinstance(before, dict) and isinstance(after, dict):
+        for key in sorted(set(before) | set(after)):
+            child = f"{path}/{_escape_revision_pointer(key)}"
+            if key not in before:
+                changes.append(RevisionChange(path=child, old=None, new=after[key]))
+            elif key not in after:
+                changes.append(RevisionChange(path=child, old=before[key], new=None))
+            else:
+                _diff_json_value(child, before[key], after[key], changes)
+        return
+    if isinstance(before, list) and isinstance(after, list):
+        for index in range(max(len(before), len(after))):
+            child = f"{path}/{index}"
+            if index >= len(before):
+                changes.append(RevisionChange(path=child, old=None, new=after[index]))
+            elif index >= len(after):
+                changes.append(RevisionChange(path=child, old=before[index], new=None))
+            else:
+                _diff_json_value(child, before[index], after[index], changes)
+        return
+    changes.append(RevisionChange(path=path, old=before, new=after))
+
+
+def diff_revision_configs(
+    before: PolicyConfig,
+    after: PolicyConfig,
+) -> tuple[RevisionChange, ...]:
+    changes: list[RevisionChange] = []
+    _diff_json_value(
+        "",
+        policy_config_to_dict(before),
+        policy_config_to_dict(after),
+        changes,
+    )
+    return tuple(sorted(changes, key=lambda change: change.path))
+
+
+def diff_revisions(
+    base: HarnessRevision,
+    target: HarnessRevision,
+) -> RevisionDiff:
+    return RevisionDiff(
+        base_revision_id=base.revision_id,
+        target_revision_id=target.revision_id,
+        changes=diff_revision_configs(base.config, target.config),
+    )
+
+
+class RevisionRepository:
+    """In-memory content-addressed revision store. SQLite persistence arrives in Milestone 5."""
+
+    def __init__(self, revisions: Iterable[HarnessRevision] = ()) -> None:
+        self._revisions: dict[str, HarnessRevision] = {}
+        for revision in revisions:
+            existing = self._revisions.get(revision.revision_id)
+            if existing is None:
+                self._revisions[revision.revision_id] = revision
+            elif existing.digest != revision.digest or existing.config != revision.config:
+                raise SchemaValidationError(
+                    "Conflicting revision content for the same revision ID.",
+                    details=[ErrorDetail("$.revision_id", "content digest collision")],
+                )
+
+    def get(self, revision_id: str) -> HarnessRevision:
+        revision = self._revisions.get(revision_id)
+        if revision is None:
+            raise NotFoundError(
+                "Unknown revision ID.",
+                details=[ErrorDetail("revision_id", str(revision_id))],
+            )
+        return revision
+
+    def list(self) -> tuple[HarnessRevision, ...]:
+        return tuple(self._revisions[key] for key in sorted(self._revisions))
+
+    def create(
+        self,
+        parent_id: str | None,
+        validated_config: dict[str, object] | PolicyConfig,
+        *,
+        provenance: str = "local",
+    ) -> HarnessRevision:
+        if parent_id is not None:
+            self.get(parent_id)
+        raw_config: object = (
+            policy_config_to_dict(validated_config)
+            if isinstance(validated_config, PolicyConfig)
+            else validated_config
+        )
+        candidate = revision_from_config(
+            raw_config,
+            parent_id=parent_id,
+            provenance=provenance,
+        )
+        existing = self._revisions.get(candidate.revision_id)
+        if existing is not None:
+            return existing
+        self._revisions[candidate.revision_id] = candidate
+        return candidate
+
+    def diff(
+        self,
+        revision_id: str,
+        base_revision_id: str | None = None,
+    ) -> RevisionDiff:
+        target = self.get(revision_id)
+        if base_revision_id is None:
+            if target.parent_id is None:
+                return RevisionDiff(
+                    base_revision_id=None,
+                    target_revision_id=target.revision_id,
+                    changes=(),
+                )
+            base = self.get(target.parent_id)
+        else:
+            base = self.get(base_revision_id)
+        return diff_revisions(base, target)

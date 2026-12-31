@@ -218,6 +218,12 @@ Recorder sequence rules:
 
 Recorded replay is separate from deterministic rerun. A rerun executes the same scenario, revision, and seed through the harness and must produce the same `trace_digest`. Recorded replay reads saved events and reconstructs state without executing anything.
 
+## Revision repository and diffs
+
+`RevisionRepository` is an in-memory content-addressed store for Milestone 2. SQLite persistence arrives in Milestone 5. `create(parent_id, validated_config, provenance="local")` validates the config again, checks that a parent exists when given, computes the content digest and `rev-<sha256>` ID, and returns an existing revision unchanged when the same content is already stored. Existing revisions are frozen dataclasses and are never mutated. `get(revision_id)` raises `NotFoundError` for unknown IDs. `list()` returns revisions sorted by revision ID.
+
+`diff_revisions(base, target)` compares canonical policy configs with JSON Pointer paths and sorted output. Examples: `/name`, `/allow/1/resources/1`, `/limits/max_attempts`, `/execution/deduplicate_effects`. Array indices are stable positions in the configuration list. `RevisionRepository.diff(revision_id, base_revision_id=None)` compares against the parent when no base is given; a baseline with no parent returns an empty change list. `RevisionDiff.to_dict()` is JSON-restricted and canonicalizable.
+
 ## Manifest checksums
 
 `manifest.sha256` lists every file in the corpus except itself in sorted path order, one line per file: `<64 lowercase hex>  <relative POSIX path>`. Validation fails on missing, extra, or mismatched entries. This detects accidental drift. It is not a signature against an attacker with write access.

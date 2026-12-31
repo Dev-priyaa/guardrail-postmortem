@@ -24,7 +24,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 
 - [x] T2.1 Typed trace recorder
 - [x] T2.2 Replay verifier
-- [ ] T2.3 Revisions and diff
+- [x] T2.3 Revisions and diff
 - [ ] T2.4 Pair comparison
 
 ### Milestone 3: invariant engine and counterexample
@@ -184,9 +184,15 @@ Added `replay.py` with `ReplayVerifier`, `ReplayState`, and `ReplayStep`. Record
 
 Tests cover golden baseline replay with tools and runner blocked, multiple effects including task creation, denied golden trace with no state change, tampered and truncated bundles, mismatched initial worlds, tampered state hashes, snapshot round-trip, and metadata behavior from T2.1.
 
+### T2.3 Revisions and diff
+
+Added `RevisionRepository`, `diff_revisions`, `RevisionChange`, and `RevisionDiff`. The repository is content addressed, validates configs and parent references, deduplicates identical content, and keeps stored revisions immutable. Diffs use sorted JSON Pointer paths over canonical policy configs.
+
+Tests cover content-addressed deduplication, parent references, previous-revision immutability, unknown parent and revision errors, invalid config rejection, scope-expansion diff paths, limit and execution-flag diffs, empty diffs for identical configs, allow-list reorder behavior equivalence, fixture revision seeding, and provenance preservation.
+
 ## Remaining work
 
-Milestone 2 tickets T2.3 and T2.4, then Milestones 3 through 6. See the checklist above. No empirical evaluation results exist yet.
+Milestone 2 ticket T2.4, then Milestones 3 through 6. See the checklist above. No empirical evaluation results exist yet.
 
 ## Design decisions
 

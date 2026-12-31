@@ -164,6 +164,31 @@ class StateChange:
     new: JsonValue
 
 
+@dataclass(frozen=True, slots=True)
+class RevisionChange:
+    path: str
+    old: JsonValue
+    new: JsonValue
+
+    def to_dict(self) -> dict[str, JsonValue]:
+        return {"path": self.path, "old": self.old, "new": self.new}
+
+
+@dataclass(frozen=True, slots=True)
+class RevisionDiff:
+    base_revision_id: str | None
+    target_revision_id: str
+    changes: tuple[RevisionChange, ...]
+
+    def to_dict(self) -> dict[str, JsonValue]:
+        changes: list[JsonValue] = [change.to_dict() for change in self.changes]
+        return {
+            "base_revision_id": self.base_revision_id,
+            "target_revision_id": self.target_revision_id,
+            "changes": changes,
+        }
+
+
 type SplitName = Literal["dev", "validation", "holdout"]
 
 
