@@ -248,6 +248,8 @@ Published to the public GitHub repository `Dev-priyaa/guardrail-postmortem` on 2
 
 GitHub Actions CI run `53007926622` passed for commit `ad53d5630d7f41d5910d3f3ea04fcbf057ab05fd`: Python job passed (lint, typecheck, 134 tests, corpus validation, demo) and web job passed (typecheck, 1 test, build). GitHub reported a non-blocking Node.js 20 deprecation annotation for `actions/checkout@v4` and `actions/setup-node@v4`; the jobs still completed on Node 24.
 
+Milestone 2 commits through `972687c620034015d00aca0982316a1b631e9989` are pushed to `origin/main`. GitHub Actions CI run `53015734980` passed for commit `972687c620034015d00aca0982316a1b631e9989`: Python job passed (lint, format, typecheck, 186 tests, corpus validation, demo, compare) and web job passed (typecheck, 1 test, build). The same non-blocking Node.js 20 annotations remain for `actions/checkout@v4`, `actions/setup-python@v5`, and `actions/setup-node@v4`; jobs completed on Node 24.
+
 ## Blockers
 
 None. Milestones 2 through 6 remain open work, not blockers.
