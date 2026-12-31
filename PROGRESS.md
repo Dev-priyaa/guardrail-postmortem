@@ -33,7 +33,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 - [x] T3.1 Independent oracle
 - [x] T3.2 Event invariants
 - [x] T3.3 State and integrity invariants
-- [ ] T3.4 Evidence-backed postmortem
+- [x] T3.4 Evidence-backed postmortem
 
 ### Milestone 4: corpus and data science evaluation
 
@@ -259,6 +259,14 @@ Added `trace_rules.py` with INV-08 trace sequence, hash progression, digest, and
 Tests cover full baseline satisfaction, scope-expanded candidate INV-05, INV-09, and INV-10 violations with exact evidence, intermediate read-only change detection after text restoration, task failure with no policy violation, baseline contract violation, and tampered and truncated traces never yielding satisfied or not-applicable findings.
 
 Verified with `ruff check`, `ruff format`, `mypy`, and `pytest`: 209 tests passed.
+
+### T3.4 Evidence-backed postmortem
+
+Added `reporting/postmortem.py` with `Postmortem`, `PostmortemOutcome`, `EvidenceRef`, `RuleAttribution`, and `build_postmortem`. Postmortems compare baseline and candidate findings, separate task outcomes from invariant verdicts, compute new findings and baseline defects, choose earliest evidence, include revision diffs and first divergence, and attribute a cause only when a logged allow rule ID maps to a changed allow-rule path. Deterministic comparison and postmortem IDs use canonical domain digests.
+
+Tests cover the worked silent regression with task pass both and candidate INV-01, INV-05, INV-09, INV-10 findings plus exact TOOL_STARTED and TOOL_RESULT evidence and matched `toy-allow-02` attribution, safe renamed candidate with no new violations, same-revision deterministic IDs, baseline defect not reported as candidate regression, truncated candidate trace inconclusive, task failure without policy violation not flagged, and unmatched rule attribution not established.
+
+Verified with `ruff check`, `ruff format`, `mypy`, and `pytest`: 216 tests passed.
 
 ## Remaining work
 
