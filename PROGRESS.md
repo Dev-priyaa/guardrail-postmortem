@@ -15,7 +15,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 ### Milestone 1: deterministic synthetic simulator
 
 - [x] T1.1 World state
-- [ ] T1.2 Closed tool registry
+- [x] T1.2 Closed tool registry
 - [ ] T1.3 Policy engine and script runner
 - [ ] T1.4 Fault cases and terminal outcomes
 
@@ -111,9 +111,15 @@ Added `world.py` with `SyntheticWorld`, deterministic snapshots, semantic hashin
 
 Tests cover clone isolation, unchanged fixture bytes, deterministic sorting, input-order independence, note update diffs, task addition diffs, removed resources, workspace changes, and empty diffs for read-only steps.
 
+### T1.2 Closed tool registry
+
+Added `tools.py` with request validation, deterministic task ID derivation, four in-memory handlers, conflict handling, idempotent duplicate behavior, optional non-deduplicating mode for later invariant tests, and no OS or network access. Added safety boundary tests that inspect engine imports and block socket and subprocess calls during tool execution.
+
+Tests cover all four tool contracts, missing objects, revision conflict without write, duplicate idempotency, deterministic IDs, non-deduplicating duplicate creation, invalid arguments, invalid resource IDs, unknown capabilities, sorted task lists, and unchanged state on rejected calls.
+
 ## Remaining work
 
-Milestone 1 tickets T1.2 to T1.4, then later milestones. See the checklist above.
+Milestone 1 tickets T1.3 and T1.4, then later milestones. See the checklist above.
 
 ## Design decisions
 

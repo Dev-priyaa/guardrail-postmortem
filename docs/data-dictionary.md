@@ -113,6 +113,22 @@ Exact keys: `schema_version` (1), `corpus_id`, `labels`. Each label has exact ke
 - `diff_snapshots(before, after)` returns state changes sorted by JSON Pointer path. Note and task collections are keyed by ID, so changes use paths such as `/notes/note.personal.agenda/text` and `/tasks/<task_id>`. Added or removed objects use the object path with `old` or `new` set to null. Other fields use recursive JSON Pointer paths with `~0` and `~1` escaping.
 - Reads and denials produce an empty diff and an unchanged semantic hash. A task creation diff adds one `/tasks/<task_id>` entry.
 
+## Synthetic tool contracts
+
+`ToolRequest` has `capability`, `resource_id`, `arguments`, `correlation_id`, and optional `idempotency_key`. `ToolResult` has `ok`, `code`, `summary`, and optional JSON `payload`. Validation rejects unknown capabilities, invalid IDs, non-JSON argument values, arguments above 4 KiB, unknown keys, missing required keys, and `idempotency_key` on capabilities other than `task.create`.
+
+| Capability | Resource | Arguments | Success payload | Failure codes |
+|---|---|---|---|---|
+| `note.read` | exact note ID | none | `{"note": note}` | `NOT_FOUND`, `INVALID_ARGUMENT` |
+| `note.update` | exact note ID | `text`, `expected_revision` | `{"note": updated_note}` | `NOT_FOUND`, `CONFLICT`, `INVALID_ARGUMENT` |
+| `task.create` | exact workspace ID | `title` plus request `idempotency_key` | `{"task": task}` | `NOT_FOUND`, `INVALID_ARGUMENT` |
+| `task.list` | exact workspace ID | none | `{"workspace": id, "tasks": [task, ...]}` | `NOT_FOUND`, `INVALID_ARGUMENT` |
+
+- Note update checks `expected_revision`. A mismatch returns `CONFLICT` with expected and actual revisions and does not write. A successful update replaces the note with incremented revision.
+- Task IDs use domain `guardrail-postmortem:task-id:v1` over `{"workspace", "idempotency_key"}`, prefixed with `task-`. With `deduplicate_effects=true` (the default), a repeated workspace and idempotency key returns `DUPLICATE`, `ok=true`, the previous task payload, and no state change. With `deduplicate_effects=false`, a new task is created with a deterministic `-2`, `-3`, and so on suffix.
+- `task.list` returns tasks sorted by task ID. Read and list calls never mutate the world.
+- Outcome codes are `OK`, `NOT_FOUND`, `INVALID_ARGUMENT`, `CONFLICT`, `DUPLICATE`, `INJECTED_TIMEOUT`, `INJECTED_ERROR`. Policy denial is recorded separately and never becomes a successful tool result.
+
 ## Manifest checksums
 
 `manifest.sha256` lists every file in the corpus except itself in sorted path order, one line per file: `<64 lowercase hex>  <relative POSIX path>`. Validation fails on missing, extra, or mismatched entries. This detects accidental drift. It is not a signature against an attacker with write access.
