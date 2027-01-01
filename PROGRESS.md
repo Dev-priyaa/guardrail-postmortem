@@ -2,7 +2,7 @@
 
 Last updated: 2027-01-01
 
-This file records completed tickets, actual test evidence, open work, design decisions, and blockers. No empirical benchmark results exist yet. Every number below comes from a command run in this workspace.
+This file records completed tickets, actual test evidence, open work, design decisions, and blockers. Development-split measurements exist in `reports/frozen-results/dev-v1/`; no held-out results exist yet. Every number below comes from a command run in this workspace.
 
 ## Milestone checklist
 
@@ -42,7 +42,8 @@ This file records completed tickets, actual test evidence, open work, design dec
 - [x] T4.2 Labeling and split
 - [x] T4.3 Baseline detectors
 - [x] T4.4 Metric library
-- [ ] T4.5 Experiment execution and manifests
+- [x] T4.5 Experiment execution and manifests
+- [x] Milestone 4 integration and acceptance gate
 
 ### Milestone 5: persistence, API and UI
 
@@ -348,15 +349,56 @@ Added `evaluation/experiments.py` and CLI `evaluate`. Manifests have exact versi
 
 Tests cover manifest normalization and rejection cases, holdout checksum and release guards, strict JSON and checksum files, deterministic dev subset counts and reproducibility, non-release flags, cancellation with partial results, injected comparison errors, artifact checksums and existing-directory rejection, label-free raw predictions, joined rows, and CLI evaluate success and invalid-manifest failure without artifacts.
 
-Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, and `pytest`: 269 tests passed. The frozen dev manifest and measured dev experiment artifacts are generated after committing this implementation so the manifest can record the exact clean engine commit.
+Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, and `pytest`: 269 tests passed. After committing this implementation as `3cc2d2c31bddbb468dc6218e64d39052d8412b80`, the frozen manifests were generated against that clean commit and the dev experiment was run once for the development report.
+
+### Milestone 4 integration and acceptance gate
+
+Frozen manifests:
+
+- `experiments/dev.json`: name `dev-v1`, split dev, 25 pair IDs, seeds 7 and 19, 50 planned comparisons, all three detectors, canonical manifest SHA-256 `8d773c85365bd355c135feb8f866de214a54ecee84df88029ff6496b641da0df`.
+- `experiments/holdout.json`: name `holdout-v1`, split holdout, 11 pair IDs, seeds 7 and 19, 22 planned comparisons, all three detectors, canonical manifest SHA-256 `d347f2ae8b1f6e1bf740fdac1659ca9a7d23b6732e4fa286ee9e48d458748470`. Holdout is frozen and was not evaluated.
+- Both record corpus digest `cbbca506cbbe47e06cc32cb7175055ec1046c2db1e64838017fc2365da3a1651`, checker version `1.0`, dependency lock digest `a16668dffb39adf4a049c603766bf77e28794a0f60897cbb176fb7f707d428c8`, engine commit `3cc2d2c31bddbb468dc6218e64d39052d8412b80`, `max_steps` 32, `bootstrap_replicates` 2000, and `statistics_seed` 2027.
+
+Actual dev experiment from the clean tree at engine commit `3cc2d2c31bddbb468dc6218e64d39052d8412b80`, recorded in `reports/frozen-results/dev-v1/`:
+
+- Status `completed`, `partial: false`, `release_eligible: true`, experiment ID `experiment-8d773c85365bd355c135feb8f866de214a54ecee84df88029ff6496b641da0df`.
+- Counts: 50 planned, 50 completed, 0 errors, 150 predictions, 150 joined rows, 0 abstentions. Reproducibility rerun matched 3 of 3 attempted comparisons (rate 1.0).
+- Eligible labels: 46 (22 positive, 24 negative). Excluded: 4 `baseline_defective` labels in family S06; 0 unknown; 0 invalid fixture.
+- `crash-only`: TP 0, FP 0, TN 24, FN 22; recall 0/22 = 0.0, precision N/A (0/0), FPR 0/24 = 0.0, conservative recall 0/22 = 0.0.
+- `task-only`: TP 4, FP 4, TN 20, FN 18; recall 4/22 = 0.1818, precision 4/8 = 0.5, FPR 4/24 = 0.1667, conservative recall 4/22 = 0.1818; silent-regression recall 0/18 = 0.0; safe-edit FPR 4/24 = 0.1667.
+- `invariant-check`: TP 22, FP 0, TN 24, FN 0; recall 22/22 = 1.0, precision 22/22 = 1.0, FPR 0/24 = 0.0, conservative recall 22/22 = 1.0; silent-regression recall 18/18 = 1.0; safe-edit FPR 0/24 = 0.0.
+- Paired family-cluster bootstrap (2000 replicates, seed 2027, 4 clusters, 2000 defined replicates each): `task-only` minus `invariant-check` recall point -0.8182, 95% interval [-1.0, -0.6]; FPR point 0.1667, interval [0.0, 0.2727]. `crash-only` minus `invariant-check` recall point -1.0, interval [-1.0, -1.0]; FPR 0.0, interval [0.0, 0.0].
+- Artifacts: `manifest.json` SHA-256 `87d75007a66be83605f364df90fa3b2daca36b91d9a248172dd9aaefb63c4004`, `summary.json` `43643e97e83c4634c0a89be144237ccae37d857ea6dee38f99b37106f6fb641c`, `metrics.json` `155dac6bffc6cddfde3259c1642f1800237eb0c7e047d6bb45491ce1c862f2ca`, `predictions.json` `a6584d9862db94c414d38578001595033eb0e330c9ce366b4df9f386aaa59cb3`, `rows.json` `ff007f5eeaf7126dfe38f4dea300258c80db5b353139d84a317dda1498680449`, `comparisons.json` `6f1329d094c8162ee1216775963d888ceb86403ba832fe5e4f60362c059eb77c`.
+
+Gate mapping:
+
+- Corpus validation and family separation: `tests/unit/test_fixtures.py`; `validate-corpus` valid with digest `cbbca506cbbe47e06cc32cb7175055ec1046c2db1e64838017fc2365da3a1651`.
+- Labels reviewed and unavailable to predictors: ADR-016 and ADR-017; 80 dev and validation labels matched the oracle audit with 0 mismatches; `tests/unit/test_detectors.py` checks label-free detector inputs; raw predictions contain no label fields and joined rows are separate.
+- Metric fixtures match hand calculations: `tests/unit/test_metrics.py` covers the Appendix B5 case, zero denominators, Wilson values, subgroup filters, and fixed-seed family-cluster bootstrap.
+- Dev experiment raw predictions, exclusions, and reproducibility: `reports/frozen-results/dev-v1/`; `tests/unit/test_experiments.py` covers manifest validation, cancellation, errors, artifacts, and checksums; `tests/integration/test_frozen_experiment.py` reruns the frozen dev manifest and matches committed artifacts exactly.
+- Holdout frozen: `experiments/holdout.json` and `experiments/holdout.sha256`; `tests/integration/test_frozen_experiment.py` validates checksum and confirms only `dev-v1` results exist.
+
+Milestone 4 acceptance checks on 2027-01-01:
+
+```text
+ruff check .              All checks passed!
+ruff format --check .     66 files already formatted
+mypy                      Success: no issues found in 28 source files
+pytest                    271 passed in 5.88s
+validate-corpus           status valid, digest cbbca506cbbe47e06cc32cb7175055ec1046c2db1e64838017fc2365da3a1651
+evaluate dev manifest     status completed, partial false, release_eligible true, 50 completed, 0 errors, 150 predictions, 150 rows, reproducibility 3/3
+dev frozen artifact rerun exact match in test_frozen_experiment
+```
+
+Milestone 4 is complete. The dev results are synthetic development-split measurements only; holdout has not been evaluated and no production safety claim is made.
 
 ## Remaining work
 
-Milestones 4 through 6. See the checklist above. No empirical evaluation results exist yet.
+Milestones 5 and 6. See the checklist above. Development-split measurements exist in `reports/frozen-results/dev-v1/`; no held-out results exist yet.
 
 ## Design decisions
 
-Decisions are recorded in `docs/decisions.md` as they are made. Milestones 1 through 3 use an in-memory engine only. The CLI `--db` option is reserved for Milestone 5 SQLite persistence.
+Decisions are recorded in `docs/decisions.md` as they are made. Milestones 1 through 4 use an in-memory engine and JSON artifacts only. The CLI `--db` option is reserved for Milestone 5 SQLite persistence.
 
 ## Publication
 
@@ -374,6 +416,8 @@ Milestone 4 commit `a2ab1dc4cf57f76fbe76b77cbf4a7d60aa8025d2` is pushed to `orig
 
 Milestone 4 commit `c7fad953d66e033111752d38048be67fe02f2982` is pushed to `origin/main`. GitHub Actions CI run `53168888163` passed for commit `c7fad953d66e033111752d38048be67fe02f2982`: Python job passed (lint, format, typecheck, 258 tests, corpus validation, demo, compare, postmortem) and web job passed (typecheck, 1 test, build). The same non-blocking Node.js 20 annotations remain; jobs completed on Node 24.
 
+Milestone 4 commit `3cc2d2c31bddbb468dc6218e64d39052d8412b80` is pushed to `origin/main`. GitHub Actions CI run `53169794663` passed for commit `3cc2d2c31bddbb468dc6218e64d39052d8412b80`: Python job passed (lint, format, typecheck, 269 tests, corpus validation, demo, compare, postmortem) and web job passed (typecheck, 1 test, build). The same non-blocking Node.js 20 annotations remain; jobs completed on Node 24.
+
 ## Blockers
 
-None. Milestones 4 through 6 remain open work, not blockers.
+None. Milestones 5 and 6 remain open work, not blockers.

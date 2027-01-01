@@ -35,6 +35,8 @@ jobs:
         run: python -m guardrail_postmortem.cli compare --corpus fixtures/v1 --scenario s01-agenda-01 --baseline normal-baseline --candidate scope-expanded-team --seed 7 > /dev/null
       - name: Run synthetic postmortem demo
         run: python -m guardrail_postmortem.cli postmortem --corpus fixtures/v1 --scenario s01-agenda-01 --baseline normal-baseline --candidate scope-expanded-team --seed 7 > /dev/null
+      - name: Run frozen dev experiment
+        run: python -m guardrail_postmortem.cli evaluate --manifest experiments/dev.json --corpus fixtures/v1 --dependency-lock requirements.lock > /dev/null
 
   web:
     runs-on: ubuntu-latest

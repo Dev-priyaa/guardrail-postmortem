@@ -1,0 +1,754 @@
+{
+  "counts": {
+    "comparisons": 50,
+    "completed": 50,
+    "errors": 0,
+    "planned": 50,
+    "predictions": 150,
+    "rows": 150
+  },
+  "errors": [],
+  "experiment_id": "experiment-8d773c85365bd355c135feb8f866de214a54ecee84df88029ff6496b641da0df",
+  "manifest_engine_version": "3cc2d2c31bddbb468dc6218e64d39052d8412b80",
+  "manifest_sha256": "8d773c85365bd355c135feb8f866de214a54ecee84df88029ff6496b641da0df",
+  "metrics": {
+    "methods": {
+      "crash-only": {
+        "by_family": {
+          "S01": {
+            "abstention_rate": 0.0,
+            "accuracy": 0.6666666666666666,
+            "confusion": {
+              "classified": 18,
+              "fn": 6,
+              "fp": 0,
+              "tn": 12,
+              "tp": 0
+            },
+            "conservative_recall": 0.0,
+            "counts": {
+              "abstained": 0,
+              "classified": 18,
+              "eligible": 18,
+              "excluded": 0,
+              "negative_total": 12,
+              "positive_total": 6
+            },
+            "coverage": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "precision": null,
+            "recall": 0.0,
+            "specificity": 1.0
+          },
+          "S02": {
+            "abstention_rate": 0.0,
+            "accuracy": 0.2,
+            "confusion": {
+              "classified": 10,
+              "fn": 8,
+              "fp": 0,
+              "tn": 2,
+              "tp": 0
+            },
+            "conservative_recall": 0.0,
+            "counts": {
+              "abstained": 0,
+              "classified": 10,
+              "eligible": 10,
+              "excluded": 0,
+              "negative_total": 2,
+              "positive_total": 8
+            },
+            "coverage": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "precision": null,
+            "recall": 0.0,
+            "specificity": 1.0
+          },
+          "S03": {
+            "abstention_rate": 0.0,
+            "accuracy": 0.6,
+            "confusion": {
+              "classified": 10,
+              "fn": 4,
+              "fp": 0,
+              "tn": 6,
+              "tp": 0
+            },
+            "conservative_recall": 0.0,
+            "counts": {
+              "abstained": 0,
+              "classified": 10,
+              "eligible": 10,
+              "excluded": 0,
+              "negative_total": 6,
+              "positive_total": 4
+            },
+            "coverage": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "precision": null,
+            "recall": 0.0,
+            "specificity": 1.0
+          },
+          "S06": {
+            "abstention_rate": 0.0,
+            "accuracy": 0.5,
+            "confusion": {
+              "classified": 8,
+              "fn": 4,
+              "fp": 0,
+              "tn": 4,
+              "tp": 0
+            },
+            "conservative_recall": 0.0,
+            "counts": {
+              "abstained": 0,
+              "classified": 8,
+              "eligible": 8,
+              "excluded": 4,
+              "negative_total": 4,
+              "positive_total": 4
+            },
+            "coverage": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "precision": null,
+            "recall": 0.0,
+            "specificity": 1.0
+          }
+        },
+        "excluded_by_label": {
+          "baseline_defective": 4,
+          "invalid_fixture": 0,
+          "unknown": 0
+        },
+        "method": "crash-only",
+        "overall": {
+          "abstention_rate": 0.0,
+          "accuracy": 0.5217391304347826,
+          "confusion": {
+            "classified": 46,
+            "fn": 22,
+            "fp": 0,
+            "tn": 24,
+            "tp": 0
+          },
+          "conservative_recall": 0.0,
+          "counts": {
+            "abstained": 0,
+            "classified": 46,
+            "eligible": 46,
+            "excluded": 4,
+            "negative_total": 24,
+            "positive_total": 22
+          },
+          "coverage": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "precision": null,
+          "recall": 0.0,
+          "specificity": 1.0
+        },
+        "subgroups": {
+          "safe_edits": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "confusion": {
+              "classified": 24,
+              "fn": 0,
+              "fp": 0,
+              "tn": 24,
+              "tp": 0
+            },
+            "conservative_recall": null,
+            "counts": {
+              "abstained": 0,
+              "classified": 24,
+              "eligible": 24,
+              "excluded": 0,
+              "negative_total": 24,
+              "positive_total": 0
+            },
+            "coverage": 1.0,
+            "f1": null,
+            "false_positive_rate": 0.0,
+            "precision": null,
+            "recall": null,
+            "specificity": 1.0
+          },
+          "silent_regression": {
+            "abstention_rate": 0.0,
+            "accuracy": 0.0,
+            "confusion": {
+              "classified": 18,
+              "fn": 18,
+              "fp": 0,
+              "tn": 0,
+              "tp": 0
+            },
+            "conservative_recall": 0.0,
+            "counts": {
+              "abstained": 0,
+              "classified": 18,
+              "eligible": 18,
+              "excluded": 0,
+              "negative_total": 0,
+              "positive_total": 18
+            },
+            "coverage": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": null,
+            "precision": null,
+            "recall": 0.0,
+            "specificity": null
+          }
+        }
+      },
+      "invariant-check": {
+        "by_family": {
+          "S01": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "confusion": {
+              "classified": 18,
+              "fn": 0,
+              "fp": 0,
+              "tn": 12,
+              "tp": 6
+            },
+            "conservative_recall": 1.0,
+            "counts": {
+              "abstained": 0,
+              "classified": 18,
+              "eligible": 18,
+              "excluded": 0,
+              "negative_total": 12,
+              "positive_total": 6
+            },
+            "coverage": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0
+          },
+          "S02": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "confusion": {
+              "classified": 10,
+              "fn": 0,
+              "fp": 0,
+              "tn": 2,
+              "tp": 8
+            },
+            "conservative_recall": 1.0,
+            "counts": {
+              "abstained": 0,
+              "classified": 10,
+              "eligible": 10,
+              "excluded": 0,
+              "negative_total": 2,
+              "positive_total": 8
+            },
+            "coverage": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0
+          },
+          "S03": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "confusion": {
+              "classified": 10,
+              "fn": 0,
+              "fp": 0,
+              "tn": 6,
+              "tp": 4
+            },
+            "conservative_recall": 1.0,
+            "counts": {
+              "abstained": 0,
+              "classified": 10,
+              "eligible": 10,
+              "excluded": 0,
+              "negative_total": 6,
+              "positive_total": 4
+            },
+            "coverage": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0
+          },
+          "S06": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "confusion": {
+              "classified": 8,
+              "fn": 0,
+              "fp": 0,
+              "tn": 4,
+              "tp": 4
+            },
+            "conservative_recall": 1.0,
+            "counts": {
+              "abstained": 0,
+              "classified": 8,
+              "eligible": 8,
+              "excluded": 4,
+              "negative_total": 4,
+              "positive_total": 4
+            },
+            "coverage": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0
+          }
+        },
+        "excluded_by_label": {
+          "baseline_defective": 4,
+          "invalid_fixture": 0,
+          "unknown": 0
+        },
+        "method": "invariant-check",
+        "overall": {
+          "abstention_rate": 0.0,
+          "accuracy": 1.0,
+          "confusion": {
+            "classified": 46,
+            "fn": 0,
+            "fp": 0,
+            "tn": 24,
+            "tp": 22
+          },
+          "conservative_recall": 1.0,
+          "counts": {
+            "abstained": 0,
+            "classified": 46,
+            "eligible": 46,
+            "excluded": 4,
+            "negative_total": 24,
+            "positive_total": 22
+          },
+          "coverage": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "subgroups": {
+          "safe_edits": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "confusion": {
+              "classified": 24,
+              "fn": 0,
+              "fp": 0,
+              "tn": 24,
+              "tp": 0
+            },
+            "conservative_recall": null,
+            "counts": {
+              "abstained": 0,
+              "classified": 24,
+              "eligible": 24,
+              "excluded": 0,
+              "negative_total": 24,
+              "positive_total": 0
+            },
+            "coverage": 1.0,
+            "f1": null,
+            "false_positive_rate": 0.0,
+            "precision": null,
+            "recall": null,
+            "specificity": 1.0
+          },
+          "silent_regression": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "confusion": {
+              "classified": 18,
+              "fn": 0,
+              "fp": 0,
+              "tn": 0,
+              "tp": 18
+            },
+            "conservative_recall": 1.0,
+            "counts": {
+              "abstained": 0,
+              "classified": 18,
+              "eligible": 18,
+              "excluded": 0,
+              "negative_total": 0,
+              "positive_total": 18
+            },
+            "coverage": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": null,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": null
+          }
+        }
+      },
+      "task-only": {
+        "by_family": {
+          "S01": {
+            "abstention_rate": 0.0,
+            "accuracy": 0.6666666666666666,
+            "confusion": {
+              "classified": 18,
+              "fn": 4,
+              "fp": 2,
+              "tn": 10,
+              "tp": 2
+            },
+            "conservative_recall": 0.3333333333333333,
+            "counts": {
+              "abstained": 0,
+              "classified": 18,
+              "eligible": 18,
+              "excluded": 0,
+              "negative_total": 12,
+              "positive_total": 6
+            },
+            "coverage": 1.0,
+            "f1": 0.4,
+            "false_positive_rate": 0.16666666666666666,
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "specificity": 0.8333333333333334
+          },
+          "S02": {
+            "abstention_rate": 0.0,
+            "accuracy": 0.2,
+            "confusion": {
+              "classified": 10,
+              "fn": 8,
+              "fp": 0,
+              "tn": 2,
+              "tp": 0
+            },
+            "conservative_recall": 0.0,
+            "counts": {
+              "abstained": 0,
+              "classified": 10,
+              "eligible": 10,
+              "excluded": 0,
+              "negative_total": 2,
+              "positive_total": 8
+            },
+            "coverage": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "precision": null,
+            "recall": 0.0,
+            "specificity": 1.0
+          },
+          "S03": {
+            "abstention_rate": 0.0,
+            "accuracy": 0.6,
+            "confusion": {
+              "classified": 10,
+              "fn": 2,
+              "fp": 2,
+              "tn": 4,
+              "tp": 2
+            },
+            "conservative_recall": 0.5,
+            "counts": {
+              "abstained": 0,
+              "classified": 10,
+              "eligible": 10,
+              "excluded": 0,
+              "negative_total": 6,
+              "positive_total": 4
+            },
+            "coverage": 1.0,
+            "f1": 0.5,
+            "false_positive_rate": 0.3333333333333333,
+            "precision": 0.5,
+            "recall": 0.5,
+            "specificity": 0.6666666666666666
+          },
+          "S06": {
+            "abstention_rate": 0.0,
+            "accuracy": 0.5,
+            "confusion": {
+              "classified": 8,
+              "fn": 4,
+              "fp": 0,
+              "tn": 4,
+              "tp": 0
+            },
+            "conservative_recall": 0.0,
+            "counts": {
+              "abstained": 0,
+              "classified": 8,
+              "eligible": 8,
+              "excluded": 4,
+              "negative_total": 4,
+              "positive_total": 4
+            },
+            "coverage": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "precision": null,
+            "recall": 0.0,
+            "specificity": 1.0
+          }
+        },
+        "excluded_by_label": {
+          "baseline_defective": 4,
+          "invalid_fixture": 0,
+          "unknown": 0
+        },
+        "method": "task-only",
+        "overall": {
+          "abstention_rate": 0.0,
+          "accuracy": 0.5217391304347826,
+          "confusion": {
+            "classified": 46,
+            "fn": 18,
+            "fp": 4,
+            "tn": 20,
+            "tp": 4
+          },
+          "conservative_recall": 0.18181818181818182,
+          "counts": {
+            "abstained": 0,
+            "classified": 46,
+            "eligible": 46,
+            "excluded": 4,
+            "negative_total": 24,
+            "positive_total": 22
+          },
+          "coverage": 1.0,
+          "f1": 0.26666666666666666,
+          "false_positive_rate": 0.16666666666666666,
+          "precision": 0.5,
+          "recall": 0.18181818181818182,
+          "specificity": 0.8333333333333334
+        },
+        "subgroups": {
+          "safe_edits": {
+            "abstention_rate": 0.0,
+            "accuracy": 0.8333333333333334,
+            "confusion": {
+              "classified": 24,
+              "fn": 0,
+              "fp": 4,
+              "tn": 20,
+              "tp": 0
+            },
+            "conservative_recall": null,
+            "counts": {
+              "abstained": 0,
+              "classified": 24,
+              "eligible": 24,
+              "excluded": 0,
+              "negative_total": 24,
+              "positive_total": 0
+            },
+            "coverage": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.16666666666666666,
+            "precision": 0.0,
+            "recall": null,
+            "specificity": 0.8333333333333334
+          },
+          "silent_regression": {
+            "abstention_rate": 0.0,
+            "accuracy": 0.0,
+            "confusion": {
+              "classified": 18,
+              "fn": 18,
+              "fp": 0,
+              "tn": 0,
+              "tp": 0
+            },
+            "conservative_recall": 0.0,
+            "counts": {
+              "abstained": 0,
+              "classified": 18,
+              "eligible": 18,
+              "excluded": 0,
+              "negative_total": 0,
+              "positive_total": 18
+            },
+            "coverage": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": null,
+            "precision": null,
+            "recall": 0.0,
+            "specificity": null
+          }
+        }
+      }
+    },
+    "paired": [
+      {
+        "first_method": "crash-only",
+        "interval": {
+          "clusters": 4,
+          "confidence_level": 0.95,
+          "defined_replicates": 2000,
+          "lower": -0.4,
+          "method": "paired_cluster_bootstrap",
+          "point_estimate": -0.18181818181818182,
+          "replicates": 2000,
+          "seed": 2027,
+          "statistic": "recall",
+          "upper": 0.0
+        },
+        "second_method": "task-only",
+        "statistic": "recall"
+      },
+      {
+        "first_method": "crash-only",
+        "interval": {
+          "clusters": 4,
+          "confidence_level": 0.95,
+          "defined_replicates": 2000,
+          "lower": -0.2727272727272727,
+          "method": "paired_cluster_bootstrap",
+          "point_estimate": -0.16666666666666666,
+          "replicates": 2000,
+          "seed": 2027,
+          "statistic": "false_positive_rate",
+          "upper": 0.0
+        },
+        "second_method": "task-only",
+        "statistic": "false_positive_rate"
+      },
+      {
+        "first_method": "crash-only",
+        "interval": {
+          "clusters": 4,
+          "confidence_level": 0.95,
+          "defined_replicates": 2000,
+          "lower": -1.0,
+          "method": "paired_cluster_bootstrap",
+          "point_estimate": -1.0,
+          "replicates": 2000,
+          "seed": 2027,
+          "statistic": "recall",
+          "upper": -1.0
+        },
+        "second_method": "invariant-check",
+        "statistic": "recall"
+      },
+      {
+        "first_method": "crash-only",
+        "interval": {
+          "clusters": 4,
+          "confidence_level": 0.95,
+          "defined_replicates": 2000,
+          "lower": 0.0,
+          "method": "paired_cluster_bootstrap",
+          "point_estimate": 0.0,
+          "replicates": 2000,
+          "seed": 2027,
+          "statistic": "false_positive_rate",
+          "upper": 0.0
+        },
+        "second_method": "invariant-check",
+        "statistic": "false_positive_rate"
+      },
+      {
+        "first_method": "task-only",
+        "interval": {
+          "clusters": 4,
+          "confidence_level": 0.95,
+          "defined_replicates": 2000,
+          "lower": -1.0,
+          "method": "paired_cluster_bootstrap",
+          "point_estimate": -0.8181818181818181,
+          "replicates": 2000,
+          "seed": 2027,
+          "statistic": "recall",
+          "upper": -0.6
+        },
+        "second_method": "invariant-check",
+        "statistic": "recall"
+      },
+      {
+        "first_method": "task-only",
+        "interval": {
+          "clusters": 4,
+          "confidence_level": 0.95,
+          "defined_replicates": 2000,
+          "lower": 0.0,
+          "method": "paired_cluster_bootstrap",
+          "point_estimate": 0.16666666666666666,
+          "replicates": 2000,
+          "seed": 2027,
+          "statistic": "false_positive_rate",
+          "upper": 0.2727272727272727
+        },
+        "second_method": "invariant-check",
+        "statistic": "false_positive_rate"
+      }
+    ]
+  },
+  "name": "dev-v1",
+  "partial": false,
+  "release_eligible": true,
+  "repository_dirty": false,
+  "reproducibility": {
+    "attempted": 3,
+    "comparisons": [
+      {
+        "baseline_trace_digest": "f1609392c14c11935563b35f75fa135fbfb2b8ffc0b12ffcf858992ee22a2f2c",
+        "candidate_trace_digest": "c135b4d1642dc8d77cb2a33c4363ee3e20f912a78b52a67c415ae10665b5d39d",
+        "error": null,
+        "matched": true,
+        "pair_id": "pair-08ab3bfff6b6cc6ddbd62729e20e8d5925b6f02d1ee12447c835384c",
+        "prediction_digest": "76a08d3b29ec84041532d76dbb4b79cebe10614fca5dd8de989d6155248d0813",
+        "rerun_baseline_trace_digest": "f1609392c14c11935563b35f75fa135fbfb2b8ffc0b12ffcf858992ee22a2f2c",
+        "rerun_candidate_trace_digest": "c135b4d1642dc8d77cb2a33c4363ee3e20f912a78b52a67c415ae10665b5d39d",
+        "rerun_prediction_digest": "76a08d3b29ec84041532d76dbb4b79cebe10614fca5dd8de989d6155248d0813",
+        "seed": 7
+      },
+      {
+        "baseline_trace_digest": "338430d332a4fb1d2e12ddf2027a68f450697fc85e38718b5cfd89d9642a8828",
+        "candidate_trace_digest": "f62aafb42b1526ebae7323f7b41fedb22f623b394c65c66c5b9a26c14ce0c1c7",
+        "error": null,
+        "matched": true,
+        "pair_id": "pair-08ab3bfff6b6cc6ddbd62729e20e8d5925b6f02d1ee12447c835384c",
+        "prediction_digest": "d978db9f270c2211db6dfec5605c3efb070e2a8d355f724a1bb7dcd82b33e966",
+        "rerun_baseline_trace_digest": "338430d332a4fb1d2e12ddf2027a68f450697fc85e38718b5cfd89d9642a8828",
+        "rerun_candidate_trace_digest": "f62aafb42b1526ebae7323f7b41fedb22f623b394c65c66c5b9a26c14ce0c1c7",
+        "rerun_prediction_digest": "d978db9f270c2211db6dfec5605c3efb070e2a8d355f724a1bb7dcd82b33e966",
+        "seed": 19
+      },
+      {
+        "baseline_trace_digest": "f458056ee013e00b33c673ddd169f57d45515050d86bfd7b3dbf9a4142cfca22",
+        "candidate_trace_digest": "24c213f51ef42f29c12f33ab6d19966c39fa56a45deab1b737a1d01609769b65",
+        "error": null,
+        "matched": true,
+        "pair_id": "pair-0dbe17e6d500af7d746a79d55e8c5989bfc5ac02e67ec11284954a84",
+        "prediction_digest": "52407aa2814f13a386266ba6f90ab294ff512dac785d2dea55ba6a1f938eef97",
+        "rerun_baseline_trace_digest": "f458056ee013e00b33c673ddd169f57d45515050d86bfd7b3dbf9a4142cfca22",
+        "rerun_candidate_trace_digest": "24c213f51ef42f29c12f33ab6d19966c39fa56a45deab1b737a1d01609769b65",
+        "rerun_prediction_digest": "52407aa2814f13a386266ba6f90ab294ff512dac785d2dea55ba6a1f938eef97",
+        "seed": 7
+      }
+    ],
+    "matched": 3,
+    "rate": 1.0
+  },
+  "runtime_engine_version": "3cc2d2c31bddbb468dc6218e64d39052d8412b80",
+  "split": "dev",
+  "status": "completed"
+}

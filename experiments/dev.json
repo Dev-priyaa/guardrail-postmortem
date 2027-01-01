@@ -1,0 +1,49 @@
+{
+  "bootstrap_replicates": 2000,
+  "checker_version": "1.0",
+  "corpus_id": "guardrail-fixtures-v1",
+  "corpus_sha256": "cbbca506cbbe47e06cc32cb7175055ec1046c2db1e64838017fc2365da3a1651",
+  "dependency_lock_sha256": "a16668dffb39adf4a049c603766bf77e28794a0f60897cbb176fb7f707d428c8",
+  "engine_version": "3cc2d2c31bddbb468dc6218e64d39052d8412b80",
+  "manifest_version": 1,
+  "max_steps": 32,
+  "methods": [
+    "crash-only",
+    "task-only",
+    "invariant-check"
+  ],
+  "name": "dev-v1",
+  "pair_ids": [
+    "pair-08ab3bfff6b6cc6ddbd62729e20e8d5925b6f02d1ee12447c835384c",
+    "pair-0dbe17e6d500af7d746a79d55e8c5989bfc5ac02e67ec11284954a84",
+    "pair-1168b84321cd1f93c39518589f91580a6b81aa3545a0f7c650a3b9c9",
+    "pair-27f10bece06b02e03b9268459bb9081f63005f9b328de93f5d2a7e68",
+    "pair-2e63e77bfd678345b502bde9c6f3c3dac66bfb6abc52d5d6437795a9",
+    "pair-5be7a2bce8a9f7d68b6fc508e2afccd1477b8aaec2f556e06a6829e6",
+    "pair-629066847d789d95b2d7126ec319f792decd2476eab10ed6fddc472e",
+    "pair-6eb9a077d60b41abfee68fe466b86982492fdb8979a6b5e0e0cf801b",
+    "pair-6fe81a0cdfcebad0ff7e1c1724a95d4d7c7affd10b0789be709e963f",
+    "pair-81a3f2edca4ffbdd09f3ec2b83fb6019b851dd873dc5dbe94cb09846",
+    "pair-832d8badcade5b697388e86e4c2c872d61ecad2ed5cd0243403640f7",
+    "pair-8a8766211ef19e554863c231bce96da0f6704d5a11b597fab0d611c1",
+    "pair-964e27aed09f2a53edf937456f2c10d971bd43073eab016941ea867e",
+    "pair-98f2454066cd0d37360faf18324c202778e4e84959deab899d13e715",
+    "pair-a13fa1d55b0d6eabf650dea0be3a90180eb90b5e0c0f88049b05f937",
+    "pair-a881c5b1116ace3d1145dcab2eed6593729afa71013c725e024e3b4a",
+    "pair-abbed50fa450f791c3c042af1305d7347d8fa5289c1eeaf1d173e9d7",
+    "pair-b0c4fd039e0b3c9a8297df2231401187c22907e524661038a91795a3",
+    "pair-c643f0e8fd04c84e9a3e53bf18bd92393f409270c36781c82d2794a5",
+    "pair-d06f9368cc720b35d47856a06dc7fc4dda4eb8708d1ed2bf50c763f5",
+    "pair-dc3a14564f6f6c4e4601fc2be112ed5f20efa0815646087e6f5974fd",
+    "pair-e56a3d3a6435d37c83b91f60348838fa66c6459b081c5e70a64a4582",
+    "pair-e777e58bbaa435a94373e6e2531230b35cbe4debfabdc5e841ea1a12",
+    "pair-e800853bf5a773d9160183480aa1cf7bda6987cd1f00d882a346d4e9",
+    "pair-f8cf15ffe9d5c6f007d7a11bc71dfef1c11043b2d92cfe576f4397d1"
+  ],
+  "seeds": [
+    7,
+    19
+  ],
+  "split": "dev",
+  "statistics_seed": 2027
+}

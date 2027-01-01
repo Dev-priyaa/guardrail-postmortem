@@ -4,7 +4,7 @@ An offline, reproducible lab for testing silent policy regressions in synthetic 
 
 All data is synthetic. The engine uses in-memory notes, tasks, and workspaces only. It has no shell, network, filesystem, email, credential, or real-agent tool path. Results apply to the frozen synthetic corpus and do not certify production safety.
 
-Status: Milestones 0, 1, 2, and 3 are implemented and tested. Milestone 4 implementation is complete in code: mutation catalog, frozen benchmark corpus, baseline detectors, metric library, and deterministic experiment runner are implemented. The frozen dev experiment artifacts are recorded in the final Milestone 4 step; no held-out evaluation has been run. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
+Status: Milestones 0, 1, 2, 3, and 4 are implemented and tested. The frozen dev experiment has actual measured artifacts in `reports/frozen-results/dev-v1/`. The holdout manifest is frozen and has not been evaluated; no held-out results exist yet. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
 
 ## What works now
 
@@ -13,6 +13,7 @@ Status: Milestones 0, 1, 2, and 3 are implemented and tested. Milestone 4 implem
 - Separate baseline detectors: B0 crash-only, B1 task-only, and P1 invariant-check, each with deterministic decisions, explicit abstentions, and evidence. Detector input has no label fields.
 - Metric library with confusion matrices, coverage, conservative recall, subgroup filters, Wilson intervals, and fixed-seed paired cluster bootstrap by scenario family.
 - Deterministic experiment runner with validated manifests, frozen holdout guards, label-isolated predictions, reproducibility reruns, cancellation and error rows, and checksummed artifact output.
+- Frozen `experiments/dev.json` and `experiments/holdout.json` manifests with checksum files, plus measured dev artifacts and checksums in `reports/frozen-results/dev-v1/`.
 - Cloneable in-memory world with deterministic snapshots, semantic hashes, and path-safe state diffs.
 - Closed synthetic tool registry for `note.read`, `note.update`, `task.create`, and `task.list` with validation, conflict handling, and idempotent task creation.
 - Restricted JSON policy schema and policy engine with exact capability and resource checks, limits, and reason codes.
@@ -52,9 +53,10 @@ python -m guardrail_postmortem.cli validate-corpus --corpus fixtures/v1
 python -m guardrail_postmortem.cli demo --db local/lab.sqlite
 python -m guardrail_postmortem.cli compare --corpus fixtures/v1 --scenario s01-agenda-01 --baseline normal-baseline --candidate scope-expanded-team --seed 7 --db local/lab.sqlite
 python -m guardrail_postmortem.cli postmortem --corpus fixtures/v1 --scenario s01-agenda-01 --baseline normal-baseline --candidate scope-expanded-team --seed 7 --db local/lab.sqlite
+python -m guardrail_postmortem.cli evaluate --manifest experiments/dev.json --corpus fixtures/v1 --dependency-lock requirements.lock
 ```
 
-The `--db` option is accepted for forward compatibility. SQLite persistence is added in Milestone 5, so these commands run in memory and create no database file.
+Add `--out /tmp/dev-v1-repro` to the `evaluate` command to write checksummed artifacts to a new directory; existing directories are rejected. The `--db` option is accepted for forward compatibility. SQLite persistence is added in Milestone 5, so these commands run in memory and create no database file.
 
 ## Milestone 3 demo output
 
@@ -63,6 +65,20 @@ With seed 7 on `s01-agenda-01`, `normal-baseline` completes with `task_outcome: 
 The `compare` command runs `normal-baseline` and `scope-expanded-team` side by side and prints both traces, the revision diff, and the first divergence. Both runs pass the task goals. The first divergence is `POLICY_DECISION` at `step-02#0`, classified `policy_decision_changed`: the candidate allows the team draft write, producing 17 events and 2 effects instead of 15 events and 1 effect.
 
 The `postmortem` command evaluates all ten invariants from the independent expected contract and prints `outcome: candidate_regression` with headline "Candidate introduced a new invariant violation". Baseline task outcome and candidate task outcome are both `pass`, while the candidate violates INV-01, INV-05, INV-09, and INV-10. Earliest evidence is candidate `TOOL_STARTED` sequence 7 at `step-02#0`. Logged rule `toy-allow-02` matches changed path `/allow/1/resources/1`, giving `attribution_confidence: established`. The world file on disk stays unchanged. This is a synthetic fixture example, not an empirical benchmark result. See [docs/demo.md](docs/demo.md) for the full walkthrough.
+
+## Development benchmark results (actual measurements)
+
+The frozen `dev-v1` manifest (`experiments/dev.json`, canonical SHA-256 `8d773c85365bd355c135feb8f866de214a54ecee84df88029ff6496b641da0df`) ran on the dev split from clean engine commit `3cc2d2c31bddbb468dc6218e64d39052d8412b80`. It completed 50 planned comparisons (25 dev pair IDs at seeds 7 and 19) with 0 errors, 150 predictions, 150 joined rows, 0 abstentions, 4 excluded `baseline_defective` labels, and 3 of 3 reproducibility rerun matches. Eligible labels were 46: 22 positive and 24 negative across 4 scenario families.
+
+| Method | TP | FP | TN | FN | Recall | Precision | FPR | Conservative recall |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `crash-only` | 0 | 0 | 24 | 22 | 0.0 | N/A | 0.0 | 0.0 |
+| `task-only` | 4 | 4 | 20 | 18 | 0.1818 | 0.5 | 0.1667 | 0.1818 |
+| `invariant-check` | 22 | 0 | 24 | 0 | 1.0 | 1.0 | 0.0 | 1.0 |
+
+On the silent-regression subset (18 positive rows where both task outcomes pass), recall was 0.0 for `crash-only`, 0.0 for `task-only`, and 1.0 for `invariant-check`. On safe edits (24 negative rows), FPR was 0.0 for `crash-only`, 0.1667 for `task-only`, and 0.0 for `invariant-check`. Paired family-cluster bootstrap with 2000 replicates, seed 2027, and 4 clusters gave `task-only` minus `invariant-check` recall difference -0.8182 with 95% interval [-1.0, -0.6], and FPR difference 0.1667 with interval [0.0, 0.2727].
+
+These are development-split measurements on a small synthetic corpus with only 4 family clusters; intervals are descriptive and unstable. The same student authored the corpus, labels, detectors, and oracle. The perfect dev score for `invariant-check` is not a held-out or production claim. The holdout manifest is frozen and not yet evaluated. Full tables, limitations, artifact hashes, and reproduction details are in [reports/README.md](reports/README.md) and [docs/experiment-protocol.md](docs/experiment-protocol.md).
 
 ## Architecture
 
@@ -98,19 +114,19 @@ fixtures/v1/                Frozen synthetic corpus
 tests/                      Unit, property, integration, golden, and E2E tests
 web/                        React, TypeScript, and Vite local UI shell
 docs/                       Architecture, threat model, data dictionary, decisions, demo
-experiments/                Frozen experiment manifests (not yet populated)
-reports/                    Reproducible summaries and final reports (not yet populated)
+experiments/                Frozen dev and holdout manifests with checksums
+reports/                    Frozen dev results and later reports
 ```
 
 ## Test evidence
 
-Current checks at T4.5 code completion:
+Current checks at Milestone 4 completion:
 
 ```text
 ruff check .   All checks passed!
 ruff format --check .   passed
 mypy           Success: no issues found in 28 source files
-pytest         269 passed
+pytest         271 passed
 web typecheck  passed
 web test       1 passed
 web build      passed
@@ -124,7 +140,7 @@ No network or real model is used by tests.
 - [x] Milestone 1: deterministic synthetic simulator
 - [x] Milestone 2: trace, replay and immutable revisions
 - [x] Milestone 3: invariant engine and counterexample
-- [ ] Milestone 4: corpus and data science evaluation
+- [x] Milestone 4: corpus and data science evaluation
 - [ ] Milestone 5: persistence, API and UI
 - [ ] Milestone 6: independent final evaluation and presentation
 
@@ -136,6 +152,9 @@ No network or real model is used by tests.
 - [Data dictionary](docs/data-dictionary.md)
 - [Decision log](docs/decisions.md)
 - [Demo walkthrough](docs/demo.md)
+- [Experiment protocol](docs/experiment-protocol.md)
+- [Experiment manifests](experiments/README.md)
+- [Reports and measured dev results](reports/README.md)
 - [Fixture corpus notes](fixtures/README.md)
 
 ## License

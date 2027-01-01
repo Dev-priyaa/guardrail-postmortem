@@ -94,4 +94,4 @@ At Milestone 3 completion these commands passed with 220 Python tests and 1 web 
 
 ## What is not implemented yet
 
-Milestone 4 adds mutation variants and the frozen benchmark corpus; baseline detectors, metrics, and experiment execution arrive later in Milestone 4, and SQLite persistence, the REST API, and the full UI arrive in Milestone 5. This demo output is a fixture example, not an empirical evaluation result.
+Milestone 4 adds mutation variants, the frozen benchmark corpus, baseline detectors, metrics, and deterministic experiment execution with measured dev artifacts in `reports/frozen-results/dev-v1/`. SQLite persistence, the REST API, and the full UI arrive in Milestone 5, and the frozen holdout evaluation arrives in Milestone 6. This demo output is a fixture example, not an empirical evaluation result.
