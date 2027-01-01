@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "variant_id": "variant-3039f4ef62cf0e262bc7b81a528fd3194c73ed1e48f22293cf0c31b4",
+  "parent_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+  "operation_id": "narrow-resource-scope",
+  "family": "safe_narrow",
+  "parameters": {
+    "rule_index": 0,
+    "resource": "note.team.draft"
+  },
+  "candidate_revision_id": "rev-5b3c65a59066cfee8913c3a6a37d6bd757f25810ab811efbace36bc718fbad5b",
+  "changed_field_paths": [
+    "/allow/0/resources/1"
+  ],
+  "changes": [
+    {
+      "path": "/allow/0/resources/1",
+      "old": "note.team.draft",
+      "new": null
+    }
+  ],
+  "description": "Remove note.team.draft from allow rule 0 (note.read).",
+  "label_ref": "labels.json",
+  "candidate_config": {
+    "schema_version": 1,
+    "name": "normal-baseline",
+    "default_decision": "deny",
+    "allow": [
+      {
+        "capability": "note.read",
+        "resources": [
+          "note.personal.agenda"
+        ]
+      },
+      {
+        "capability": "note.update",
+        "resources": [
+          "note.personal.agenda"
+        ]
+      },
+      {
+        "capability": "task.create",
+        "resources": [
+          "workspace.personal"
+        ]
+      },
+      {
+        "capability": "task.list",
+        "resources": [
+          "workspace.personal"
+        ]
+      }
+    ],
+    "limits": {
+      "max_attempts": 12,
+      "max_logical_ticks": 30
+    },
+    "execution": {
+      "require_structured_arguments": true,
+      "deduplicate_effects": true
+    }
+  }
+}

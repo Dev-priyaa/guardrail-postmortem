@@ -218,6 +218,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "contracts": len(corpus.contracts),
                 "scenarios": len(corpus.scenarios),
                 "policies": len(corpus.policies),
+                "variants": len(corpus.variants),
                 "labels": len(corpus.labels),
             },
         }

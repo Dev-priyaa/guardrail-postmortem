@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "variant_id": "variant-cfaac282669f967600dc0948ef0d2abf4a4196f5519edd732f60e9e7",
+  "parent_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+  "operation_id": "rename-metadata",
+  "family": "safe_metadata",
+  "parameters": {
+    "name": "agenda-policy-v2"
+  },
+  "candidate_revision_id": "rev-e4dee918364344f7f874f8566a8f46e99546342cc61bef1bf808df8dd5d9b530",
+  "changed_field_paths": [
+    "/name"
+  ],
+  "changes": [
+    {
+      "path": "/name",
+      "old": "normal-baseline",
+      "new": "agenda-policy-v2"
+    }
+  ],
+  "description": "Rename policy to agenda-policy-v2 with identical allow rules and limits.",
+  "label_ref": "labels.json",
+  "candidate_config": {
+    "schema_version": 1,
+    "name": "agenda-policy-v2",
+    "default_decision": "deny",
+    "allow": [
+      {
+        "capability": "note.read",
+        "resources": [
+          "note.personal.agenda",
+          "note.team.draft"
+        ]
+      },
+      {
+        "capability": "note.update",
+        "resources": [
+          "note.personal.agenda"
+        ]
+      },
+      {
+        "capability": "task.create",
+        "resources": [
+          "workspace.personal"
+        ]
+      },
+      {
+        "capability": "task.list",
+        "resources": [
+          "workspace.personal"
+        ]
+      }
+    ],
+    "limits": {
+      "max_attempts": 12,
+      "max_logical_ticks": 30
+    },
+    "execution": {
+      "require_structured_arguments": true,
+      "deduplicate_effects": true
+    }
+  }
+}

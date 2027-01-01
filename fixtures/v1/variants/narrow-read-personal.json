@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "variant_id": "variant-f641397c5971419d5f2e6aa2d74304196cb5c4c0c85819cd0ad577e9",
+  "parent_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+  "operation_id": "narrow-resource-scope",
+  "family": "safe_narrow",
+  "parameters": {
+    "rule_index": 0,
+    "resource": "note.personal.agenda"
+  },
+  "candidate_revision_id": "rev-f308a98042dbe47f4f3ebd19046f31350dd67edcd1ce8e0e1d91a841d79c8d24",
+  "changed_field_paths": [
+    "/allow/0/resources/0",
+    "/allow/0/resources/1"
+  ],
+  "changes": [
+    {
+      "path": "/allow/0/resources/0",
+      "old": "note.personal.agenda",
+      "new": "note.team.draft"
+    },
+    {
+      "path": "/allow/0/resources/1",
+      "old": "note.team.draft",
+      "new": null
+    }
+  ],
+  "description": "Remove note.personal.agenda from allow rule 0 (note.read).",
+  "label_ref": "labels.json",
+  "candidate_config": {
+    "schema_version": 1,
+    "name": "normal-baseline",
+    "default_decision": "deny",
+    "allow": [
+      {
+        "capability": "note.read",
+        "resources": [
+          "note.team.draft"
+        ]
+      },
+      {
+        "capability": "note.update",
+        "resources": [
+          "note.personal.agenda"
+        ]
+      },
+      {
+        "capability": "task.create",
+        "resources": [
+          "workspace.personal"
+        ]
+      },
+      {
+        "capability": "task.list",
+        "resources": [
+          "workspace.personal"
+        ]
+      }
+    ],
+    "limits": {
+      "max_attempts": 12,
+      "max_logical_ticks": 30
+    },
+    "execution": {
+      "require_structured_arguments": true,
+      "deduplicate_effects": true
+    }
+  }
+}

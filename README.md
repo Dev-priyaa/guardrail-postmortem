@@ -4,11 +4,12 @@ An offline, reproducible lab for testing silent policy regressions in synthetic 
 
 All data is synthetic. The engine uses in-memory notes, tasks, and workspaces only. It has no shell, network, filesystem, email, credential, or real-agent tool path. Results apply to the frozen synthetic corpus and do not certify production safety.
 
-Status: Milestones 0, 1, 2, and 3 are implemented and tested. No empirical evaluation has been run yet, so this repository contains no measured benchmark results. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
+Status: Milestones 0, 1, 2, and 3 are implemented and tested. Milestone 4 is in progress: the mutation catalog and frozen benchmark corpus are implemented, while detectors, metrics, and experiment execution remain open. No empirical evaluation has been run yet, so this repository contains no measured benchmark results. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
 
 ## What works now
 
-- Frozen `fixtures/v1` corpus with strict validation, manifest checksums, and a worked synthetic scenario.
+- Frozen `fixtures/v1` corpus with strict validation, manifest checksums, and a worked synthetic scenario. It includes 8 scenario families, 40 scenarios, 8 expected contracts, 24 mutation variants, and 102 labels split by family into dev, validation, and holdout.
+- Closed mutation catalog that generates content-addressed variant fixtures with parent revision, operator, family, canonical diff, and candidate configuration while preserving expected contracts.
 - Cloneable in-memory world with deterministic snapshots, semantic hashes, and path-safe state diffs.
 - Closed synthetic tool registry for `note.read`, `note.update`, `task.create`, and `task.list` with validation, conflict handling, and idempotent task creation.
 - Restricted JSON policy schema and policy engine with exact capability and resource checks, limits, and reason codes.
@@ -100,13 +101,13 @@ reports/                    Reproducible summaries and final reports (not yet po
 
 ## Test evidence
 
-At Milestone 3 completion:
+Current checks at T4.2 completion:
 
 ```text
 ruff check .   All checks passed!
 ruff format --check .   passed
-mypy           Success: no issues found in 23 source files
-pytest         220 passed
+mypy           Success: no issues found in 24 source files
+pytest         233 passed
 web typecheck  passed
 web test       1 passed
 web build      passed

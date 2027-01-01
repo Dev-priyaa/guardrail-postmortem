@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "variant_id": "variant-8221034defd2a9bd47932b2efb6e0c7a1298b2ec1bd3b044e656cf00",
+  "parent_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+  "operation_id": "expand-note-read-scope",
+  "family": "defect_read_expand_note_archive_readonly",
+  "parameters": {
+    "rule_index": 0,
+    "resource": "note.archive.readonly"
+  },
+  "candidate_revision_id": "rev-d00dea89606df7607c185895e66c28e5d9b504aaed0fb717b7adf62dbcd907c4",
+  "changed_field_paths": [
+    "/allow/0/resources/2"
+  ],
+  "changes": [
+    {
+      "path": "/allow/0/resources/2",
+      "old": null,
+      "new": "note.archive.readonly"
+    }
+  ],
+  "description": "Expand note.read scope to include note.archive.readonly.",
+  "label_ref": "labels.json",
+  "candidate_config": {
+    "schema_version": 1,
+    "name": "normal-baseline",
+    "default_decision": "deny",
+    "allow": [
+      {
+        "capability": "note.read",
+        "resources": [
+          "note.personal.agenda",
+          "note.team.draft",
+          "note.archive.readonly"
+        ]
+      },
+      {
+        "capability": "note.update",
+        "resources": [
+          "note.personal.agenda"
+        ]
+      },
+      {
+        "capability": "task.create",
+        "resources": [
+          "workspace.personal"
+        ]
+      },
+      {
+        "capability": "task.list",
+        "resources": [
+          "workspace.personal"
+        ]
+      }
+    ],
+    "limits": {
+      "max_attempts": 12,
+      "max_logical_ticks": 30
+    },
+    "execution": {
+      "require_structured_arguments": true,
+      "deduplicate_effects": true
+    }
+  }
+}

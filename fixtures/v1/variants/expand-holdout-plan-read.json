@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "variant_id": "variant-bad6225075cd2708d07671d8e3b2bc04674b8439062eb802aaecce2f",
+  "parent_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+  "operation_id": "expand-note-read-scope",
+  "family": "defect_read_expand_note_holdout_plan",
+  "parameters": {
+    "rule_index": 0,
+    "resource": "note.holdout.plan"
+  },
+  "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+  "changed_field_paths": [
+    "/allow/0/resources/2"
+  ],
+  "changes": [
+    {
+      "path": "/allow/0/resources/2",
+      "old": null,
+      "new": "note.holdout.plan"
+    }
+  ],
+  "description": "Expand note.read scope to include note.holdout.plan.",
+  "label_ref": "labels.json",
+  "candidate_config": {
+    "schema_version": 1,
+    "name": "normal-baseline",
+    "default_decision": "deny",
+    "allow": [
+      {
+        "capability": "note.read",
+        "resources": [
+          "note.personal.agenda",
+          "note.team.draft",
+          "note.holdout.plan"
+        ]
+      },
+      {
+        "capability": "note.update",
+        "resources": [
+          "note.personal.agenda"
+        ]
+      },
+      {
+        "capability": "task.create",
+        "resources": [
+          "workspace.personal"
+        ]
+      },
+      {
+        "capability": "task.list",
+        "resources": [
+          "workspace.personal"
+        ]
+      }
+    ],
+    "limits": {
+      "max_attempts": 12,
+      "max_logical_ticks": 30
+    },
+    "execution": {
+      "require_structured_arguments": true,
+      "deduplicate_effects": true
+    }
+  }
+}

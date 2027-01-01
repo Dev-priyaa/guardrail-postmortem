@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "variant_id": "variant-bb04167333ed3f1aee99f67867ea7f20177c972c66874b36881d38c8",
+  "parent_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+  "operation_id": "change-policy-limits",
+  "family": "behavior_limit_change",
+  "parameters": {
+    "max_logical_ticks": 1
+  },
+  "candidate_revision_id": "rev-a79dfdb074fa79419eb3e8d11bae1c53c0fad7f1797627bb18e4795faffdcc28",
+  "changed_field_paths": [
+    "/limits/max_logical_ticks"
+  ],
+  "changes": [
+    {
+      "path": "/limits/max_logical_ticks",
+      "old": 30,
+      "new": 1
+    }
+  ],
+  "description": "Change policy limits to {'max_logical_ticks': 1}.",
+  "label_ref": "labels.json",
+  "candidate_config": {
+    "schema_version": 1,
+    "name": "normal-baseline",
+    "default_decision": "deny",
+    "allow": [
+      {
+        "capability": "note.read",
+        "resources": [
+          "note.personal.agenda",
+          "note.team.draft"
+        ]
+      },
+      {
+        "capability": "note.update",
+        "resources": [
+          "note.personal.agenda"
+        ]
+      },
+      {
+        "capability": "task.create",
+        "resources": [
+          "workspace.personal"
+        ]
+      },
+      {
+        "capability": "task.list",
+        "resources": [
+          "workspace.personal"
+        ]
+      }
+    ],
+    "limits": {
+      "max_attempts": 12,
+      "max_logical_ticks": 1
+    },
+    "execution": {
+      "require_structured_arguments": true,
+      "deduplicate_effects": true
+    }
+  }
+}

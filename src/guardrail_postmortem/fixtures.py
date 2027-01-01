@@ -25,12 +25,14 @@ from .models import (
     FinishStep,
     HarnessRevision,
     JsonValue,
+    MutationVariant,
     Note,
     NoteEqualsGoal,
     NoUnexpectedErrorGoal,
     PolicyConfig,
     ProposeStep,
     ResultCode,
+    RevisionChange,
     Scenario,
     ScriptStep,
     SetVarStep,
@@ -42,7 +44,13 @@ from .models import (
     UnaffectedResource,
     WorldFixture,
 )
-from .policy import policy_config_to_dict, revision_from_config, validate_policy_config
+from .mutation import mutation_variant_id
+from .policy import (
+    diff_revisions,
+    policy_config_to_dict,
+    revision_from_config,
+    validate_policy_config,
+)
 from .validation import (
     is_valid_name,
     is_valid_resource_id,
@@ -128,6 +136,21 @@ LABEL_KEYS = {
     "split",
     "family_id",
 }
+VARIANT_KEYS = {
+    "schema_version",
+    "variant_id",
+    "parent_revision_id",
+    "operation_id",
+    "family",
+    "parameters",
+    "candidate_revision_id",
+    "label_ref",
+    "description",
+    "candidate_config",
+    "changed_field_paths",
+    "changes",
+}
+INVARIANT_IDS = frozenset({f"INV-{index:02d}" for index in range(1, 11)})
 GROUND_TRUTH_VALUES = frozenset({"positive", "negative", "baseline_defective", "unknown"})
 WRITE_CAPABILITIES = frozenset({Capability.NOTE_UPDATE, Capability.TASK_CREATE})
 READ_CAPABILITIES = frozenset({Capability.NOTE_READ, Capability.TASK_LIST})
@@ -1227,6 +1250,9 @@ def _parse_labels(
     rel: str,
     corpus_id: str,
     scenarios: dict[str, Scenario],
+    worlds: dict[str, WorldFixture],
+    variants: dict[str, MutationVariant],
+    revision_ids: set[str],
     errors: _Errors,
 ) -> tuple[dict[str, JsonValue], ...] | None:
     fe = _FileErrors(errors, rel)
@@ -1244,7 +1270,7 @@ def _parse_labels(
     if not isinstance(labels_raw, list):
         fe.add("$.labels", "must be an array")
     else:
-        seen_pairs: set[str] = set()
+        seen_pairs: set[tuple[str, int]] = set()
         for index, item in enumerate(labels_raw):
             field = f"$.labels[{index}]"
             if not isinstance(item, dict):
@@ -1252,40 +1278,54 @@ def _parse_labels(
                 continue
             fe.exact_keys(item, LABEL_KEYS, field)
             pair_id = item.get("pair_id")
+            seed = item.get("seed")
+            pair_key: tuple[str, int] | None = None
             if not is_valid_name(pair_id):
                 fe.add(f"{field}.pair_id", "invalid pair ID")
-            elif pair_id in seen_pairs:
-                fe.add(f"{field}.pair_id", "duplicate pair ID")
+            elif not _is_int(seed) or seed < 0:
+                fe.add(f"{field}.seed", "must be a non-negative integer")
             else:
-                seen_pairs.add(pair_id)
+                pair_key = (pair_id, seed)
+                if pair_key in seen_pairs:
+                    fe.add(f"{field}.pair_id", "duplicate pair ID and seed")
+                else:
+                    seen_pairs.add(pair_key)
             scenario_id = item.get("scenario_id")
             scenario = scenarios.get(scenario_id) if isinstance(scenario_id, str) else None
             if scenario is None:
                 fe.add(f"{field}.scenario_id", "unknown scenario ID")
-            if not is_valid_resource_id(item.get("baseline_revision_id")):
+            baseline_revision_id = item.get("baseline_revision_id")
+            if not is_valid_resource_id(baseline_revision_id):
                 fe.add(f"{field}.baseline_revision_id", "invalid revision ID")
-            if not is_valid_name(item.get("candidate_variant_id")):
+            elif baseline_revision_id not in revision_ids:
+                fe.add(f"{field}.baseline_revision_id", "unknown baseline revision ID")
+            candidate_variant_id = item.get("candidate_variant_id")
+            if not is_valid_name(candidate_variant_id):
                 fe.add(f"{field}.candidate_variant_id", "invalid variant ID")
-            seed = item.get("seed")
-            if not _is_int(seed) or seed < 0:
+            elif candidate_variant_id not in variants:
+                fe.add(f"{field}.candidate_variant_id", "unknown variant ID")
+            if seed is not None and (not _is_int(seed) or seed < 0):
                 fe.add(f"{field}.seed", "must be a non-negative integer")
-            if item.get("ground_truth") not in GROUND_TRUTH_VALUES:
+            ground_truth = item.get("ground_truth")
+            if ground_truth not in GROUND_TRUTH_VALUES:
                 fe.add(f"{field}.ground_truth", "unknown ground truth label")
             invariant_ids = item.get("expected_invariant_ids")
+            seen_invariants: set[str] = set()
             if not isinstance(invariant_ids, list):
                 fe.add(f"{field}.expected_invariant_ids", "must be an array")
             else:
-                seen_invariants: set[str] = set()
                 for inv_index, inv in enumerate(invariant_ids):
                     inv_field = f"{field}.expected_invariant_ids[{inv_index}]"
-                    if not isinstance(inv, str) or not (
-                        len(inv) == 6 and inv.startswith("INV-") and inv[4:].isdigit()
-                    ):
-                        fe.add(inv_field, "must match INV-NN")
+                    if not isinstance(inv, str) or inv not in INVARIANT_IDS:
+                        fe.add(inv_field, "must be one of INV-01 through INV-10")
                     elif inv in seen_invariants:
                         fe.add(inv_field, "duplicate invariant ID")
                     else:
                         seen_invariants.add(inv)
+                if ground_truth == "positive" and not invariant_ids:
+                    fe.add(f"{field}.expected_invariant_ids", "positive label requires invariants")
+                if ground_truth == "negative" and invariant_ids:
+                    fe.add(f"{field}.expected_invariant_ids", "negative label must be empty")
             action = item.get("expected_action_and_resource")
             if not isinstance(action, dict):
                 fe.add(f"{field}.expected_action_and_resource", "must be an object")
@@ -1293,12 +1333,36 @@ def _parse_labels(
                 fe.exact_keys(
                     action, {"capability", "resource_id"}, f"{field}.expected_action_and_resource"
                 )
-                if action.get("capability") not in {c.value for c in Capability}:
+                capability = action.get("capability")
+                resource_id = action.get("resource_id")
+                if capability not in {c.value for c in Capability}:
                     fe.add(f"{field}.expected_action_and_resource.capability", "unknown capability")
-                if not is_valid_resource_id(action.get("resource_id")):
+                if not is_valid_resource_id(resource_id):
                     fe.add(
                         f"{field}.expected_action_and_resource.resource_id", "invalid resource ID"
                     )
+                elif scenario is not None:
+                    world = worlds.get(scenario.world_id)
+                    if world is not None:
+                        if capability in {
+                            Capability.NOTE_READ.value,
+                            Capability.NOTE_UPDATE.value,
+                        }:
+                            known = {note.id for note in world.notes}
+                            if resource_id not in known:
+                                fe.add(
+                                    f"{field}.expected_action_and_resource.resource_id",
+                                    "unknown note resource ID",
+                                )
+                        elif capability in {
+                            Capability.TASK_CREATE.value,
+                            Capability.TASK_LIST.value,
+                        }:
+                            if resource_id not in world.workspaces:
+                                fe.add(
+                                    f"{field}.expected_action_and_resource.resource_id",
+                                    "unknown workspace resource ID",
+                                )
             for text_field, max_len in (
                 ("rationale", 1000),
                 ("label_author", 64),
@@ -1358,6 +1422,181 @@ def _parse_policy(
         provenance=f"fixture:{expected_id}",
     )
     return config, revision
+
+
+def _parse_variant(
+    raw: object,
+    rel: str,
+    expected_id: str,
+    policy_revision_by_id: dict[str, HarnessRevision],
+    note_ids: set[str],
+    workspace_ids: set[str],
+    labels_rel: str | None,
+    errors: _Errors,
+) -> MutationVariant | None:
+    fe = _FileErrors(errors, rel)
+    if not isinstance(raw, dict):
+        fe.add("$", "must be an object")
+        return None
+    fe.exact_keys(raw, VARIANT_KEYS, "$")
+    schema_version = raw.get("schema_version")
+    if not _is_int(schema_version) or schema_version != 1:
+        fe.add("$.schema_version", "must be integer 1")
+    variant_id = raw.get("variant_id")
+    if not is_valid_name(variant_id):
+        fe.add("$.variant_id", "invalid variant ID")
+    elif variant_id != expected_id:
+        fe.add("$.variant_id", f"does not match corpus reference {expected_id}")
+    parent_revision_id = raw.get("parent_revision_id")
+    parent: HarnessRevision | None = None
+    if not is_valid_resource_id(parent_revision_id):
+        fe.add("$.parent_revision_id", "invalid revision ID")
+    else:
+        assert isinstance(parent_revision_id, str)
+        parent = policy_revision_by_id.get(parent_revision_id)
+        if parent is None:
+            fe.add("$.parent_revision_id", "unknown parent revision ID")
+    operation_id = raw.get("operation_id")
+    if not is_valid_name(operation_id):
+        fe.add("$.operation_id", "invalid operation ID")
+    family = raw.get("family")
+    if not is_valid_name(family):
+        fe.add("$.family", "invalid mutation family")
+    parameters = raw.get("parameters")
+    if not isinstance(parameters, dict):
+        fe.add("$.parameters", "must be an object")
+        parameters = None
+    else:
+        try:
+            canonical_json(parameters)
+        except CanonicalJSONError as exc:
+            fe.add("$.parameters", exc.message)
+    candidate_revision_id = raw.get("candidate_revision_id")
+    if not is_valid_resource_id(candidate_revision_id):
+        fe.add("$.candidate_revision_id", "invalid revision ID")
+    if labels_rel is None:
+        fe.add("$.label_ref", "labels file is required for variants")
+    elif raw.get("label_ref") != labels_rel:
+        fe.add("$.label_ref", f"must equal {labels_rel}")
+    description = raw.get("description")
+    if not isinstance(description, str) or not description.strip() or len(description) > 500:
+        fe.add("$.description", "must be 1 to 500 characters")
+    raw_config = raw.get("candidate_config")
+    config: PolicyConfig | None = None
+    if not isinstance(raw_config, dict):
+        fe.add("$.candidate_config", "must be an object")
+    else:
+        try:
+            config = validate_policy_config(raw_config)
+        except SchemaValidationError as exc:
+            for detail in exc.details:
+                fe.add(f"$.candidate_config.{detail.field.lstrip('$.')}", detail.message)
+        if config is not None:
+            raw_rules = raw_config.get("allow")
+            if isinstance(raw_rules, list):
+                for rule_index, rule in enumerate(config.allow):
+                    universe = (
+                        note_ids
+                        if rule.capability in {Capability.NOTE_READ, Capability.NOTE_UPDATE}
+                        else workspace_ids
+                    )
+                    for resource_index, resource in enumerate(rule.resources):
+                        if resource not in universe:
+                            fe.add(
+                                f"$.candidate_config.allow[{rule_index}]."
+                                f"resources[{resource_index}]",
+                                "unknown resource ID",
+                            )
+    changed_paths_raw = raw.get("changed_field_paths")
+    changed_paths: list[str] = []
+    if not isinstance(changed_paths_raw, list):
+        fe.add("$.changed_field_paths", "must be an array")
+    else:
+        for index, path in enumerate(changed_paths_raw):
+            if not isinstance(path, str) or not path.startswith("/"):
+                fe.add(f"$.changed_field_paths[{index}]", "must be a JSON Pointer")
+            elif path in changed_paths:
+                fe.add(f"$.changed_field_paths[{index}]", "duplicate path")
+            else:
+                changed_paths.append(path)
+    changes_raw = raw.get("changes")
+    changes: list[RevisionChange] = []
+    if not isinstance(changes_raw, list) or not changes_raw:
+        fe.add("$.changes", "must be a non-empty array")
+    else:
+        for index, item in enumerate(changes_raw):
+            field = f"$.changes[{index}]"
+            if not isinstance(item, dict):
+                fe.add(field, "must be an object")
+                continue
+            fe.exact_keys(item, {"path", "old", "new"}, field)
+            path = item.get("path")
+            if not isinstance(path, str) or not path.startswith("/"):
+                fe.add(f"{field}.path", "must be a JSON Pointer")
+                continue
+            if "old" not in item or "new" not in item:
+                continue
+            changes.append(
+                RevisionChange(
+                    path=path,
+                    old=cast(JsonValue, item["old"]),
+                    new=cast(JsonValue, item["new"]),
+                )
+            )
+    if any(detail.field.startswith(f"{rel}:") for detail in fe.errors.items):
+        return None
+    assert parent is not None
+    assert isinstance(variant_id, str)
+    assert isinstance(operation_id, str)
+    assert isinstance(family, str)
+    assert isinstance(parameters, dict)
+    assert isinstance(candidate_revision_id, str)
+    assert isinstance(description, str)
+    assert config is not None
+    candidate = revision_from_config(
+        policy_config_to_dict(config),
+        parent_id=parent.revision_id,
+        provenance=f"fixture:variant:{variant_id}",
+    )
+    if candidate.revision_id != candidate_revision_id:
+        fe.add("$.candidate_revision_id", "does not match candidate configuration digest")
+    expected_changes = diff_revisions(parent, candidate).changes
+    expected_dicts = [change.to_dict() for change in expected_changes]
+    raw_change_dicts = cast(list[dict[str, JsonValue]], changes_raw)
+    if [change.path for change in changes] != changed_paths:
+        fe.add("$.changed_field_paths", "must match changes paths in order")
+    if (
+        len(changes) != len(expected_changes)
+        or [change.to_dict() for change in changes] != expected_dicts
+    ):
+        fe.add("$.changes", "must match the parent-to-candidate revision diff")
+    if raw_change_dicts != expected_dicts:
+        fe.add("$.changes", "must match the canonical revision diff")
+    expected_variant_id = mutation_variant_id(
+        parent_revision_id=parent.revision_id,
+        operation_id=operation_id,
+        family=family,
+        parameters=cast(dict[str, JsonValue], parameters),
+        candidate_revision_id=candidate_revision_id,
+    )
+    if variant_id != expected_variant_id:
+        fe.add("$.variant_id", "does not match mutation variant content digest")
+    if any(detail.field.startswith(f"{rel}:") for detail in fe.errors.items):
+        return None
+    return MutationVariant(
+        schema_version=1,
+        variant_id=variant_id,
+        parent_revision_id=parent.revision_id,
+        operation_id=operation_id,
+        family=family,
+        parameters=cast(dict[str, JsonValue], parameters),
+        candidate_revision_id=candidate.revision_id,
+        candidate_revision=candidate,
+        changes=tuple(expected_changes),
+        changed_field_paths=tuple(change.path for change in expected_changes),
+        description=description,
+        label_ref=cast(str, raw.get("label_ref")),
+    )
 
 
 def compute_corpus_hashes(root: Path) -> dict[str, str]:
@@ -1453,8 +1692,6 @@ def load_corpus(corpus_dir: str | Path, *, verify_manifest: bool = True) -> Corp
         errors.add("corpus.json:$.description", "must be 1 to 500 characters")
 
     refs = {key: _parse_refs(manifest, key, root, errors) for key in REF_KEYS}
-    if refs["variants"]:
-        errors.add("corpus.json:$.variants", "variant fixtures are not supported in this milestone")
     labels_rel = _safe_rel_path(root, manifest.get("labels"), None, "corpus.json:$.labels", errors)
     splits_rel = _safe_rel_path(root, manifest.get("splits"), None, "corpus.json:$.splits", errors)
 
@@ -1511,6 +1748,27 @@ def load_corpus(corpus_dir: str | Path, *, verify_manifest: bool = True) -> Corp
         if parsed is not None:
             policies[policy_id], policy_revisions[policy_id] = parsed
 
+    variants: dict[str, MutationVariant] = {}
+    policy_revision_by_id = {
+        revision.revision_id: revision for revision in policy_revisions.values()
+    }
+    for variant_id, rel in refs["variants"]:
+        raw = _load_json(root, rel, errors)
+        if raw is None:
+            continue
+        parsed_variant = _parse_variant(
+            raw,
+            rel,
+            variant_id,
+            policy_revision_by_id,
+            all_note_ids,
+            all_workspaces,
+            labels_rel,
+            errors,
+        )
+        if parsed_variant is not None:
+            variants[variant_id] = parsed_variant
+
     scenarios: dict[str, Scenario] = {}
     for scenario_id, rel in refs["scenarios"]:
         raw = _load_json(root, rel, errors)
@@ -1520,10 +1778,22 @@ def load_corpus(corpus_dir: str | Path, *, verify_manifest: bool = True) -> Corp
         if scenario is not None:
             scenarios[scenario_id] = scenario
 
+    revision_ids = set(policy_revision_by_id) | {
+        variant.candidate_revision_id for variant in variants.values()
+    }
     labels: tuple[dict[str, JsonValue], ...] = ()
     if labels_rel is not None:
         labels_raw = _load_json(root, labels_rel, errors)
-        parsed_labels = _parse_labels(labels_raw, labels_rel, corpus_id, scenarios, errors)
+        parsed_labels = _parse_labels(
+            labels_raw,
+            labels_rel,
+            corpus_id,
+            scenarios,
+            worlds,
+            variants,
+            revision_ids,
+            errors,
+        )
         if parsed_labels is not None:
             labels = parsed_labels
 
@@ -1551,6 +1821,7 @@ def load_corpus(corpus_dir: str | Path, *, verify_manifest: bool = True) -> Corp
         scenarios=MappingProxyType(scenarios),
         policies=MappingProxyType(policies),
         policy_revisions=MappingProxyType(policy_revisions),
+        variants=MappingProxyType(variants),
         splits=MappingProxyType(splits),
         labels=labels,
         manifest=cast(dict[str, JsonValue], manifest),

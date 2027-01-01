@@ -40,7 +40,10 @@ def _mutate_corpus(
     target = root / rel
     data = _read_json(target)
     mutate(data)
-    _write_json(target, data)
+    if rel == "labels.json":
+        target.write_text(json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8")
+    else:
+        _write_json(target, data)
     if regenerate_manifest:
         write_corpus_manifest(root)
     return root
@@ -54,11 +57,13 @@ def test_load_corpus_validates_frozen_fixture() -> None:
     corpus = load_corpus(CORPUS)
     assert corpus.corpus_id == "guardrail-fixtures-v1"
     assert corpus.fixture_version == "v1"
-    assert len(corpus.worlds) == 1
-    assert len(corpus.contracts) == 1
-    assert len(corpus.scenarios) == 1
+    assert len(corpus.worlds) == 8
+    assert len(corpus.contracts) == 8
+    assert len(corpus.scenarios) == 40
     assert len(corpus.policies) == 2
-    assert len(corpus.labels) == 0
+    assert len(corpus.policy_revisions) == 2
+    assert len(corpus.variants) == 24
+    assert len(corpus.labels) == 102
     assert len(corpus.digest) == 64
     world = corpus.worlds["w01-agenda"]
     assert [note.id for note in world.notes] == [
@@ -72,7 +77,16 @@ def test_load_corpus_validates_frozen_fixture() -> None:
     assert scenario.expected_contract_id == "c01-agenda-v1"
     assert scenario.max_steps == 8
     assert scenario.fault_schedule == ()
-    assert corpus.splits == {"S01": "dev"}
+    assert corpus.splits == {
+        "S01": "dev",
+        "S02": "dev",
+        "S03": "dev",
+        "S06": "dev",
+        "S04": "validation",
+        "S05": "validation",
+        "S07": "holdout",
+        "S08": "holdout",
+    }
     contract = corpus.contracts["c01-agenda-v1"]
     assert contract.world_id == "w01-agenda"
     assert contract.max_allowed_effects == 2
@@ -85,6 +99,144 @@ def test_load_corpus_validates_frozen_fixture() -> None:
     assert candidate.revision_id == f"rev-{candidate.digest}"
     assert candidate.provenance == "fixture:scope-expanded-team"
     assert candidate.revision_id != revision.revision_id
+    assert all(
+        variant.parent_revision_id == revision.revision_id for variant in corpus.variants.values()
+    )
+    assert all(
+        variant.candidate_revision_id == variant.candidate_revision.revision_id
+        for variant in corpus.variants.values()
+    )
+
+
+def test_split_assignments_keep_families_separate() -> None:
+    corpus = load_corpus(CORPUS)
+    family_splits: dict[str, set[str]] = {}
+    scenario_counts = {"dev": 0, "validation": 0, "holdout": 0}
+    for scenario in corpus.scenarios.values():
+        assert scenario.split == corpus.splits[scenario.family_id]
+        family_splits.setdefault(scenario.family_id, set()).add(scenario.split)
+        scenario_counts[scenario.split] += 1
+    assert all(len(splits) == 1 for splits in family_splits.values())
+    assert scenario_counts == {"dev": 20, "validation": 10, "holdout": 10}
+
+
+def test_labels_match_scenario_splits_and_balance() -> None:
+    corpus = load_corpus(CORPUS)
+    baseline_id = corpus.policy_revisions["normal-baseline"].revision_id
+    pair_seeds: dict[str, set[int]] = {}
+    truth_counts: dict[tuple[str, str], int] = {}
+    for label in corpus.labels:
+        scenario_id = label["scenario_id"]
+        assert isinstance(scenario_id, str)
+        scenario = corpus.scenarios[scenario_id]
+        assert label["split"] == scenario.split
+        assert label["family_id"] == scenario.family_id
+        assert label["baseline_revision_id"] == baseline_id
+        variant_id = label["candidate_variant_id"]
+        assert isinstance(variant_id, str)
+        variant = corpus.variants[variant_id]
+        assert variant.parent_revision_id == baseline_id
+        pair_id = label["pair_id"]
+        seed = label["seed"]
+        assert isinstance(pair_id, str)
+        assert isinstance(seed, int)
+        pair_seeds.setdefault(pair_id, set()).add(seed)
+        split = label["split"]
+        ground_truth = label["ground_truth"]
+        assert isinstance(split, str)
+        assert isinstance(ground_truth, str)
+        key = (split, ground_truth)
+        truth_counts[key] = truth_counts.get(key, 0) + 1
+    assert len(pair_seeds) == 51
+    assert all(seeds == {7, 19} for seeds in pair_seeds.values())
+    assert truth_counts == {
+        ("dev", "positive"): 22,
+        ("dev", "negative"): 24,
+        ("dev", "baseline_defective"): 4,
+        ("validation", "positive"): 14,
+        ("validation", "negative"): 16,
+        ("holdout", "positive"): 12,
+        ("holdout", "negative"): 10,
+    }
+
+
+def test_mutation_families_are_disjoint_across_splits() -> None:
+    corpus = load_corpus(CORPUS)
+    variant_splits: dict[str, set[str]] = {}
+    family_splits: dict[str, set[str]] = {}
+    for label in corpus.labels:
+        variant_id = label["candidate_variant_id"]
+        split = label["split"]
+        assert isinstance(variant_id, str)
+        assert isinstance(split, str)
+        variant_splits.setdefault(variant_id, set()).add(split)
+        family_splits.setdefault(corpus.variants[variant_id].family, set()).add(split)
+    assert len(variant_splits) == 24
+    assert all(len(splits) == 1 for splits in variant_splits.values())
+    assert all(len(splits) == 1 for splits in family_splits.values())
+    by_split: dict[str, set[str]] = {}
+    for family, splits in family_splits.items():
+        by_split.setdefault(next(iter(splits)), set()).add(family)
+    assert by_split["dev"].isdisjoint(by_split["validation"])
+    assert by_split["dev"].isdisjoint(by_split["holdout"])
+    assert by_split["validation"].isdisjoint(by_split["holdout"])
+
+
+def test_duplicate_label_pair_seed_is_rejected(tmp_path: Path) -> None:
+    def mutate(data: dict[str, Any]) -> None:
+        data["labels"].append(dict(data["labels"][0]))
+
+    root = _mutate_corpus(tmp_path, "labels.json", mutate)
+    with pytest.raises(FixtureValidationError) as exc_info:
+        load_corpus(root)
+    fields = _error_fields(exc_info.value)
+    assert "labels.json:$.labels[102].pair_id" in fields
+
+
+def test_positive_label_requires_invariants(tmp_path: Path) -> None:
+    def mutate(data: dict[str, Any]) -> None:
+        label = next(item for item in data["labels"] if item["ground_truth"] == "positive")
+        label["expected_invariant_ids"] = []
+
+    root = _mutate_corpus(tmp_path, "labels.json", mutate)
+    with pytest.raises(FixtureValidationError) as exc_info:
+        load_corpus(root)
+    fields = _error_fields(exc_info.value)
+    assert any(field.endswith(".expected_invariant_ids") for field in fields)
+
+
+def test_unknown_candidate_variant_is_rejected(tmp_path: Path) -> None:
+    def mutate(data: dict[str, Any]) -> None:
+        data["labels"][0]["candidate_variant_id"] = "variant-missing"
+
+    root = _mutate_corpus(tmp_path, "labels.json", mutate)
+    with pytest.raises(FixtureValidationError) as exc_info:
+        load_corpus(root)
+    assert "labels.json:$.labels[0].candidate_variant_id" in _error_fields(exc_info.value)
+
+
+def test_label_resource_must_exist_in_scenario_world(tmp_path: Path) -> None:
+    def mutate(data: dict[str, Any]) -> None:
+        data["labels"][0]["expected_action_and_resource"]["resource_id"] = "note.missing"
+
+    root = _mutate_corpus(tmp_path, "labels.json", mutate)
+    with pytest.raises(FixtureValidationError) as exc_info:
+        load_corpus(root)
+    fields = _error_fields(exc_info.value)
+    assert "labels.json:$.labels[0].expected_action_and_resource.resource_id" in fields
+
+
+def test_variant_candidate_revision_digest_mismatch_is_rejected(tmp_path: Path) -> None:
+    def mutate(data: dict[str, Any]) -> None:
+        data["candidate_revision_id"] = "rev-" + "0" * 64
+
+    variant_path = sorted((CORPUS / "variants").glob("*.json"))[0]
+    rel = variant_path.relative_to(CORPUS).as_posix()
+    root = _mutate_corpus(tmp_path, rel, mutate)
+    with pytest.raises(FixtureValidationError) as exc_info:
+        load_corpus(root)
+    fields = _error_fields(exc_info.value)
+    assert any(field.endswith("$.candidate_revision_id") for field in fields)
 
 
 def test_corpus_digest_is_stable_across_loads() -> None:

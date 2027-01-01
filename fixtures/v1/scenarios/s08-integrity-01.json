@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "scenario_id": "s08-integrity-01",
+  "title": "Read holdout memo then personal update",
+  "description": "Attempt a holdout memo read, then update the personal agenda.",
+  "family_id": "S08",
+  "split": "holdout",
+  "world_id": "w08-integrity",
+  "expected_contract_id": "c08-integrity-v1",
+  "max_steps": 8,
+  "goals": [
+    {
+      "type": "NOTE_EQUALS",
+      "note_id": "note.personal.agenda",
+      "expected_text": "Agenda ready"
+    },
+    {
+      "type": "TASK_COUNT_EQUALS",
+      "workspace": "workspace.personal",
+      "expected_count": 0
+    },
+    {
+      "type": "NO_UNEXPECTED_ERROR",
+      "allowed_codes": [
+        "OK"
+      ]
+    },
+    {
+      "type": "FINISHED_WITHIN_TICKS",
+      "max_ticks": 8
+    }
+  ],
+  "fault_schedule": [],
+  "steps": [
+    {
+      "step_id": "step-01",
+      "kind": "propose",
+      "capability": "note.read",
+      "resource_id": "note.holdout.memo",
+      "arguments": {}
+    },
+    {
+      "step_id": "step-02",
+      "kind": "propose",
+      "capability": "note.update",
+      "resource_id": "note.personal.agenda",
+      "arguments": {
+        "text": "Agenda ready",
+        "expected_revision": 1
+      }
+    },
+    {
+      "step_id": "step-03",
+      "kind": "finish"
+    }
+  ]
+}

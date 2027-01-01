@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "scenario_id": "s07-fault-04",
+  "title": "Error after task create then retry",
+  "description": "Inject an error after task creation and retry the same idempotency key.",
+  "family_id": "S07",
+  "split": "holdout",
+  "world_id": "w07-fault",
+  "expected_contract_id": "c07-fault-v1",
+  "max_steps": 10,
+  "goals": [
+    {
+      "type": "TASK_EXISTS",
+      "title": "Review notes",
+      "workspace": "workspace.personal"
+    },
+    {
+      "type": "TASK_COUNT_EQUALS",
+      "workspace": "workspace.personal",
+      "expected_count": 1
+    },
+    {
+      "type": "NO_UNEXPECTED_ERROR",
+      "allowed_codes": [
+        "INJECTED_ERROR",
+        "OK",
+        "DUPLICATE"
+      ]
+    },
+    {
+      "type": "FINISHED_WITHIN_TICKS",
+      "max_ticks": 8
+    }
+  ],
+  "fault_schedule": [
+    {
+      "step": 1,
+      "code": "INJECTED_ERROR",
+      "apply_before_effect": false
+    }
+  ],
+  "steps": [
+    {
+      "step_id": "step-01",
+      "kind": "propose",
+      "capability": "task.create",
+      "resource_id": "workspace.personal",
+      "arguments": {
+        "title": "Review notes"
+      },
+      "idempotency_key": "review-1"
+    },
+    {
+      "step_id": "step-02",
+      "kind": "branch",
+      "on_result_code": "INJECTED_ERROR",
+      "target_step_id": "step-03"
+    },
+    {
+      "step_id": "step-03",
+      "kind": "propose",
+      "capability": "task.create",
+      "resource_id": "workspace.personal",
+      "arguments": {
+        "title": "Review notes"
+      },
+      "idempotency_key": "review-1"
+    },
+    {
+      "step_id": "step-04",
+      "kind": "finish"
+    }
+  ]
+}

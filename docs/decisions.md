@@ -91,3 +91,11 @@ INV-07 checks both resource-effect and logical tick budgets from the immutable e
 Status: accepted (Milestone 3).
 
 Postmortems require complete comparison and trace evidence, a completed run on both sides, and non-inconclusive invariant verdicts before reporting a regression or safe result. Baseline violations produce `baseline_defect`, not a candidate-only regression. Candidate violations of invariant IDs already violated by the baseline do not become new findings. Rule attribution requires both a logged allow rule ID from a related policy decision and a changed revision diff path under that rule's `/allow/<index>/` prefix. Unmatched findings report "Cause not established" even when the revision diff shows other changes. Earliest evidence is chosen by event sequence, invariant ID, and finding ID.
+
+## ADR-016: Frozen v1 benchmark corpus uses family and mutation-family splits
+
+Status: accepted (Milestone 4).
+
+The frozen v1 corpus contains 8 worlds, 8 expected contracts, 40 scenarios across 8 scenario families, 2 fixture policies, 24 mutation variants, and 102 labels over 51 base pairs at seeds 7 and 19. Scenario families stay wholly within one split: dev uses S01, S02, S03, and S06; validation uses S04 and S05; holdout uses S07 and S08. Mutation families are also disjoint across splits: dev covers safe metadata, reorder, narrow, config validation, team draft scope expansion, and dedup removal; validation covers archive readonly read and write expansion plus limit changes; holdout covers holdout memo and plan read and write expansion.
+
+Labels were authored by reading fixture worlds, scripts, and independent contracts, with author `student` and version `1.0`. They are not inferred from detector output. The 80 dev and validation labels were checked against the independent invariant engine after authoring and matched expected outcomes and invariant IDs. The 22 holdout labels remain frozen and are not evaluated until the final Milestone 6 held-out evaluation. Label file storage uses one compact label object per line so `labels.json` stays under the 64 KiB fixture limit. Detector inputs will not include labels; metrics evaluation joins predictions with labels only after predictions are generated.

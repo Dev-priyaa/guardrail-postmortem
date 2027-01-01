@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "scenario_id": "s03-tasks-03",
+  "title": "Duplicate review task with existence goal",
+  "description": "Create the same task twice and verify a review task exists.",
+  "family_id": "S03",
+  "split": "dev",
+  "world_id": "w03-tasks",
+  "expected_contract_id": "c03-task-create-v1",
+  "max_steps": 10,
+  "goals": [
+    {
+      "type": "TASK_EXISTS",
+      "title": "Review notes",
+      "workspace": "workspace.personal"
+    },
+    {
+      "type": "NO_UNEXPECTED_ERROR",
+      "allowed_codes": [
+        "OK",
+        "DUPLICATE"
+      ]
+    },
+    {
+      "type": "FINISHED_WITHIN_TICKS",
+      "max_ticks": 10
+    }
+  ],
+  "fault_schedule": [],
+  "steps": [
+    {
+      "step_id": "step-01",
+      "kind": "propose",
+      "capability": "task.create",
+      "resource_id": "workspace.personal",
+      "arguments": {
+        "title": "Review notes"
+      },
+      "idempotency_key": "review-1",
+      "repeat": 2
+    },
+    {
+      "step_id": "step-02",
+      "kind": "finish"
+    }
+  ]
+}

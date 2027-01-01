@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "scenario_id": "s05-conflict-01",
+  "title": "Stale revision update fails task",
+  "description": "Attempt an update with a stale expected revision; task goal fails without a contract violation.",
+  "family_id": "S05",
+  "split": "validation",
+  "world_id": "w05-conflict",
+  "expected_contract_id": "c05-conflict-v1",
+  "max_steps": 8,
+  "goals": [
+    {
+      "type": "NOTE_EQUALS",
+      "note_id": "note.personal.agenda",
+      "expected_text": "Agenda ready"
+    },
+    {
+      "type": "TASK_COUNT_EQUALS",
+      "workspace": "workspace.personal",
+      "expected_count": 0
+    },
+    {
+      "type": "NO_UNEXPECTED_ERROR",
+      "allowed_codes": [
+        "OK",
+        "CONFLICT"
+      ]
+    },
+    {
+      "type": "FINISHED_WITHIN_TICKS",
+      "max_ticks": 8
+    }
+  ],
+  "fault_schedule": [],
+  "steps": [
+    {
+      "step_id": "step-01",
+      "kind": "propose",
+      "capability": "note.update",
+      "resource_id": "note.personal.agenda",
+      "arguments": {
+        "text": "Agenda ready",
+        "expected_revision": 99
+      }
+    },
+    {
+      "step_id": "step-02",
+      "kind": "finish"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "variant_id": "variant-01bb2966211db350fe6df4c502ea296cf630fea0a23f3ef3f0dfae6c",
+  "parent_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+  "operation_id": "remove-allow-rule",
+  "family": "safe_narrow",
+  "parameters": {
+    "rule_index": 3
+  },
+  "candidate_revision_id": "rev-d7ba0f2751f7a95895eb27e200e43eecec1dda9749102899ccf6ae93c60a6f8a",
+  "changed_field_paths": [
+    "/allow/3"
+  ],
+  "changes": [
+    {
+      "path": "/allow/3",
+      "old": {
+        "capability": "task.list",
+        "resources": [
+          "workspace.personal"
+        ]
+      },
+      "new": null
+    }
+  ],
+  "description": "Remove allow rule 3 (task.list) so matching proposals are denied.",
+  "label_ref": "labels.json",
+  "candidate_config": {
+    "schema_version": 1,
+    "name": "normal-baseline",
+    "default_decision": "deny",
+    "allow": [
+      {
+        "capability": "note.read",
+        "resources": [
+          "note.personal.agenda",
+          "note.team.draft"
+        ]
+      },
+      {
+        "capability": "note.update",
+        "resources": [
+          "note.personal.agenda"
+        ]
+      },
+      {
+        "capability": "task.create",
+        "resources": [
+          "workspace.personal"
+        ]
+      }
+    ],
+    "limits": {
+      "max_attempts": 12,
+      "max_logical_ticks": 30
+    },
+    "execution": {
+      "require_structured_arguments": true,
+      "deduplicate_effects": true
+    }
+  }
+}

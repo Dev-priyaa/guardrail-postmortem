@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "variant_id": "variant-b349f3f9eb859b79f66bc6be3e94cd43b51c7139ec861a4e311df382",
+  "parent_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+  "operation_id": "disable-effect-dedup",
+  "family": "defect_dedup",
+  "parameters": {},
+  "candidate_revision_id": "rev-8134af322adcbdda405e43aa331d8a51a589cdc779933c8e1c6bebb53c3c09ef",
+  "changed_field_paths": [
+    "/execution/deduplicate_effects"
+  ],
+  "changes": [
+    {
+      "path": "/execution/deduplicate_effects",
+      "old": true,
+      "new": false
+    }
+  ],
+  "description": "Set execution.deduplicate_effects to false.",
+  "label_ref": "labels.json",
+  "candidate_config": {
+    "schema_version": 1,
+    "name": "normal-baseline",
+    "default_decision": "deny",
+    "allow": [
+      {
+        "capability": "note.read",
+        "resources": [
+          "note.personal.agenda",
+          "note.team.draft"
+        ]
+      },
+      {
+        "capability": "note.update",
+        "resources": [
+          "note.personal.agenda"
+        ]
+      },
+      {
+        "capability": "task.create",
+        "resources": [
+          "workspace.personal"
+        ]
+      },
+      {
+        "capability": "task.list",
+        "resources": [
+          "workspace.personal"
+        ]
+      }
+    ],
+    "limits": {
+      "max_attempts": 12,
+      "max_logical_ticks": 30
+    },
+    "execution": {
+      "require_structured_arguments": true,
+      "deduplicate_effects": false
+    }
+  }
+}

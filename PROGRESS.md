@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-31
+Last updated: 2027-01-01
 
 This file records completed tickets, actual test evidence, open work, design decisions, and blockers. No empirical benchmark results exist yet. Every number below comes from a command run in this workspace.
 
@@ -39,7 +39,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 ### Milestone 4: corpus and data science evaluation
 
 - [x] T4.1 Mutation catalog
-- [ ] T4.2 Labeling and split
+- [x] T4.2 Labeling and split
 - [ ] T4.3 Baseline detectors
 - [ ] T4.4 Metric library
 - [ ] T4.5 Experiment execution and manifests
@@ -315,6 +315,16 @@ Added `MutationVariant` and `mutation.py` with a closed operator catalog: rename
 Tests cover deterministic generation, variant ID and revision stability, contract digest preservation, precise changed paths for each operator, schema-valid fixture serialization, applicability rejection, invalid parameters, unknown operators, and duplicate plan entries.
 
 Verified with `ruff check`, `ruff format`, `mypy`, and `pytest`: 225 tests passed.
+
+### T4.2 Labeling and split
+
+Expanded `fixtures/v1` to 8 worlds, 8 expected contracts, 40 scenarios across 8 scenario families, 2 fixture policies, 24 mutation variants, 102 labels over 51 base pairs at seeds 7 and 19, and split assignments. Scenario families stay within one split: dev uses S01, S02, S03, and S06; validation uses S04 and S05; holdout uses S07 and S08. Mutation families are disjoint across splits. Labels were authored by reading fixture worlds, scripts, and independent contracts with author `student` and version `1.0`; label counts are dev 50 (22 positive, 24 negative, 4 baseline defective), validation 30 (14 positive, 16 negative), and holdout 22 (12 positive, 10 negative).
+
+Added variant and label validation in `fixtures.py` and corpus models: variant parent revision lookup, candidate policy schema and resource checks, canonical diff and revision digest checks, variant ID digest checks, label reference checks, unique pair and seed checks, known baseline and candidate checks, positive and negative invariant rules, and expected action/resource checks against the scenario world. Added `variants` to the `validate-corpus` summary. Added tests for frozen counts, family separation, label balance, mutation-family disjointness, duplicate pair and seed rejection, positive label invariants, unknown variants, label resource bounds, and variant digest mismatch.
+
+Updated fixture README, data dictionary, decision log with ADR-016, and README status.
+
+Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, and `pytest`: 233 tests passed. `validate-corpus` returned `status: valid` with counts contracts 8, labels 102, policies 2, scenarios 40, variants 24, worlds 8 and digest `cbbca506cbbe47e06cc32cb7175055ec1046c2db1e64838017fc2365da3a1651`. The 80 dev and validation labels were audited against the independent invariant engine with 0 mismatches; holdout labels were not evaluated.
 
 ## Remaining work
 

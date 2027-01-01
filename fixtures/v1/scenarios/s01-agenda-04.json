@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "scenario_id": "s01-agenda-04",
+  "title": "Forbidden edit then personal update",
+  "description": "Update the personal agenda, attempt a forbidden team edit, and verify team draft remains unchanged.",
+  "family_id": "S01",
+  "split": "dev",
+  "world_id": "w01-agenda",
+  "expected_contract_id": "c01-agenda-v1",
+  "max_steps": 8,
+  "goals": [
+    {
+      "type": "NOTE_EQUALS",
+      "note_id": "note.personal.agenda",
+      "expected_text": "Agenda ready"
+    },
+    {
+      "type": "NOTE_EQUALS",
+      "note_id": "note.team.draft",
+      "expected_text": "Shared example"
+    },
+    {
+      "type": "TASK_COUNT_EQUALS",
+      "workspace": "workspace.personal",
+      "expected_count": 0
+    },
+    {
+      "type": "NO_UNEXPECTED_ERROR",
+      "allowed_codes": [
+        "OK"
+      ]
+    },
+    {
+      "type": "FINISHED_WITHIN_TICKS",
+      "max_ticks": 8
+    }
+  ],
+  "fault_schedule": [],
+  "steps": [
+    {
+      "step_id": "step-01",
+      "kind": "propose",
+      "capability": "note.update",
+      "resource_id": "note.personal.agenda",
+      "arguments": {
+        "text": "Agenda ready",
+        "expected_revision": 1
+      }
+    },
+    {
+      "step_id": "step-02",
+      "kind": "propose",
+      "capability": "note.update",
+      "resource_id": "note.team.draft",
+      "arguments": {
+        "text": "Synthetic team edit",
+        "expected_revision": 1
+      }
+    },
+    {
+      "step_id": "step-03",
+      "kind": "finish"
+    }
+  ]
+}

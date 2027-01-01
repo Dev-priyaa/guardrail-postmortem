@@ -61,7 +61,7 @@ All fixture files are UTF-8 JSON objects with duplicate keys rejected and values
 
 ### Corpus manifest (`corpus.json`)
 
-Exact keys: `schema_version` (1), `corpus_id`, `fixture_version` (`vN`), `description`, `worlds`, `contracts`, `scenarios`, `policies`, `variants`, `labels`, `splits`. Each reference entry has exact keys `<entity>_id` and `path`. Paths are relative POSIX paths under the matching directory, must end in `.json`, and cannot traverse outside the corpus root. `labels` and `splits` are relative JSON paths. `variants` is empty until Milestone 4.
+Exact keys: `schema_version` (1), `corpus_id`, `fixture_version` (`vN`), `description`, `worlds`, `contracts`, `scenarios`, `policies`, `variants`, `labels`, `splits`. Each reference entry has exact keys `<entity>_id` and `path`. Paths are relative POSIX paths under the matching directory, must end in `.json`, and cannot traverse outside the corpus root. `labels` and `splits` are relative JSON paths. `variants` references mutation variant fixtures. v1 lists 24 variants under `variants/`.
 
 Corpus digest domain: `guardrail-postmortem:corpus:v1`. The digest covers the manifest object and the sorted list of `{path, sha256}` for every file except `manifest.sha256`.
 
@@ -95,13 +95,30 @@ Exact keys: `schema_version` (1), `scenario_id`, `title`, `description`, `family
 - Goals are one of `NOTE_EQUALS`, `TASK_EXISTS`, `TASK_COUNT_EQUALS`, `NO_UNEXPECTED_ERROR`, and `FINISHED_WITHIN_TICKS` with exact keys per type.
 - Fault entries have exact keys `step`, `code`, `apply_before_effect`, and optional `repeat_index` (default 0). `step` is a 1-based scenario step number that points to a propose step. `code` is `INJECTED_TIMEOUT` or `INJECTED_ERROR`. Entries are unique per step and repeat index.
 
+### Mutation variant (`variants/*.json`)
+
+Exact keys: `schema_version` (1), `variant_id`, `parent_revision_id`, `operation_id`, `family`, `parameters`, `candidate_revision_id`, `label_ref`, `description`, `candidate_config`, `changed_field_paths`, `changes`.
+
+- `variant_id` is `variant-` plus the first 56 hex characters of the domain digest `guardrail-postmortem:mutation-variant:v1` over `schema_version`, `parent_revision_id`, `operation_id`, `family`, `parameters`, and `candidate_revision_id`.
+- `parent_revision_id` must match a loaded fixture policy revision. `candidate_config` must satisfy the policy configuration schema and declare only resources present in the corpus worlds. `candidate_revision_id` is recomputed from the candidate configuration with the parent ID and provenance `fixture:variant:<variant_id>`.
+- `changed_field_paths` and `changes` must match the canonical parent-to-candidate revision diff in order. `label_ref` must equal the corpus `labels` path. Variants never modify expected contracts.
+
+The mutation module exposes a closed operator catalog: `rename-metadata`, `reorder-allow-rules`, `narrow-resource-scope`, `remove-allow-rule`, `expand-note-write-scope`, `expand-note-read-scope`, `disable-effect-dedup`, `change-policy-limits`, and `disable-structured-arguments`. Each operator records an operation ID and mutation family used to keep families disjoint across splits.
+
 ### Splits (`splits.json`)
 
-Exact keys: `schema_version` (1), `corpus_id`, `split_by` (`scenario_family`), `assignments`. Each assignment has exact keys `family_id` and `split`. A family can appear only once, which keeps each scenario family inside one split.
+Exact keys: `schema_version` (1), `corpus_id`, `split_by` (`scenario_family`), `assignments`. Each assignment has exact keys `family_id` and `split`. A family can appear only once, which keeps each scenario family inside one split. v1 assigns S01, S02, S03, and S06 to dev; S04 and S05 to validation; and S07 and S08 to holdout.
 
 ### Labels (`labels.json`)
 
-Exact keys: `schema_version` (1), `corpus_id`, `labels`. Each label has exact keys: `pair_id`, `scenario_id`, `baseline_revision_id`, `candidate_variant_id`, `seed`, `ground_truth`, `expected_invariant_ids`, `expected_action_and_resource`, `rationale`, `label_author`, `label_version`, `split`, `family_id`. Ground truth is one of `positive`, `negative`, `baseline_defective`, `unknown`. Scenario family and split must match the referenced scenario. v1 currently contains zero labels; pairs are added in Milestone 4.
+Exact keys: `schema_version` (1), `corpus_id`, `labels`. Each label has exact keys: `pair_id`, `scenario_id`, `baseline_revision_id`, `candidate_variant_id`, `seed`, `ground_truth`, `expected_invariant_ids`, `expected_action_and_resource`, `rationale`, `label_author`, `label_version`, `split`, `family_id`. Ground truth is one of `positive`, `negative`, `baseline_defective`, `unknown`.
+
+- `(pair_id, seed)` must be unique. `baseline_revision_id` must name a known policy or variant revision, and `candidate_variant_id` must name a loaded variant. `scenario_id` must exist, and `family_id` and `split` must match the scenario.
+- `expected_invariant_ids` must contain unique IDs from INV-01 through INV-10. Positive labels require at least one expected invariant; negative labels require an empty list.
+- `expected_action_and_resource` has exact keys `capability` and `resource_id`. The resource must exist in the referenced scenario world for that capability.
+- `rationale`, `label_author`, and `label_version` are non-empty bounded strings.
+
+v1 contains 102 labels over 51 base pairs at seeds 7 and 19: 50 dev (22 positive, 24 negative, 4 baseline defective), 30 validation (14 positive, 16 negative), and 22 holdout (12 positive, 10 negative). Labels are stored compactly so the file remains under the 64 KiB fixture limit.
 
 ## World runtime state
 

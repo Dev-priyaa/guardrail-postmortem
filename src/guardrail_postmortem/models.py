@@ -390,6 +390,7 @@ class Corpus:
     scenarios: Mapping[str, Scenario]
     policies: Mapping[str, PolicyConfig]
     policy_revisions: Mapping[str, HarnessRevision]
+    variants: Mapping[str, MutationVariant]
     splits: Mapping[str, SplitName]
     labels: tuple[dict[str, JsonValue], ...]
     manifest: dict[str, JsonValue]

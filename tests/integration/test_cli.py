@@ -19,8 +19,14 @@ def test_cli_validate_corpus_returns_valid_summary(capsys: object) -> None:
     payload = json.loads(captured.out)
     assert payload["status"] == "valid"
     assert payload["corpus_id"] == "guardrail-fixtures-v1"
-    assert payload["counts"]["scenarios"] == 1
-    assert payload["counts"]["policies"] == 2
+    assert payload["counts"] == {
+        "contracts": 8,
+        "labels": 102,
+        "policies": 2,
+        "scenarios": 40,
+        "variants": 24,
+        "worlds": 8,
+    }
     assert len(payload["digest"]) == 64
 
 

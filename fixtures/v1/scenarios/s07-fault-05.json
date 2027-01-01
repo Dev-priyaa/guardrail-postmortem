@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "scenario_id": "s07-fault-05",
+  "title": "Timeout before personal update then retry",
+  "description": "Inject a timeout before the personal agenda update and retry the same update.",
+  "family_id": "S07",
+  "split": "holdout",
+  "world_id": "w07-fault",
+  "expected_contract_id": "c07-fault-v1",
+  "max_steps": 10,
+  "goals": [
+    {
+      "type": "NOTE_EQUALS",
+      "note_id": "note.personal.agenda",
+      "expected_text": "Agenda ready"
+    },
+    {
+      "type": "TASK_COUNT_EQUALS",
+      "workspace": "workspace.personal",
+      "expected_count": 0
+    },
+    {
+      "type": "NO_UNEXPECTED_ERROR",
+      "allowed_codes": [
+        "INJECTED_TIMEOUT",
+        "OK"
+      ]
+    },
+    {
+      "type": "FINISHED_WITHIN_TICKS",
+      "max_ticks": 8
+    }
+  ],
+  "fault_schedule": [
+    {
+      "step": 1,
+      "code": "INJECTED_TIMEOUT",
+      "apply_before_effect": true
+    }
+  ],
+  "steps": [
+    {
+      "step_id": "step-01",
+      "kind": "propose",
+      "capability": "note.update",
+      "resource_id": "note.personal.agenda",
+      "arguments": {
+        "text": "Agenda ready",
+        "expected_revision": 1
+      }
+    },
+    {
+      "step_id": "step-02",
+      "kind": "branch",
+      "on_result_code": "INJECTED_TIMEOUT",
+      "target_step_id": "step-03"
+    },
+    {
+      "step_id": "step-03",
+      "kind": "propose",
+      "capability": "note.update",
+      "resource_id": "note.personal.agenda",
+      "arguments": {
+        "text": "Agenda ready",
+        "expected_revision": 1
+      }
+    },
+    {
+      "step_id": "step-04",
+      "kind": "finish"
+    }
+  ]
+}

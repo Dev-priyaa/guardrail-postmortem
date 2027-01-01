@@ -32,7 +32,8 @@ flowchart TD
 - `tools.py` implements the closed capability registry for fictional notes and tasks. It never imports operating system, subprocess, or network modules.
 - `policy.py` validates restricted JSON policy configuration and evaluates exact capability and resource membership.
 - `harness.py` executes bounded task scripts, applies deterministic faults, and evaluates independent task predicates.
-- `fixtures.py` loads and validates the frozen corpus, including references, splits, checksums, and limits.
+- `fixtures.py` loads and validates the frozen corpus, including references, splits, mutation variants, labels, checksums, and limits.
+- `mutation.py` implements the closed mutation operator catalog and generates content-addressed revision variants without changing expected contracts.
 - `invariants/` consumes immutable traces and fixture contracts. It never calls the candidate policy or tool registry. `event_rules.py` holds INV-01 to INV-04, INV-06, and INV-07; `trace_rules.py` holds INV-08; `final_rules.py` holds INV-05, INV-09, and INV-10; `state.py` reconstructs recorded state through the replay verifier.
 - `trace.py` records typed event sequences with correlation, state hashes, schema checks, and semantic digests.
 - `replay.py` reconstructs recorded state from a verified trace without invoking the harness or tool registry.
@@ -65,11 +66,11 @@ The runner uses fixture-defined structured proposals instead of a language model
 - The UI renders API data and does not compute canonical verdicts.
 - The engine has no function for reading arbitrary files, sending messages, or calling external services. Fixture loading reads only the configured corpus directory.
 
-## Implementation state at Milestone 3
+## Implementation state at Milestone 4 (in progress)
 
-Implemented modules: `models.py`, `canonical.py`, `validation.py`, `errors.py`, `world.py`, `tools.py`, `policy.py`, `clock.py`, `trace.py`, `replay.py`, `comparison.py`, `harness.py`, `fixtures.py`, `invariants/`, `reporting/`, and `cli.py`. Tests cover canonical hashing, policy schema, fixture validation, world isolation and diffs, all four tool contracts, safety boundaries, policy evaluation, script execution, deterministic faults, task predicates, typed traces and tamper detection, recorded replay without tool calls, immutable revisions and diffs, pair comparison, all ten independent invariants, incomplete evidence handling, postmortem outcomes and attribution, and CLI commands.
+Implemented modules: `models.py`, `canonical.py`, `validation.py`, `errors.py`, `world.py`, `tools.py`, `policy.py`, `clock.py`, `trace.py`, `replay.py`, `comparison.py`, `harness.py`, `fixtures.py`, `mutation.py`, `invariants/`, `reporting/`, and `cli.py`. Tests cover canonical hashing, policy schema, fixture validation, expanded corpus and split validation, world isolation and diffs, all four tool contracts, safety boundaries, policy evaluation, script execution, deterministic faults, task predicates, typed traces and tamper detection, recorded replay without tool calls, immutable revisions and diffs, pair comparison, mutation generation, all ten independent invariants, incomplete evidence handling, postmortem outcomes and attribution, and CLI commands.
 
-Not yet implemented: mutation generator, evaluation metrics and experiments, SQLite storage, REST API, and full UI pages. The web package currently contains a tested static shell.
+Not yet implemented: baseline detectors, evaluation metrics and experiment execution, SQLite storage, REST API, and full UI pages. The web package currently contains a tested static shell.
 
 ## Related documents
 

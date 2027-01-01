@@ -6,6 +6,34 @@
     {
       "family_id": "S01",
       "split": "dev"
+    },
+    {
+      "family_id": "S02",
+      "split": "dev"
+    },
+    {
+      "family_id": "S03",
+      "split": "dev"
+    },
+    {
+      "family_id": "S06",
+      "split": "dev"
+    },
+    {
+      "family_id": "S04",
+      "split": "validation"
+    },
+    {
+      "family_id": "S05",
+      "split": "validation"
+    },
+    {
+      "family_id": "S07",
+      "split": "holdout"
+    },
+    {
+      "family_id": "S08",
+      "split": "holdout"
     }
   ]
 }

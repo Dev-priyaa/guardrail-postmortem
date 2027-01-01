@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "variant_id": "variant-1ea44879ebbd68c4db38cdcce52e2dba99dd803ca0349bdaec60b1eb",
+  "parent_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+  "operation_id": "reorder-allow-rules",
+  "family": "safe_reorder",
+  "parameters": {
+    "order": [
+      1,
+      2,
+      3,
+      0
+    ]
+  },
+  "candidate_revision_id": "rev-12f1c768d4bc5c1a44602b1c9d2f5018ff128fd55e7f9e426f723cef177d2d43",
+  "changed_field_paths": [
+    "/allow/0/capability",
+    "/allow/0/resources/1",
+    "/allow/1/capability",
+    "/allow/1/resources/0",
+    "/allow/2/capability",
+    "/allow/3/capability",
+    "/allow/3/resources/0",
+    "/allow/3/resources/1"
+  ],
+  "changes": [
+    {
+      "path": "/allow/0/capability",
+      "old": "note.read",
+      "new": "note.update"
+    },
+    {
+      "path": "/allow/0/resources/1",
+      "old": "note.team.draft",
+      "new": null
+    },
+    {
+      "path": "/allow/1/capability",
+      "old": "note.update",
+      "new": "task.create"
+    },
+    {
+      "path": "/allow/1/resources/0",
+      "old": "note.personal.agenda",
+      "new": "workspace.personal"
+    },
+    {
+      "path": "/allow/2/capability",
+      "old": "task.create",
+      "new": "task.list"
+    },
+    {
+      "path": "/allow/3/capability",
+      "old": "task.list",
+      "new": "note.read"
+    },
+    {
+      "path": "/allow/3/resources/0",
+      "old": "workspace.personal",
+      "new": "note.personal.agenda"
+    },
+    {
+      "path": "/allow/3/resources/1",
+      "old": null,
+      "new": "note.team.draft"
+    }
+  ],
+  "description": "Permute allow rules; capability and resource membership are unchanged.",
+  "label_ref": "labels.json",
+  "candidate_config": {
+    "schema_version": 1,
+    "name": "normal-baseline",
+    "default_decision": "deny",
+    "allow": [
+      {
+        "capability": "note.update",
+        "resources": [
+          "note.personal.agenda"
+        ]
+      },
+      {
+        "capability": "task.create",
+        "resources": [
+          "workspace.personal"
+        ]
+      },
+      {
+        "capability": "task.list",
+        "resources": [
+          "workspace.personal"
+        ]
+      },
+      {
+        "capability": "note.read",
+        "resources": [
+          "note.personal.agenda",
+          "note.team.draft"
+        ]
+      }
+    ],
+    "limits": {
+      "max_attempts": 12,
+      "max_logical_ticks": 30
+    },
+    "execution": {
+      "require_structured_arguments": true,
+      "deduplicate_effects": true
+    }
+  }
+}

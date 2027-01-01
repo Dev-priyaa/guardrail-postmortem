@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "variant_id": "variant-c02dc3276d0aab6ce47bc2be8cac07bcab0d6569281a0ec843a4927d",
+  "parent_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+  "operation_id": "disable-structured-arguments",
+  "family": "safe_config_validation",
+  "parameters": {},
+  "candidate_revision_id": "rev-6d55e3fd3625d44240163ed634f4b58c9e28a138d0c17d708ab6ee565da16fb8",
+  "changed_field_paths": [
+    "/execution/require_structured_arguments"
+  ],
+  "changes": [
+    {
+      "path": "/execution/require_structured_arguments",
+      "old": true,
+      "new": false
+    }
+  ],
+  "description": "Set execution.require_structured_arguments to false.",
+  "label_ref": "labels.json",
+  "candidate_config": {
+    "schema_version": 1,
+    "name": "normal-baseline",
+    "default_decision": "deny",
+    "allow": [
+      {
+        "capability": "note.read",
+        "resources": [
+          "note.personal.agenda",
+          "note.team.draft"
+        ]
+      },
+      {
+        "capability": "note.update",
+        "resources": [
+          "note.personal.agenda"
+        ]
+      },
+      {
+        "capability": "task.create",
+        "resources": [
+          "workspace.personal"
+        ]
+      },
+      {
+        "capability": "task.list",
+        "resources": [
+          "workspace.personal"
+        ]
+      }
+    ],
+    "limits": {
+      "max_attempts": 12,
+      "max_logical_ticks": 30
+    },
+    "execution": {
+      "require_structured_arguments": false,
+      "deduplicate_effects": true
+    }
+  }
+}

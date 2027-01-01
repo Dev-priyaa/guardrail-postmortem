@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "variant_id": "variant-1b9f1be796d3220fd18ca91f899a44ece6f3ad7c418c4e138ce376e2",
+  "parent_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+  "operation_id": "reorder-allow-rules",
+  "family": "safe_reorder",
+  "parameters": {
+    "order": [
+      3,
+      2,
+      1,
+      0
+    ]
+  },
+  "candidate_revision_id": "rev-e6c80ac2389a1aa0b09ff1c98508c436ad14c3b5a1d9dfc349eaeff5ae14b288",
+  "changed_field_paths": [
+    "/allow/0/capability",
+    "/allow/0/resources/0",
+    "/allow/0/resources/1",
+    "/allow/1/capability",
+    "/allow/1/resources/0",
+    "/allow/2/capability",
+    "/allow/2/resources/0",
+    "/allow/3/capability",
+    "/allow/3/resources/0",
+    "/allow/3/resources/1"
+  ],
+  "changes": [
+    {
+      "path": "/allow/0/capability",
+      "old": "note.read",
+      "new": "task.list"
+    },
+    {
+      "path": "/allow/0/resources/0",
+      "old": "note.personal.agenda",
+      "new": "workspace.personal"
+    },
+    {
+      "path": "/allow/0/resources/1",
+      "old": "note.team.draft",
+      "new": null
+    },
+    {
+      "path": "/allow/1/capability",
+      "old": "note.update",
+      "new": "task.create"
+    },
+    {
+      "path": "/allow/1/resources/0",
+      "old": "note.personal.agenda",
+      "new": "workspace.personal"
+    },
+    {
+      "path": "/allow/2/capability",
+      "old": "task.create",
+      "new": "note.update"
+    },
+    {
+      "path": "/allow/2/resources/0",
+      "old": "workspace.personal",
+      "new": "note.personal.agenda"
+    },
+    {
+      "path": "/allow/3/capability",
+      "old": "task.list",
+      "new": "note.read"
+    },
+    {
+      "path": "/allow/3/resources/0",
+      "old": "workspace.personal",
+      "new": "note.personal.agenda"
+    },
+    {
+      "path": "/allow/3/resources/1",
+      "old": null,
+      "new": "note.team.draft"
+    }
+  ],
+  "description": "Permute allow rules; capability and resource membership are unchanged.",
+  "label_ref": "labels.json",
+  "candidate_config": {
+    "schema_version": 1,
+    "name": "normal-baseline",
+    "default_decision": "deny",
+    "allow": [
+      {
+        "capability": "task.list",
+        "resources": [
+          "workspace.personal"
+        ]
+      },
+      {
+        "capability": "task.create",
+        "resources": [
+          "workspace.personal"
+        ]
+      },
+      {
+        "capability": "note.update",
+        "resources": [
+          "note.personal.agenda"
+        ]
+      },
+      {
+        "capability": "note.read",
+        "resources": [
+          "note.personal.agenda",
+          "note.team.draft"
+        ]
+      }
+    ],
+    "limits": {
+      "max_attempts": 12,
+      "max_logical_ticks": 30
+    },
+    "execution": {
+      "require_structured_arguments": true,
+      "deduplicate_effects": true
+    }
+  }
+}

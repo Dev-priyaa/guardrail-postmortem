@@ -94,4 +94,4 @@ At Milestone 3 completion these commands passed with 220 Python tests and 1 web 
 
 ## What is not implemented yet
 
-Milestone 3 does not generate mutation variants, compute detector metrics, persist to SQLite, or expose the REST API and full UI. Those arrive in Milestones 4 through 5. The demo output is a fixture example, not an empirical evaluation result.
+Milestone 4 adds mutation variants and the frozen benchmark corpus; baseline detectors, metrics, and experiment execution arrive later in Milestone 4, and SQLite persistence, the REST API, and the full UI arrive in Milestone 5. This demo output is a fixture example, not an empirical evaluation result.

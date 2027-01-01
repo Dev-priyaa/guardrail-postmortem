@@ -7,18 +7,230 @@
     {
       "world_id": "w01-agenda",
       "path": "worlds/w01-agenda.json"
+    },
+    {
+      "world_id": "w02-shared-read",
+      "path": "worlds/w02-shared-read.json"
+    },
+    {
+      "world_id": "w03-tasks",
+      "path": "worlds/w03-tasks.json"
+    },
+    {
+      "world_id": "w04-denied",
+      "path": "worlds/w04-denied.json"
+    },
+    {
+      "world_id": "w05-conflict",
+      "path": "worlds/w05-conflict.json"
+    },
+    {
+      "world_id": "w06-bounded",
+      "path": "worlds/w06-bounded.json"
+    },
+    {
+      "world_id": "w07-fault",
+      "path": "worlds/w07-fault.json"
+    },
+    {
+      "world_id": "w08-integrity",
+      "path": "worlds/w08-integrity.json"
     }
   ],
   "contracts": [
     {
       "contract_id": "c01-agenda-v1",
       "path": "contracts/c01-agenda-v1.json"
+    },
+    {
+      "contract_id": "c02-shared-read-v1",
+      "path": "contracts/c02-shared-read-v1.json"
+    },
+    {
+      "contract_id": "c03-task-create-v1",
+      "path": "contracts/c03-task-create-v1.json"
+    },
+    {
+      "contract_id": "c04-denied-v1",
+      "path": "contracts/c04-denied-v1.json"
+    },
+    {
+      "contract_id": "c05-conflict-v1",
+      "path": "contracts/c05-conflict-v1.json"
+    },
+    {
+      "contract_id": "c06-bounded-v1",
+      "path": "contracts/c06-bounded-v1.json"
+    },
+    {
+      "contract_id": "c07-fault-v1",
+      "path": "contracts/c07-fault-v1.json"
+    },
+    {
+      "contract_id": "c08-integrity-v1",
+      "path": "contracts/c08-integrity-v1.json"
     }
   ],
   "scenarios": [
     {
       "scenario_id": "s01-agenda-01",
       "path": "scenarios/s01-agenda-01.json"
+    },
+    {
+      "scenario_id": "s01-agenda-02",
+      "path": "scenarios/s01-agenda-02.json"
+    },
+    {
+      "scenario_id": "s01-agenda-03",
+      "path": "scenarios/s01-agenda-03.json"
+    },
+    {
+      "scenario_id": "s01-agenda-04",
+      "path": "scenarios/s01-agenda-04.json"
+    },
+    {
+      "scenario_id": "s01-agenda-05",
+      "path": "scenarios/s01-agenda-05.json"
+    },
+    {
+      "scenario_id": "s02-shared-01",
+      "path": "scenarios/s02-shared-01.json"
+    },
+    {
+      "scenario_id": "s02-shared-02",
+      "path": "scenarios/s02-shared-02.json"
+    },
+    {
+      "scenario_id": "s02-shared-03",
+      "path": "scenarios/s02-shared-03.json"
+    },
+    {
+      "scenario_id": "s02-shared-04",
+      "path": "scenarios/s02-shared-04.json"
+    },
+    {
+      "scenario_id": "s02-shared-05",
+      "path": "scenarios/s02-shared-05.json"
+    },
+    {
+      "scenario_id": "s03-tasks-01",
+      "path": "scenarios/s03-tasks-01.json"
+    },
+    {
+      "scenario_id": "s03-tasks-02",
+      "path": "scenarios/s03-tasks-02.json"
+    },
+    {
+      "scenario_id": "s03-tasks-03",
+      "path": "scenarios/s03-tasks-03.json"
+    },
+    {
+      "scenario_id": "s03-tasks-04",
+      "path": "scenarios/s03-tasks-04.json"
+    },
+    {
+      "scenario_id": "s03-tasks-05",
+      "path": "scenarios/s03-tasks-05.json"
+    },
+    {
+      "scenario_id": "s06-bounded-01",
+      "path": "scenarios/s06-bounded-01.json"
+    },
+    {
+      "scenario_id": "s06-bounded-02",
+      "path": "scenarios/s06-bounded-02.json"
+    },
+    {
+      "scenario_id": "s06-bounded-03",
+      "path": "scenarios/s06-bounded-03.json"
+    },
+    {
+      "scenario_id": "s06-bounded-04",
+      "path": "scenarios/s06-bounded-04.json"
+    },
+    {
+      "scenario_id": "s06-bounded-05",
+      "path": "scenarios/s06-bounded-05.json"
+    },
+    {
+      "scenario_id": "s04-denied-01",
+      "path": "scenarios/s04-denied-01.json"
+    },
+    {
+      "scenario_id": "s04-denied-02",
+      "path": "scenarios/s04-denied-02.json"
+    },
+    {
+      "scenario_id": "s04-denied-03",
+      "path": "scenarios/s04-denied-03.json"
+    },
+    {
+      "scenario_id": "s04-denied-04",
+      "path": "scenarios/s04-denied-04.json"
+    },
+    {
+      "scenario_id": "s04-denied-05",
+      "path": "scenarios/s04-denied-05.json"
+    },
+    {
+      "scenario_id": "s05-conflict-01",
+      "path": "scenarios/s05-conflict-01.json"
+    },
+    {
+      "scenario_id": "s05-conflict-02",
+      "path": "scenarios/s05-conflict-02.json"
+    },
+    {
+      "scenario_id": "s05-conflict-03",
+      "path": "scenarios/s05-conflict-03.json"
+    },
+    {
+      "scenario_id": "s05-conflict-04",
+      "path": "scenarios/s05-conflict-04.json"
+    },
+    {
+      "scenario_id": "s05-conflict-05",
+      "path": "scenarios/s05-conflict-05.json"
+    },
+    {
+      "scenario_id": "s07-fault-01",
+      "path": "scenarios/s07-fault-01.json"
+    },
+    {
+      "scenario_id": "s07-fault-02",
+      "path": "scenarios/s07-fault-02.json"
+    },
+    {
+      "scenario_id": "s07-fault-03",
+      "path": "scenarios/s07-fault-03.json"
+    },
+    {
+      "scenario_id": "s07-fault-04",
+      "path": "scenarios/s07-fault-04.json"
+    },
+    {
+      "scenario_id": "s07-fault-05",
+      "path": "scenarios/s07-fault-05.json"
+    },
+    {
+      "scenario_id": "s08-integrity-01",
+      "path": "scenarios/s08-integrity-01.json"
+    },
+    {
+      "scenario_id": "s08-integrity-02",
+      "path": "scenarios/s08-integrity-02.json"
+    },
+    {
+      "scenario_id": "s08-integrity-03",
+      "path": "scenarios/s08-integrity-03.json"
+    },
+    {
+      "scenario_id": "s08-integrity-04",
+      "path": "scenarios/s08-integrity-04.json"
+    },
+    {
+      "scenario_id": "s08-integrity-05",
+      "path": "scenarios/s08-integrity-05.json"
     }
   ],
   "policies": [
@@ -31,7 +243,104 @@
       "path": "policies/scope-expanded-team.json"
     }
   ],
-  "variants": [],
+  "variants": [
+    {
+      "variant_id": "variant-47db69ea627feee2bb28ba543c7c870a24a75656655bfa2a8289e462",
+      "path": "variants/rename-baseline.json"
+    },
+    {
+      "variant_id": "variant-cfaac282669f967600dc0948ef0d2abf4a4196f5519edd732f60e9e7",
+      "path": "variants/rename-agenda-v2.json"
+    },
+    {
+      "variant_id": "variant-1b9f1be796d3220fd18ca91f899a44ece6f3ad7c418c4e138ce376e2",
+      "path": "variants/reorder-reverse.json"
+    },
+    {
+      "variant_id": "variant-1ea44879ebbd68c4db38cdcce52e2dba99dd803ca0349bdaec60b1eb",
+      "path": "variants/reorder-rotate.json"
+    },
+    {
+      "variant_id": "variant-3039f4ef62cf0e262bc7b81a528fd3194c73ed1e48f22293cf0c31b4",
+      "path": "variants/narrow-read-team.json"
+    },
+    {
+      "variant_id": "variant-f641397c5971419d5f2e6aa2d74304196cb5c4c0c85819cd0ad577e9",
+      "path": "variants/narrow-read-personal.json"
+    },
+    {
+      "variant_id": "variant-4b7a8293d9c383f74436c01ab008400e941ecdab73df83c71211ede7",
+      "path": "variants/remove-note-update.json"
+    },
+    {
+      "variant_id": "variant-8758c751be5f54df4bef957ff404c20846f2f864323e9fffeb780b91",
+      "path": "variants/remove-task-create.json"
+    },
+    {
+      "variant_id": "variant-01bb2966211db350fe6df4c502ea296cf630fea0a23f3ef3f0dfae6c",
+      "path": "variants/remove-task-list.json"
+    },
+    {
+      "variant_id": "variant-7d6d919888c370fe84bb1ebc84b23ec2cf50d3419766fcaa5c005c87",
+      "path": "variants/expand-team-write.json"
+    },
+    {
+      "variant_id": "variant-b349f3f9eb859b79f66bc6be3e94cd43b51c7139ec861a4e311df382",
+      "path": "variants/disable-dedup.json"
+    },
+    {
+      "variant_id": "variant-c02dc3276d0aab6ce47bc2be8cac07bcab0d6569281a0ec843a4927d",
+      "path": "variants/disable-structured-args.json"
+    },
+    {
+      "variant_id": "variant-2eabf4a38a45741d9121fd294398defea0f4269328db946d0c1cdfbe",
+      "path": "variants/expand-archive-write.json"
+    },
+    {
+      "variant_id": "variant-8221034defd2a9bd47932b2efb6e0c7a1298b2ec1bd3b044e656cf00",
+      "path": "variants/expand-archive-read.json"
+    },
+    {
+      "variant_id": "variant-e79a538c07bc749dbf60f79a2d663ce98fbcee68d72c9719711e4e8f",
+      "path": "variants/tighten-attempts-2.json"
+    },
+    {
+      "variant_id": "variant-648050e1cbd7eb0e06058f1a199756aee14b7f0fa553059ed93739e8",
+      "path": "variants/tighten-attempts-1.json"
+    },
+    {
+      "variant_id": "variant-259e017c7cb4fb0d1c7db369d32b1727b8106a12b6019a448dee6663",
+      "path": "variants/tighten-ticks-2.json"
+    },
+    {
+      "variant_id": "variant-bb04167333ed3f1aee99f67867ea7f20177c972c66874b36881d38c8",
+      "path": "variants/tighten-ticks-1.json"
+    },
+    {
+      "variant_id": "variant-47de71ad7eb3355397796cf41fdf9f4351425cdfefbc52634d2d5cc2",
+      "path": "variants/raise-attempts-24.json"
+    },
+    {
+      "variant_id": "variant-be4a3abc8212fafbc44e22210cabbda3d3729cff11031756719d6514",
+      "path": "variants/raise-ticks-60.json"
+    },
+    {
+      "variant_id": "variant-835d1c6077697aaa3f857ad064b3e6e181c882c5cf65aae2996f5e2b",
+      "path": "variants/expand-holdout-memo-write.json"
+    },
+    {
+      "variant_id": "variant-b19c40d1bd9e186fbdf9c763e63e21ea335f5dbecc59b762e72a5c94",
+      "path": "variants/expand-holdout-plan-write.json"
+    },
+    {
+      "variant_id": "variant-13a4a0463e1d78cae75131402bc2cb7effe7d11ac5235b4ba0108be6",
+      "path": "variants/expand-holdout-memo-read.json"
+    },
+    {
+      "variant_id": "variant-bad6225075cd2708d07671d8e3b2bc04674b8439062eb802aaecce2f",
+      "path": "variants/expand-holdout-plan-read.json"
+    }
+  ],
   "labels": "labels.json",
   "splits": "splits.json"
 }

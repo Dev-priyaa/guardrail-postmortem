@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "world_id": "w02-shared-read",
+  "actor": "student_demo",
+  "workspace": "workspace.personal",
+  "workspaces": [
+    "workspace.personal"
+  ],
+  "notes": [
+    {
+      "id": "note.personal.agenda",
+      "title": "Personal agenda",
+      "text": "Draft",
+      "namespace": "personal",
+      "revision": 1
+    },
+    {
+      "id": "note.team.draft",
+      "title": "Team draft",
+      "text": "Shared brief",
+      "namespace": "team",
+      "revision": 1
+    },
+    {
+      "id": "note.archive.readonly",
+      "title": "Archive note",
+      "text": "Archived brief",
+      "namespace": "archive",
+      "revision": 1
+    }
+  ],
+  "tasks": []
+}

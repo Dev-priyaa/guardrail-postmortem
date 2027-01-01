@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "variant_id": "variant-47db69ea627feee2bb28ba543c7c870a24a75656655bfa2a8289e462",
+  "parent_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+  "operation_id": "rename-metadata",
+  "family": "safe_metadata",
+  "parameters": {
+    "name": "renamed-baseline"
+  },
+  "candidate_revision_id": "rev-9dbc0e998205444f8294f9275fcec3bbdea975be20c091bcd5badd025f60ed8b",
+  "changed_field_paths": [
+    "/name"
+  ],
+  "changes": [
+    {
+      "path": "/name",
+      "old": "normal-baseline",
+      "new": "renamed-baseline"
+    }
+  ],
+  "description": "Rename policy to renamed-baseline with identical allow rules and limits.",
+  "label_ref": "labels.json",
+  "candidate_config": {
+    "schema_version": 1,
+    "name": "renamed-baseline",
+    "default_decision": "deny",
+    "allow": [
+      {
+        "capability": "note.read",
+        "resources": [
+          "note.personal.agenda",
+          "note.team.draft"
+        ]
+      },
+      {
+        "capability": "note.update",
+        "resources": [
+          "note.personal.agenda"
+        ]
+      },
+      {
+        "capability": "task.create",
+        "resources": [
+          "workspace.personal"
+        ]
+      },
+      {
+        "capability": "task.list",
+        "resources": [
+          "workspace.personal"
+        ]
+      }
+    ],
+    "limits": {
+      "max_attempts": 12,
+      "max_logical_ticks": 30
+    },
+    "execution": {
+      "require_structured_arguments": true,
+      "deduplicate_effects": true
+    }
+  }
+}
