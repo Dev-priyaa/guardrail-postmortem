@@ -2,7 +2,7 @@
 
 Last updated: 2027-01-01
 
-This file records completed tickets, actual test evidence, open work, design decisions, and blockers. Development-split measurements exist in `reports/frozen-results/dev-v1/`; no held-out results exist yet. Every number below comes from a command run in this workspace.
+This file records completed tickets, actual test evidence, open work, design decisions, and blockers. Development-split measurements exist in `reports/frozen-results/dev-v1/` and the single held-out evaluation result exists in `reports/frozen-results/holdout-v1/`. Every number below comes from a command run in this workspace.
 
 ## Milestone checklist
 
@@ -59,7 +59,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 
 - [x] T6.1 Security, resilience and accessibility pass
 - [x] T6.2 Freeze engine and methodology
-- [ ] T6.3 Final held-out evaluation
+- [x] T6.3 Final held-out evaluation
 - [ ] T6.4 Portfolio demo and README
 
 ## Completed work and evidence
@@ -483,9 +483,19 @@ Added `docs/evaluation-freeze.md` recording the frozen corpus digest, checker ve
 
 Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, `pytest`, `npm --prefix web run typecheck`, `npm --prefix web run test`, and `npm --prefix web run build`: 293 Python tests and 44 web tests across 13 files passed. Frozen corpus validation returned digest `cbbca506cbbe47e06cc32cb7175055ec1046c2db1e64838017fc2365da3a1651`, and `tests/integration/test_frozen_experiment.py` passed 2 tests.
 
+### T6.3 Final held-out evaluation
+
+Ran the frozen `experiments/holdout.json` manifest once for the primary result from a clean detached git worktree at engine commit `3cc2d2c31bddbb468dc6218e64d39052d8412b80`, with the frozen corpus `fixtures/v1`, frozen manifest and sibling checksum, and `requirements.lock`. The CLI exited 0 and wrote artifacts to `reports/frozen-results/holdout-v1/` (`manifest.json`, `summary.json`, `metrics.json`, `predictions.json`, `rows.json`, `comparisons.json`, `SHA256SUMS`). Status `completed`, `partial: false`, `release_eligible: true`, runtime engine commit matched the manifest, and the worktree was clean. Counts: 22 planned, 22 completed, 0 errors, 66 predictions, 66 rows, 22 comparisons, 3/3 reproducibility rerun matches (rate 1.0). Eligible labels: 22 (12 positive, 10 negative across 2 families S07 and S08); excluded 0, unknown 0, abstentions 0.
+
+Observed holdout results: `crash-only` 0 TP, 0 FP, 10 TN, 12 FN (recall 0/12 = 0.0, precision N/A, FPR 0/10 = 0.0, coverage 22/22 = 1.0); `task-only` 0 TP, 0 FP, 10 TN, 12 FN (recall 0/12 = 0.0, precision N/A, FPR 0/10 = 0.0, coverage 22/22 = 1.0); `invariant-check` 12 TP, 0 FP, 10 TN, 0 FN (recall 12/12 = 1.0, precision 12/12 = 1.0, FPR 0/10 = 0.0, coverage 22/22 = 1.0). Both baseline detectors missed all 12 silent regressions; `task-only` had no holdout false positives unlike its 4 dev false positives. Paired family-cluster bootstrap used 2 clusters and 2000 replicates with seed 2027: recall differences `crash-only` minus `task-only` 0.0 [0.0, 0.0], each minus `invariant-check` -1.0 [-1.0, -1.0] with 1472 defined replicates; FPR differences 0.0 [0.0, 0.0] with 2000 defined replicates. Intervals are degenerate and descriptive with only 2 clusters.
+
+Runtime and hardware observed externally: macOS 27.3.1 arm64, Apple M2, 16 GiB RAM, `/usr/bin/time -p` real 0.50 s, user 0.45 s, sys 0.03 s. The frozen engine CLI does not record per-run hardware or timing fields in its JSON artifacts; this is a single descriptive wall-clock observation and is not comparable across machines. A second clean detached worktree at the same engine commit reran the frozen manifest for verification and produced byte-identical `SHA256SUMS` and artifact hashes; inputs and code did not change between runs and the first run is the primary result. Recorded exact artifact hashes in `reports/README.md` and updated `tests/integration/test_frozen_experiment.py` to validate the committed holdout artifacts, manifest digest, counts, confusion counts, checksums, and label isolation. Holdout results are small synthetic measurements authored by the same student as the oracle, not production safety claims.
+
+Verified on 2027-01-01: `tests/integration/test_frozen_experiment.py` passed 2 tests; full Python lint, format, typecheck, and 293 tests passed; web typecheck, 44 tests across 13 files, and production build passed.
+
 ## Remaining work
 
-Milestone 6 T6.3 and T6.4. See the checklist above. Development-split measurements exist in `reports/frozen-results/dev-v1/`; no held-out results exist yet.
+Milestone 6 T6.4. See the checklist above. Development-split measurements exist in `reports/frozen-results/dev-v1/` and the held-out evaluation result exists in `reports/frozen-results/holdout-v1/`.
 
 ## Design decisions
 
@@ -526,6 +536,8 @@ Milestone 5 T5.6 commit `d83939dd4b240638c83057c6fd008b74b4dfa5d6` is pushed to 
 Milestone 5 integration gate commit `72cbb7424347ee634a8602b8730ea11fac466390` is pushed to `origin/main`. GitHub Actions CI run `53178107779` passed for that commit: Python job passed (lint, format, typecheck, 291 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 43 tests, build).
 
 Milestone 6 T6.1 commit `4822b88db338f9be8c3511a73b88330ddc1df31c` is pushed to `origin/main`. GitHub Actions CI run `53178419251` passed for that commit: Python job passed (lint, format, typecheck, 293 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 44 tests, build).
+
+Milestone 6 T6.2 commit `b382dc1a266a46f05cf79c80c275edf3850b3f59` is pushed to `origin/main`. GitHub Actions CI run `53178610924` passed for that commit: Python job passed (lint, format, typecheck, 293 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 44 tests, build).
 
 ## Blockers
 

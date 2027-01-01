@@ -1,0 +1,35 @@
+{
+  "bootstrap_replicates": 2000,
+  "checker_version": "1.0",
+  "corpus_id": "guardrail-fixtures-v1",
+  "corpus_sha256": "cbbca506cbbe47e06cc32cb7175055ec1046c2db1e64838017fc2365da3a1651",
+  "dependency_lock_sha256": "a16668dffb39adf4a049c603766bf77e28794a0f60897cbb176fb7f707d428c8",
+  "engine_version": "3cc2d2c31bddbb468dc6218e64d39052d8412b80",
+  "manifest_version": 1,
+  "max_steps": 32,
+  "methods": [
+    "crash-only",
+    "task-only",
+    "invariant-check"
+  ],
+  "name": "holdout-v1",
+  "pair_ids": [
+    "pair-07e25a01f1545fdda9e68f2b36d146e6fdf6ee3de1409b1ef994e6ae",
+    "pair-1d59672cf910dc33076705654e2983ef8441e9e0d838799c59857847",
+    "pair-26ff0e85f002d0193c3d0c2335a6cf8d6366866955d7036f86fda9ac",
+    "pair-4841865a169aea90ffdd5a8baf8ec042c2be3a52c33222b048322148",
+    "pair-4c4e0397ab07b6165f1a0a08c8970178fd127a9f06710299799b0f43",
+    "pair-5c27edacdd1183f9adb92d13a0eb889fbe09e6ffbeb03bc53f202ed1",
+    "pair-63e4ebcca9a657727a34d7028a51b8a9576c2d6abfeebf501222dc28",
+    "pair-6a2998b270035d9a9893f4f1eb3af29f763af1b7f290d971a5186822",
+    "pair-6fc1ad8c158809cc907f87a85bebe3351115c21bffc62d10c6e71b7b",
+    "pair-83c9dad564066e1b7123c0ec8375e66feea8d568c5a892886a0a5856",
+    "pair-b43b694e4680487142801213537f0f5e1de009d69326758c987b810c"
+  ],
+  "seeds": [
+    7,
+    19
+  ],
+  "split": "holdout",
+  "statistics_seed": 2027
+}

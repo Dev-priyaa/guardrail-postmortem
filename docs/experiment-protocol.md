@@ -56,4 +56,6 @@ The frozen evaluation inputs, code reference, dev measurements sign-off, and hol
 
 ## Current measured status
 
-Development experiment `dev-v1` ran on the dev split only and is recorded in `reports/frozen-results/dev-v1/` with 50 completed comparisons, 150 predictions, 0 errors, 0 abstentions, 4 excluded baseline-defective labels, and 3/3 reproducibility matches. Actual dev results and intervals are in `reports/README.md`. Holdout has not been evaluated, so no held-out claim exists yet.
+Development experiment `dev-v1` ran on the dev split only and is recorded in `reports/frozen-results/dev-v1/` with 50 completed comparisons, 150 predictions, 0 errors, 0 abstentions, 4 excluded baseline-defective labels, and 3/3 reproducibility matches. Actual dev results and intervals are in `reports/README.md`.
+
+The frozen holdout experiment `holdout-v1` ran once for the primary result from a clean detached checkout of engine commit `3cc2d2c31bddbb468dc6218e64d39052d8412b80` and is recorded in `reports/frozen-results/holdout-v1/`: 22 completed comparisons, 66 predictions, 0 errors, 0 abstentions, 0 excluded labels, 22 eligible labels (12 positive, 10 negative across 2 families), and 3/3 reproducibility matches. `crash-only` and `task-only` each had 0 TP, 0 FP, 10 TN, 12 FN; `invariant-check` had 12 TP, 0 FP, 10 TN, 0 FN. Full held-out tables, paired intervals, limitations, runtime, and artifact hashes are in `reports/README.md`.

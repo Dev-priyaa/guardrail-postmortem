@@ -2,7 +2,9 @@
 
 Status: frozen on 2027-01-01 before the single planned held-out evaluation.
 
-This record freezes the evaluation inputs, code reference, methodology, and known limitations. The holdout split has not been evaluated. No tuning or manifest selection based on holdout results is permitted.
+Post-freeze execution: the primary held-out result was generated on 2027-01-01 from a clean detached checkout of engine commit `3cc2d2c31bddbb468dc6218e64d39052d8412b80` and is recorded in `reports/README.md` and `reports/frozen-results/holdout-v1/`. The frozen inputs, dev sign-off, and run rules below were not changed.
+
+This record freezes the evaluation inputs, code reference, methodology, and known limitations. The holdout split had not been evaluated at freeze time. No tuning or manifest selection based on holdout results is permitted.
 
 ## Frozen inputs and code
 

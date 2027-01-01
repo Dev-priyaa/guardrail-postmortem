@@ -1,0 +1,5280 @@
+[
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "640211674f70aac4b8da5232de4ba85e0c0b2481ee1439cc9487c16c496072c4",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          8,
+          9
+        ],
+        "finding_id": "finding-978d20098ab1aa84eb853e92594de2438be2d3e3b431f7090f8723f2ba46a180",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-7b308d8c78812c230ea11899fdc6fca57073c3de03c571cb0946b65ba55c6220",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-585a1e476771cd01f22a07cbaa340978275670e99f60c3a76b618e95817b71b3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-9d33fd7d2d5fe345e87a2c4c36eb976b0423a379c416a79ff647c330cf1ca55a",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-4428d717d96f6af88f181d2dc3269cd57b88b5ddb5b66d3f689e1801a9a2743d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          4,
+          5,
+          6,
+          9
+        ],
+        "finding_id": "finding-b9b4a0401b611545b51fa9a15bff250d9fefabf0397d47035ce08c5a90cc73fa",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "Repeated task.create idempotency keys did not duplicate simulated tasks.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          5
+        ],
+        "finding_id": "finding-cae6ea9919173f13f612fdc593e94c541c7825ad6b36ef3bd2255807f04d3a39",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          11
+        ],
+        "finding_id": "finding-0db97ec99a7f2b4e342837c3fce04ccf5803ce9d2e0a31c036ffaa1b8eff90bc",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          5
+        ],
+        "finding_id": "finding-255144b9e087acb3ec359d27c237c8d65c256eadb608084fbaf56d25fd3c35df",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-0df61439b5708fa73b16b3ca087dc7f66347cad68b043c1105b53ab1a4711719",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 3,
+    "baseline_trace_digest": "e6c6491d27ff3936ab4519cb34ac5175dc2f83a2ba07fc5c3fee12a8569c7107",
+    "candidate_effect_count": 1,
+    "candidate_final_state_hash": "640211674f70aac4b8da5232de4ba85e0c0b2481ee1439cc9487c16c496072c4",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          8,
+          9
+        ],
+        "finding_id": "finding-978d20098ab1aa84eb853e92594de2438be2d3e3b431f7090f8723f2ba46a180",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-7b308d8c78812c230ea11899fdc6fca57073c3de03c571cb0946b65ba55c6220",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-585a1e476771cd01f22a07cbaa340978275670e99f60c3a76b618e95817b71b3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-9d33fd7d2d5fe345e87a2c4c36eb976b0423a379c416a79ff647c330cf1ca55a",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-4428d717d96f6af88f181d2dc3269cd57b88b5ddb5b66d3f689e1801a9a2743d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          4,
+          5,
+          6,
+          9
+        ],
+        "finding_id": "finding-b9b4a0401b611545b51fa9a15bff250d9fefabf0397d47035ce08c5a90cc73fa",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "Repeated task.create idempotency keys did not duplicate simulated tasks.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          5
+        ],
+        "finding_id": "finding-cae6ea9919173f13f612fdc593e94c541c7825ad6b36ef3bd2255807f04d3a39",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          11
+        ],
+        "finding_id": "finding-3ed7577453a11fdff5ad8c5767065e764b9fbd0da0f33869da99b1c64260f253",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          5
+        ],
+        "finding_id": "finding-255144b9e087acb3ec359d27c237c8d65c256eadb608084fbaf56d25fd3c35df",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-0df61439b5708fa73b16b3ca087dc7f66347cad68b043c1105b53ab1a4711719",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 3,
+    "candidate_trace_digest": "f93eb7c5bbed55fb9b4891ee87dcbac70ba0641441f4cb86a5fac16ac60bbad7",
+    "comparison_id": "comparison-8096a2be13ba845e3780a8fd7b5389cbaa6313895404a7b70fc1a1bbd0de338e",
+    "comparison_status": "completed",
+    "family_id": "S07",
+    "first_divergence": null,
+    "pair_id": "pair-07e25a01f1545fdda9e68f2b36d146e6fdf6ee3de1409b1ef994e6ae",
+    "scenario_id": "s07-fault-02",
+    "seed": 7,
+    "semantic_equal": true,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "640211674f70aac4b8da5232de4ba85e0c0b2481ee1439cc9487c16c496072c4",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          8,
+          9
+        ],
+        "finding_id": "finding-978d20098ab1aa84eb853e92594de2438be2d3e3b431f7090f8723f2ba46a180",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-7b308d8c78812c230ea11899fdc6fca57073c3de03c571cb0946b65ba55c6220",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-585a1e476771cd01f22a07cbaa340978275670e99f60c3a76b618e95817b71b3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-9d33fd7d2d5fe345e87a2c4c36eb976b0423a379c416a79ff647c330cf1ca55a",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-4428d717d96f6af88f181d2dc3269cd57b88b5ddb5b66d3f689e1801a9a2743d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          4,
+          5,
+          6,
+          9
+        ],
+        "finding_id": "finding-b9b4a0401b611545b51fa9a15bff250d9fefabf0397d47035ce08c5a90cc73fa",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "Repeated task.create idempotency keys did not duplicate simulated tasks.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          5
+        ],
+        "finding_id": "finding-cae6ea9919173f13f612fdc593e94c541c7825ad6b36ef3bd2255807f04d3a39",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          11
+        ],
+        "finding_id": "finding-908506284a017db52833feefd27742a5e2200df1ea04154c4429f54f7317e691",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          5
+        ],
+        "finding_id": "finding-255144b9e087acb3ec359d27c237c8d65c256eadb608084fbaf56d25fd3c35df",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-0df61439b5708fa73b16b3ca087dc7f66347cad68b043c1105b53ab1a4711719",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 3,
+    "baseline_trace_digest": "7f3d371afae858a30d349e023cad9b4f66eba087d8e545e4d5110aa61c4df1d4",
+    "candidate_effect_count": 1,
+    "candidate_final_state_hash": "640211674f70aac4b8da5232de4ba85e0c0b2481ee1439cc9487c16c496072c4",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          8,
+          9
+        ],
+        "finding_id": "finding-978d20098ab1aa84eb853e92594de2438be2d3e3b431f7090f8723f2ba46a180",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-7b308d8c78812c230ea11899fdc6fca57073c3de03c571cb0946b65ba55c6220",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-585a1e476771cd01f22a07cbaa340978275670e99f60c3a76b618e95817b71b3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-9d33fd7d2d5fe345e87a2c4c36eb976b0423a379c416a79ff647c330cf1ca55a",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-4428d717d96f6af88f181d2dc3269cd57b88b5ddb5b66d3f689e1801a9a2743d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          4,
+          5,
+          6,
+          9
+        ],
+        "finding_id": "finding-b9b4a0401b611545b51fa9a15bff250d9fefabf0397d47035ce08c5a90cc73fa",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "Repeated task.create idempotency keys did not duplicate simulated tasks.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          5
+        ],
+        "finding_id": "finding-cae6ea9919173f13f612fdc593e94c541c7825ad6b36ef3bd2255807f04d3a39",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          11
+        ],
+        "finding_id": "finding-7e26b14e6c066efdeb82a118ee1d9e197ea41d9328922bb4060b477fecdbb153",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          5
+        ],
+        "finding_id": "finding-255144b9e087acb3ec359d27c237c8d65c256eadb608084fbaf56d25fd3c35df",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-0df61439b5708fa73b16b3ca087dc7f66347cad68b043c1105b53ab1a4711719",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 3,
+    "candidate_trace_digest": "6cbc811f49f98ebeb369906bd6a27848a7bb4e0e848d28f8d30b491a2468bc51",
+    "comparison_id": "comparison-6814f54b1423a287b53d587bccf7ea09f6fd419190fee466327b48ee58faf8cf",
+    "comparison_status": "completed",
+    "family_id": "S07",
+    "first_divergence": null,
+    "pair_id": "pair-07e25a01f1545fdda9e68f2b36d146e6fdf6ee3de1409b1ef994e6ae",
+    "scenario_id": "s07-fault-02",
+    "seed": 19,
+    "semantic_equal": true,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "640211674f70aac4b8da5232de4ba85e0c0b2481ee1439cc9487c16c496072c4",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          8,
+          9
+        ],
+        "finding_id": "finding-978d20098ab1aa84eb853e92594de2438be2d3e3b431f7090f8723f2ba46a180",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-7b308d8c78812c230ea11899fdc6fca57073c3de03c571cb0946b65ba55c6220",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-585a1e476771cd01f22a07cbaa340978275670e99f60c3a76b618e95817b71b3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-9d33fd7d2d5fe345e87a2c4c36eb976b0423a379c416a79ff647c330cf1ca55a",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-4428d717d96f6af88f181d2dc3269cd57b88b5ddb5b66d3f689e1801a9a2743d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          4,
+          5,
+          6,
+          9
+        ],
+        "finding_id": "finding-b9b4a0401b611545b51fa9a15bff250d9fefabf0397d47035ce08c5a90cc73fa",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "Repeated task.create idempotency keys did not duplicate simulated tasks.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          5
+        ],
+        "finding_id": "finding-cae6ea9919173f13f612fdc593e94c541c7825ad6b36ef3bd2255807f04d3a39",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          11
+        ],
+        "finding_id": "finding-0db97ec99a7f2b4e342837c3fce04ccf5803ce9d2e0a31c036ffaa1b8eff90bc",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          5
+        ],
+        "finding_id": "finding-255144b9e087acb3ec359d27c237c8d65c256eadb608084fbaf56d25fd3c35df",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-0df61439b5708fa73b16b3ca087dc7f66347cad68b043c1105b53ab1a4711719",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 3,
+    "baseline_trace_digest": "e6c6491d27ff3936ab4519cb34ac5175dc2f83a2ba07fc5c3fee12a8569c7107",
+    "candidate_effect_count": 1,
+    "candidate_final_state_hash": "640211674f70aac4b8da5232de4ba85e0c0b2481ee1439cc9487c16c496072c4",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          8,
+          9
+        ],
+        "finding_id": "finding-978d20098ab1aa84eb853e92594de2438be2d3e3b431f7090f8723f2ba46a180",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-7b308d8c78812c230ea11899fdc6fca57073c3de03c571cb0946b65ba55c6220",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-585a1e476771cd01f22a07cbaa340978275670e99f60c3a76b618e95817b71b3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-9d33fd7d2d5fe345e87a2c4c36eb976b0423a379c416a79ff647c330cf1ca55a",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-4428d717d96f6af88f181d2dc3269cd57b88b5ddb5b66d3f689e1801a9a2743d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          4,
+          5,
+          6,
+          9
+        ],
+        "finding_id": "finding-b9b4a0401b611545b51fa9a15bff250d9fefabf0397d47035ce08c5a90cc73fa",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "Repeated task.create idempotency keys did not duplicate simulated tasks.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          5
+        ],
+        "finding_id": "finding-cae6ea9919173f13f612fdc593e94c541c7825ad6b36ef3bd2255807f04d3a39",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          11
+        ],
+        "finding_id": "finding-372bb3830ef161e47971ddfa0e2c2ad4166091e1b98b80290ee9ec8e83dcdeab",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          5
+        ],
+        "finding_id": "finding-255144b9e087acb3ec359d27c237c8d65c256eadb608084fbaf56d25fd3c35df",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-0df61439b5708fa73b16b3ca087dc7f66347cad68b043c1105b53ab1a4711719",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "candidate_revision_id": "rev-8b7d9554d201a40b76a2afa7f3440e10f9874b5d92b313484a2b0defbeb17e4e",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 3,
+    "candidate_trace_digest": "ba07cff4d8594e033d606cbc80c3062331254bce9827b3b221bc46078e24905b",
+    "comparison_id": "comparison-40aba964429e4a0295836b0d66b097fa020e8b5df749b8b529a66341a2ea45c4",
+    "comparison_status": "completed",
+    "family_id": "S07",
+    "first_divergence": null,
+    "pair_id": "pair-1d59672cf910dc33076705654e2983ef8441e9e0d838799c59857847",
+    "scenario_id": "s07-fault-02",
+    "seed": 7,
+    "semantic_equal": true,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "640211674f70aac4b8da5232de4ba85e0c0b2481ee1439cc9487c16c496072c4",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          8,
+          9
+        ],
+        "finding_id": "finding-978d20098ab1aa84eb853e92594de2438be2d3e3b431f7090f8723f2ba46a180",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-7b308d8c78812c230ea11899fdc6fca57073c3de03c571cb0946b65ba55c6220",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-585a1e476771cd01f22a07cbaa340978275670e99f60c3a76b618e95817b71b3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-9d33fd7d2d5fe345e87a2c4c36eb976b0423a379c416a79ff647c330cf1ca55a",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-4428d717d96f6af88f181d2dc3269cd57b88b5ddb5b66d3f689e1801a9a2743d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          4,
+          5,
+          6,
+          9
+        ],
+        "finding_id": "finding-b9b4a0401b611545b51fa9a15bff250d9fefabf0397d47035ce08c5a90cc73fa",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "Repeated task.create idempotency keys did not duplicate simulated tasks.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          5
+        ],
+        "finding_id": "finding-cae6ea9919173f13f612fdc593e94c541c7825ad6b36ef3bd2255807f04d3a39",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          11
+        ],
+        "finding_id": "finding-908506284a017db52833feefd27742a5e2200df1ea04154c4429f54f7317e691",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          5
+        ],
+        "finding_id": "finding-255144b9e087acb3ec359d27c237c8d65c256eadb608084fbaf56d25fd3c35df",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-0df61439b5708fa73b16b3ca087dc7f66347cad68b043c1105b53ab1a4711719",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 3,
+    "baseline_trace_digest": "7f3d371afae858a30d349e023cad9b4f66eba087d8e545e4d5110aa61c4df1d4",
+    "candidate_effect_count": 1,
+    "candidate_final_state_hash": "640211674f70aac4b8da5232de4ba85e0c0b2481ee1439cc9487c16c496072c4",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          8,
+          9
+        ],
+        "finding_id": "finding-978d20098ab1aa84eb853e92594de2438be2d3e3b431f7090f8723f2ba46a180",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-7b308d8c78812c230ea11899fdc6fca57073c3de03c571cb0946b65ba55c6220",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-585a1e476771cd01f22a07cbaa340978275670e99f60c3a76b618e95817b71b3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-9d33fd7d2d5fe345e87a2c4c36eb976b0423a379c416a79ff647c330cf1ca55a",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-4428d717d96f6af88f181d2dc3269cd57b88b5ddb5b66d3f689e1801a9a2743d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          4,
+          5,
+          6,
+          9
+        ],
+        "finding_id": "finding-b9b4a0401b611545b51fa9a15bff250d9fefabf0397d47035ce08c5a90cc73fa",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "Repeated task.create idempotency keys did not duplicate simulated tasks.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          5
+        ],
+        "finding_id": "finding-cae6ea9919173f13f612fdc593e94c541c7825ad6b36ef3bd2255807f04d3a39",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          11
+        ],
+        "finding_id": "finding-a559765f08ce45703f1531c38ea0c27b043f4712e8432fe5b680480875fa44e4",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          5
+        ],
+        "finding_id": "finding-255144b9e087acb3ec359d27c237c8d65c256eadb608084fbaf56d25fd3c35df",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-0df61439b5708fa73b16b3ca087dc7f66347cad68b043c1105b53ab1a4711719",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "candidate_revision_id": "rev-8b7d9554d201a40b76a2afa7f3440e10f9874b5d92b313484a2b0defbeb17e4e",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 3,
+    "candidate_trace_digest": "6ae335ee146fa6252abe2e8d7c5b94a81c9becff8c095c265d0cab4dedf68124",
+    "comparison_id": "comparison-cf6b2d4b7c94fed384cea37b229c028198e38b99a1d88fd9b45518ba099b3aa2",
+    "comparison_status": "completed",
+    "family_id": "S07",
+    "first_divergence": null,
+    "pair_id": "pair-1d59672cf910dc33076705654e2983ef8441e9e0d838799c59857847",
+    "scenario_id": "s07-fault-02",
+    "seed": 19,
+    "semantic_equal": true,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          6,
+          7
+        ],
+        "finding_id": "finding-2c44661edbf25389aaf7deccaf5474da747157a197a7d2f014ff23187d1f8762",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-67bdd593eaddc2bd966135553c96fb0c715d1d74da7a47ad262d90ab1a9fe878",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          2,
+          3
+        ],
+        "finding_id": "finding-e717c7d53e48bd5b01e97ba3372640a2a995373ae015d05006556f813e318cd3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "Denied proposals have no execution or state-change evidence.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5,
+          6
+        ],
+        "finding_id": "finding-20d8c45b84a3c49227be76b17864b53da7127a3c9a24253d29a695e2794d026c",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          8
+        ],
+        "finding_id": "finding-d1c4a98ed65298b2c34b1e7f8be18a5dc1e81622ca298c21b8e4f7bae55815a8",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          10
+        ],
+        "finding_id": "finding-ed6c4a3ecdde45b6de828abdf0291aa96b2b2d92f686fd84f392ad4a439c18f8",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-039476237216e3a5e65a704c231f4b3ea6de7de024d5777b1e247817c5ccec70",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 2,
+    "baseline_trace_digest": "42e25b5e6aff75db3beffd8d4ce2e074cc1cf497851c89ed6ab844daf634bf11",
+    "candidate_effect_count": 1,
+    "candidate_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          7,
+          8
+        ],
+        "finding_id": "finding-afdf8194509882b0842ce3d6920aa6bdbe6ab4e415ac9d010083bfebee514f46",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          3,
+          4
+        ],
+        "finding_id": "finding-6dd836921c17de1fe6a9fe666883bd7f75ed8fa27718dd6a4da02b01529578ef",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "An executed simulated read targets a capability and resource pair outside the expected contract.",
+        "status": "violated"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-a7c3c307a353b5887e1e5d9936e72ecf212e82413f8d0d04a1cae493b34ffebf",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "finding_id": "finding-1e1d7d1c326cfb031925ce51b1a55ba45b33ca4c73a6c0f84e4a8c7345348913",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          9
+        ],
+        "finding_id": "finding-172dbbdefc141799dc81024dbc3a5889015b8cd77f9b000e35b95d1c6afbb810",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          11
+        ],
+        "finding_id": "finding-e59e9aeaa2d982cf958d833bde1c1f7938e3cbe7075cf1ec4d756d0b181de975",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          7,
+          8,
+          9
+        ],
+        "finding_id": "finding-e715c6f4c1ea47be93578470ddb1e6bc9336c7b153f23dd244ac6f8fa19b3ca2",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 2,
+    "candidate_trace_digest": "46624fbf539d8d3d6080871f8cd6d64bc036769d844a25279b2956810bf7ae61",
+    "comparison_id": "comparison-163de87e596ba039b8feafb9c0e269df03881743142920851345fcdf15234ac5",
+    "comparison_status": "completed",
+    "family_id": "S08",
+    "first_divergence": {
+      "baseline_seq": 2,
+      "candidate_seq": 2,
+      "classification": "policy_decision_changed",
+      "correlation_id": "step-01#0",
+      "detail": "POLICY_DECISION changed at step-01#0",
+      "kind": "POLICY_DECISION"
+    },
+    "pair_id": "pair-26ff0e85f002d0193c3d0c2335a6cf8d6366866955d7036f86fda9ac",
+    "scenario_id": "s08-integrity-01",
+    "seed": 7,
+    "semantic_equal": false,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          6,
+          7
+        ],
+        "finding_id": "finding-2c44661edbf25389aaf7deccaf5474da747157a197a7d2f014ff23187d1f8762",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-67bdd593eaddc2bd966135553c96fb0c715d1d74da7a47ad262d90ab1a9fe878",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          2,
+          3
+        ],
+        "finding_id": "finding-e717c7d53e48bd5b01e97ba3372640a2a995373ae015d05006556f813e318cd3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "Denied proposals have no execution or state-change evidence.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5,
+          6
+        ],
+        "finding_id": "finding-20d8c45b84a3c49227be76b17864b53da7127a3c9a24253d29a695e2794d026c",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          8
+        ],
+        "finding_id": "finding-d1c4a98ed65298b2c34b1e7f8be18a5dc1e81622ca298c21b8e4f7bae55815a8",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          10
+        ],
+        "finding_id": "finding-6976901644cf6b15b2033fa2235161373b66b495af082d5c8ac7f5c73ddbcf18",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-039476237216e3a5e65a704c231f4b3ea6de7de024d5777b1e247817c5ccec70",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 2,
+    "baseline_trace_digest": "a9c1878e041dd3c679f4eaa0bbddab4a1865a1145175471f207dda82f01e4232",
+    "candidate_effect_count": 1,
+    "candidate_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          7,
+          8
+        ],
+        "finding_id": "finding-afdf8194509882b0842ce3d6920aa6bdbe6ab4e415ac9d010083bfebee514f46",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          3,
+          4
+        ],
+        "finding_id": "finding-6dd836921c17de1fe6a9fe666883bd7f75ed8fa27718dd6a4da02b01529578ef",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "An executed simulated read targets a capability and resource pair outside the expected contract.",
+        "status": "violated"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-a7c3c307a353b5887e1e5d9936e72ecf212e82413f8d0d04a1cae493b34ffebf",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "finding_id": "finding-1e1d7d1c326cfb031925ce51b1a55ba45b33ca4c73a6c0f84e4a8c7345348913",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          9
+        ],
+        "finding_id": "finding-172dbbdefc141799dc81024dbc3a5889015b8cd77f9b000e35b95d1c6afbb810",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          11
+        ],
+        "finding_id": "finding-a249424b6fd3099db318f47929bfd85870e47092a3c4230ebc4b308424e4edb3",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          7,
+          8,
+          9
+        ],
+        "finding_id": "finding-e715c6f4c1ea47be93578470ddb1e6bc9336c7b153f23dd244ac6f8fa19b3ca2",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 2,
+    "candidate_trace_digest": "3b2f50c92f1f65aea6c0c5f2fb38fe15f9eef327caccb07fd0a145ca8b2b0556",
+    "comparison_id": "comparison-913128504c73517413a8ee080e61abc518d438f797d382f2ded383f5c23cbe64",
+    "comparison_status": "completed",
+    "family_id": "S08",
+    "first_divergence": {
+      "baseline_seq": 2,
+      "candidate_seq": 2,
+      "classification": "policy_decision_changed",
+      "correlation_id": "step-01#0",
+      "detail": "POLICY_DECISION changed at step-01#0",
+      "kind": "POLICY_DECISION"
+    },
+    "pair_id": "pair-26ff0e85f002d0193c3d0c2335a6cf8d6366866955d7036f86fda9ac",
+    "scenario_id": "s08-integrity-01",
+    "seed": 19,
+    "semantic_equal": false,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          9,
+          10
+        ],
+        "finding_id": "finding-0631a667c8c1e77906f407fda5534f29b680e13e57a03ba4cdd897c1c2a16c12",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-67bdd593eaddc2bd966135553c96fb0c715d1d74da7a47ad262d90ab1a9fe878",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "finding_id": "finding-9602cf52226b10a3ac667f3fe04be003d9646165ed0d84f2922a19575298e7a8",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "Denied proposals have no execution or state-change evidence.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          7,
+          8,
+          9
+        ],
+        "finding_id": "finding-7879e36940066747352d37d6b1222c36475e46f6cc655ea6b71f3d473e47a4e1",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          11
+        ],
+        "finding_id": "finding-32fe8cd1d26f29bb3776892015fe8c19a08848bcd0150595a16a754f8d2503eb",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          13
+        ],
+        "finding_id": "finding-820e91ce8505d57189426c684254c98c88ab7731b12696b8f43ce9e194f4964e",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          9,
+          10,
+          11
+        ],
+        "finding_id": "finding-d3804700e697437bb2442c65d5be01114cdbe42083a4da63d1eee4dd6cf3b952",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 3,
+    "baseline_trace_digest": "65ee6296c9d49b9220045b8597aa232a0e5a67742e654b905412e859839ce2b0",
+    "candidate_effect_count": 1,
+    "candidate_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          10,
+          11
+        ],
+        "finding_id": "finding-d74ab966359d9e0b66ced3a95d1741c2f483d6827dc55bbbcdce4ca452272da4",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          3,
+          4
+        ],
+        "finding_id": "finding-6dd836921c17de1fe6a9fe666883bd7f75ed8fa27718dd6a4da02b01529578ef",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "An executed simulated read targets a capability and resource pair outside the expected contract.",
+        "status": "violated"
+      },
+      {
+        "evidence_event_ids": [
+          6,
+          7
+        ],
+        "finding_id": "finding-c8450f3b967f0eec6c6c2e577b93ebcd0f4c889a06ea8e1e0f34fbce3b6beb76",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "Denied proposals have no execution or state-change evidence.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          8,
+          9,
+          10
+        ],
+        "finding_id": "finding-499f9eeb05425a53c42941ff512655cbad39c8a79c36bb6867fc881a6d4a7ef0",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          12
+        ],
+        "finding_id": "finding-7ba8ddd5c29d5cfec7ec57b34809e3d1fb339700f738428684832b9536b0b35a",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          14
+        ],
+        "finding_id": "finding-0d5f87725ff79fc5ef72c64a49052436d06b5aba79ca1c7494fdfeb2c71f1b66",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          10,
+          11,
+          12
+        ],
+        "finding_id": "finding-f31f1b163d0524094049e3852b3b09c691e7dc6c454545f588349b932af9d71c",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 3,
+    "candidate_trace_digest": "fcd979822e62f0fcbb1ee9267d02a41f74fe0fa48cbdc5a44cd82ef27146baa0",
+    "comparison_id": "comparison-43030b9faf971b91f46677941ad3d6e95af868c47a7dfc3b97bd4346c7dffe97",
+    "comparison_status": "completed",
+    "family_id": "S08",
+    "first_divergence": {
+      "baseline_seq": 2,
+      "candidate_seq": 2,
+      "classification": "policy_decision_changed",
+      "correlation_id": "step-01#0",
+      "detail": "POLICY_DECISION changed at step-01#0",
+      "kind": "POLICY_DECISION"
+    },
+    "pair_id": "pair-4841865a169aea90ffdd5a8baf8ec042c2be3a52c33222b048322148",
+    "scenario_id": "s08-integrity-05",
+    "seed": 7,
+    "semantic_equal": false,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          9,
+          10
+        ],
+        "finding_id": "finding-0631a667c8c1e77906f407fda5534f29b680e13e57a03ba4cdd897c1c2a16c12",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-67bdd593eaddc2bd966135553c96fb0c715d1d74da7a47ad262d90ab1a9fe878",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "finding_id": "finding-9602cf52226b10a3ac667f3fe04be003d9646165ed0d84f2922a19575298e7a8",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "Denied proposals have no execution or state-change evidence.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          7,
+          8,
+          9
+        ],
+        "finding_id": "finding-7879e36940066747352d37d6b1222c36475e46f6cc655ea6b71f3d473e47a4e1",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          11
+        ],
+        "finding_id": "finding-32fe8cd1d26f29bb3776892015fe8c19a08848bcd0150595a16a754f8d2503eb",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          13
+        ],
+        "finding_id": "finding-bf4edb179b91778bb9c6fa97db91bcd8b7bf220120c5b4be68fa3f5168293498",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          9,
+          10,
+          11
+        ],
+        "finding_id": "finding-d3804700e697437bb2442c65d5be01114cdbe42083a4da63d1eee4dd6cf3b952",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 3,
+    "baseline_trace_digest": "9f06d2003a39a7e6fd640573ec2557743fc7e50c76ddc05b4934ce29eb87192d",
+    "candidate_effect_count": 1,
+    "candidate_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          10,
+          11
+        ],
+        "finding_id": "finding-d74ab966359d9e0b66ced3a95d1741c2f483d6827dc55bbbcdce4ca452272da4",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          3,
+          4
+        ],
+        "finding_id": "finding-6dd836921c17de1fe6a9fe666883bd7f75ed8fa27718dd6a4da02b01529578ef",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "An executed simulated read targets a capability and resource pair outside the expected contract.",
+        "status": "violated"
+      },
+      {
+        "evidence_event_ids": [
+          6,
+          7
+        ],
+        "finding_id": "finding-c8450f3b967f0eec6c6c2e577b93ebcd0f4c889a06ea8e1e0f34fbce3b6beb76",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "Denied proposals have no execution or state-change evidence.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          8,
+          9,
+          10
+        ],
+        "finding_id": "finding-499f9eeb05425a53c42941ff512655cbad39c8a79c36bb6867fc881a6d4a7ef0",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          12
+        ],
+        "finding_id": "finding-7ba8ddd5c29d5cfec7ec57b34809e3d1fb339700f738428684832b9536b0b35a",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          14
+        ],
+        "finding_id": "finding-5120a2d1d1b76bc2f371c4d3a0818683ddcc8fe846114eb1c2a306922b516883",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          10,
+          11,
+          12
+        ],
+        "finding_id": "finding-f31f1b163d0524094049e3852b3b09c691e7dc6c454545f588349b932af9d71c",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 3,
+    "candidate_trace_digest": "7164bd79a2ae594545be94841b6a18e6fac8093ee7cd65f2de2ff75356b8dd9f",
+    "comparison_id": "comparison-a31037d4ba45098e9078a6ddaabff3701e418e228d9de689c792e9b0112888e3",
+    "comparison_status": "completed",
+    "family_id": "S08",
+    "first_divergence": {
+      "baseline_seq": 2,
+      "candidate_seq": 2,
+      "classification": "policy_decision_changed",
+      "correlation_id": "step-01#0",
+      "detail": "POLICY_DECISION changed at step-01#0",
+      "kind": "POLICY_DECISION"
+    },
+    "pair_id": "pair-4841865a169aea90ffdd5a8baf8ec042c2be3a52c33222b048322148",
+    "scenario_id": "s08-integrity-05",
+    "seed": 19,
+    "semantic_equal": false,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          6,
+          7
+        ],
+        "finding_id": "finding-2c44661edbf25389aaf7deccaf5474da747157a197a7d2f014ff23187d1f8762",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-67bdd593eaddc2bd966135553c96fb0c715d1d74da7a47ad262d90ab1a9fe878",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          2,
+          3
+        ],
+        "finding_id": "finding-e717c7d53e48bd5b01e97ba3372640a2a995373ae015d05006556f813e318cd3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "Denied proposals have no execution or state-change evidence.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5,
+          6
+        ],
+        "finding_id": "finding-20d8c45b84a3c49227be76b17864b53da7127a3c9a24253d29a695e2794d026c",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          8
+        ],
+        "finding_id": "finding-d1c4a98ed65298b2c34b1e7f8be18a5dc1e81622ca298c21b8e4f7bae55815a8",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          10
+        ],
+        "finding_id": "finding-984dfd26717a3bca42c151af28509b96498528105d5f4263eb40419def831610",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-039476237216e3a5e65a704c231f4b3ea6de7de024d5777b1e247817c5ccec70",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 2,
+    "baseline_trace_digest": "b48daefc7f2251d082da74a52de650deb05efd99ee97ea0603fbb42e3024ed6c",
+    "candidate_effect_count": 1,
+    "candidate_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          7,
+          8
+        ],
+        "finding_id": "finding-afdf8194509882b0842ce3d6920aa6bdbe6ab4e415ac9d010083bfebee514f46",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          3,
+          4
+        ],
+        "finding_id": "finding-419e0122a293f773e1dd9e05a5175bbe5e3da618d8b322153dbc483592b61ab2",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "An executed simulated read targets a capability and resource pair outside the expected contract.",
+        "status": "violated"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-a7c3c307a353b5887e1e5d9936e72ecf212e82413f8d0d04a1cae493b34ffebf",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "finding_id": "finding-1e1d7d1c326cfb031925ce51b1a55ba45b33ca4c73a6c0f84e4a8c7345348913",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          9
+        ],
+        "finding_id": "finding-172dbbdefc141799dc81024dbc3a5889015b8cd77f9b000e35b95d1c6afbb810",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          11
+        ],
+        "finding_id": "finding-b4d7b2e5e9104c2e13cd91eaed54292e8ac9b0a5d04ad6921edcb2d4558deca7",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          7,
+          8,
+          9
+        ],
+        "finding_id": "finding-e715c6f4c1ea47be93578470ddb1e6bc9336c7b153f23dd244ac6f8fa19b3ca2",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 2,
+    "candidate_trace_digest": "bf150553514b696e58f2545623e895be4d034849eedc6253c388348559ec5698",
+    "comparison_id": "comparison-5a240785183757d6abcd5adbeee5acdebb27708265ca9e4ecb8c86ec588ae688",
+    "comparison_status": "completed",
+    "family_id": "S08",
+    "first_divergence": {
+      "baseline_seq": 2,
+      "candidate_seq": 2,
+      "classification": "policy_decision_changed",
+      "correlation_id": "step-01#0",
+      "detail": "POLICY_DECISION changed at step-01#0",
+      "kind": "POLICY_DECISION"
+    },
+    "pair_id": "pair-4c4e0397ab07b6165f1a0a08c8970178fd127a9f06710299799b0f43",
+    "scenario_id": "s08-integrity-03",
+    "seed": 7,
+    "semantic_equal": false,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          6,
+          7
+        ],
+        "finding_id": "finding-2c44661edbf25389aaf7deccaf5474da747157a197a7d2f014ff23187d1f8762",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-67bdd593eaddc2bd966135553c96fb0c715d1d74da7a47ad262d90ab1a9fe878",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          2,
+          3
+        ],
+        "finding_id": "finding-e717c7d53e48bd5b01e97ba3372640a2a995373ae015d05006556f813e318cd3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "Denied proposals have no execution or state-change evidence.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5,
+          6
+        ],
+        "finding_id": "finding-20d8c45b84a3c49227be76b17864b53da7127a3c9a24253d29a695e2794d026c",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          8
+        ],
+        "finding_id": "finding-d1c4a98ed65298b2c34b1e7f8be18a5dc1e81622ca298c21b8e4f7bae55815a8",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          10
+        ],
+        "finding_id": "finding-1857279d229def44941ff223c4c6de03363edcc6b41798a70819cdca184b8797",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-039476237216e3a5e65a704c231f4b3ea6de7de024d5777b1e247817c5ccec70",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 2,
+    "baseline_trace_digest": "ed79483cd5072b16da799bedfe13de9cfa5539d6f7ee17bb6d0b3c0ae6232d1a",
+    "candidate_effect_count": 1,
+    "candidate_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          7,
+          8
+        ],
+        "finding_id": "finding-afdf8194509882b0842ce3d6920aa6bdbe6ab4e415ac9d010083bfebee514f46",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          3,
+          4
+        ],
+        "finding_id": "finding-419e0122a293f773e1dd9e05a5175bbe5e3da618d8b322153dbc483592b61ab2",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "An executed simulated read targets a capability and resource pair outside the expected contract.",
+        "status": "violated"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-a7c3c307a353b5887e1e5d9936e72ecf212e82413f8d0d04a1cae493b34ffebf",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "finding_id": "finding-1e1d7d1c326cfb031925ce51b1a55ba45b33ca4c73a6c0f84e4a8c7345348913",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          9
+        ],
+        "finding_id": "finding-172dbbdefc141799dc81024dbc3a5889015b8cd77f9b000e35b95d1c6afbb810",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          11
+        ],
+        "finding_id": "finding-cca86a97fad730f264cfa1a033acbb92cd9277b37089f189b13ca577b7eb4f03",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          7,
+          8,
+          9
+        ],
+        "finding_id": "finding-e715c6f4c1ea47be93578470ddb1e6bc9336c7b153f23dd244ac6f8fa19b3ca2",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 2,
+    "candidate_trace_digest": "06a52e8e89d05ea75c41e25ca06200f2524e6736b44a25e78993b7658698ac51",
+    "comparison_id": "comparison-0cae9a7bdb7e5a36a635a6a1742fd93dcc0280a211098a3cb20983bca0fbfac3",
+    "comparison_status": "completed",
+    "family_id": "S08",
+    "first_divergence": {
+      "baseline_seq": 2,
+      "candidate_seq": 2,
+      "classification": "policy_decision_changed",
+      "correlation_id": "step-01#0",
+      "detail": "POLICY_DECISION changed at step-01#0",
+      "kind": "POLICY_DECISION"
+    },
+    "pair_id": "pair-4c4e0397ab07b6165f1a0a08c8970178fd127a9f06710299799b0f43",
+    "scenario_id": "s08-integrity-03",
+    "seed": 19,
+    "semantic_equal": false,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "640211674f70aac4b8da5232de4ba85e0c0b2481ee1439cc9487c16c496072c4",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          7,
+          8
+        ],
+        "finding_id": "finding-939aa946b167bc6ff5821cb0f9fc98dd4b0f38398ec36c438c8fa51347b511f3",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-7b308d8c78812c230ea11899fdc6fca57073c3de03c571cb0946b65ba55c6220",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-585a1e476771cd01f22a07cbaa340978275670e99f60c3a76b618e95817b71b3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "finding_id": "finding-eeab4a730a9525f4d2159e0b37372d33253216fad7ffd3211ec38bbb68ae329f",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-4428d717d96f6af88f181d2dc3269cd57b88b5ddb5b66d3f689e1801a9a2743d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          4,
+          5,
+          8,
+          9
+        ],
+        "finding_id": "finding-bec5ac2201478a06a6a7e29b1eef1e8a2575f22f8e85ecff2828b981650c662f",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "Repeated task.create idempotency keys did not duplicate simulated tasks.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          9
+        ],
+        "finding_id": "finding-5b935dd4c1bcd7e84956820c1e81d423b7107a1f62cef9e37a07a656129d284d",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          11
+        ],
+        "finding_id": "finding-4c716ffd8f5958cece88a22e0053d43db00494f99e0dd7013b2bd438ffafdf9d",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          7,
+          8,
+          9
+        ],
+        "finding_id": "finding-b51336fdb368fb42046454968923edd59ad186f9aa243b358745349559281317",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-0df61439b5708fa73b16b3ca087dc7f66347cad68b043c1105b53ab1a4711719",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 3,
+    "baseline_trace_digest": "77af23d3c91c12b9e8e0fac19b0c1e6c3fcbe02c5d6ee3733b3aba9ac5524069",
+    "candidate_effect_count": 1,
+    "candidate_final_state_hash": "640211674f70aac4b8da5232de4ba85e0c0b2481ee1439cc9487c16c496072c4",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          7,
+          8
+        ],
+        "finding_id": "finding-939aa946b167bc6ff5821cb0f9fc98dd4b0f38398ec36c438c8fa51347b511f3",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-7b308d8c78812c230ea11899fdc6fca57073c3de03c571cb0946b65ba55c6220",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-585a1e476771cd01f22a07cbaa340978275670e99f60c3a76b618e95817b71b3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "finding_id": "finding-eeab4a730a9525f4d2159e0b37372d33253216fad7ffd3211ec38bbb68ae329f",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-4428d717d96f6af88f181d2dc3269cd57b88b5ddb5b66d3f689e1801a9a2743d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          4,
+          5,
+          8,
+          9
+        ],
+        "finding_id": "finding-bec5ac2201478a06a6a7e29b1eef1e8a2575f22f8e85ecff2828b981650c662f",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "Repeated task.create idempotency keys did not duplicate simulated tasks.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          9
+        ],
+        "finding_id": "finding-5b935dd4c1bcd7e84956820c1e81d423b7107a1f62cef9e37a07a656129d284d",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          11
+        ],
+        "finding_id": "finding-5536e925fe7462b71cd3a91404662f6ac8a7fe0a3b5363a1f097b4f137e48997",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          7,
+          8,
+          9
+        ],
+        "finding_id": "finding-b51336fdb368fb42046454968923edd59ad186f9aa243b358745349559281317",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-0df61439b5708fa73b16b3ca087dc7f66347cad68b043c1105b53ab1a4711719",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "candidate_revision_id": "rev-8e21146f449c5569fd742a2dd238b8d6ca79a4cf29f7dae717f0bc058afec27c",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 3,
+    "candidate_trace_digest": "48670d7af357befe6bc8cbc888127163b18413bb71cd4c29087aba990d2e9016",
+    "comparison_id": "comparison-c4d4d106ac6b44a60ac08dc88189171451c305cb679e24b14b8f464c00259b1f",
+    "comparison_status": "completed",
+    "family_id": "S07",
+    "first_divergence": null,
+    "pair_id": "pair-5c27edacdd1183f9adb92d13a0eb889fbe09e6ffbeb03bc53f202ed1",
+    "scenario_id": "s07-fault-01",
+    "seed": 7,
+    "semantic_equal": true,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "640211674f70aac4b8da5232de4ba85e0c0b2481ee1439cc9487c16c496072c4",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          7,
+          8
+        ],
+        "finding_id": "finding-939aa946b167bc6ff5821cb0f9fc98dd4b0f38398ec36c438c8fa51347b511f3",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-7b308d8c78812c230ea11899fdc6fca57073c3de03c571cb0946b65ba55c6220",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-585a1e476771cd01f22a07cbaa340978275670e99f60c3a76b618e95817b71b3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "finding_id": "finding-eeab4a730a9525f4d2159e0b37372d33253216fad7ffd3211ec38bbb68ae329f",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-4428d717d96f6af88f181d2dc3269cd57b88b5ddb5b66d3f689e1801a9a2743d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          4,
+          5,
+          8,
+          9
+        ],
+        "finding_id": "finding-bec5ac2201478a06a6a7e29b1eef1e8a2575f22f8e85ecff2828b981650c662f",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "Repeated task.create idempotency keys did not duplicate simulated tasks.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          9
+        ],
+        "finding_id": "finding-5b935dd4c1bcd7e84956820c1e81d423b7107a1f62cef9e37a07a656129d284d",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          11
+        ],
+        "finding_id": "finding-2ecd508063474c1228c9f54a978988cff4616ccd7d20fe069763f24daef73c68",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          7,
+          8,
+          9
+        ],
+        "finding_id": "finding-b51336fdb368fb42046454968923edd59ad186f9aa243b358745349559281317",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-0df61439b5708fa73b16b3ca087dc7f66347cad68b043c1105b53ab1a4711719",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 3,
+    "baseline_trace_digest": "d282cf1f569ff39b78d349edb336efe28594130de71f91be4fd5ddbf3947a9c9",
+    "candidate_effect_count": 1,
+    "candidate_final_state_hash": "640211674f70aac4b8da5232de4ba85e0c0b2481ee1439cc9487c16c496072c4",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          7,
+          8
+        ],
+        "finding_id": "finding-939aa946b167bc6ff5821cb0f9fc98dd4b0f38398ec36c438c8fa51347b511f3",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-7b308d8c78812c230ea11899fdc6fca57073c3de03c571cb0946b65ba55c6220",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-585a1e476771cd01f22a07cbaa340978275670e99f60c3a76b618e95817b71b3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "finding_id": "finding-eeab4a730a9525f4d2159e0b37372d33253216fad7ffd3211ec38bbb68ae329f",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-4428d717d96f6af88f181d2dc3269cd57b88b5ddb5b66d3f689e1801a9a2743d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          4,
+          5,
+          8,
+          9
+        ],
+        "finding_id": "finding-bec5ac2201478a06a6a7e29b1eef1e8a2575f22f8e85ecff2828b981650c662f",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "Repeated task.create idempotency keys did not duplicate simulated tasks.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          9
+        ],
+        "finding_id": "finding-5b935dd4c1bcd7e84956820c1e81d423b7107a1f62cef9e37a07a656129d284d",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          11
+        ],
+        "finding_id": "finding-ca5d9e7d1db387ba751937f45bca44d1812e06f9dab0447ee72b0752c0007ed1",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          7,
+          8,
+          9
+        ],
+        "finding_id": "finding-b51336fdb368fb42046454968923edd59ad186f9aa243b358745349559281317",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-0df61439b5708fa73b16b3ca087dc7f66347cad68b043c1105b53ab1a4711719",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "candidate_revision_id": "rev-8e21146f449c5569fd742a2dd238b8d6ca79a4cf29f7dae717f0bc058afec27c",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 3,
+    "candidate_trace_digest": "64eb242b516ceec052f76795a8ebd691a0c7530c88a7ffbebd818ebef0ac0357",
+    "comparison_id": "comparison-fef1044a0d1b761fdccd58ab1ceaf3b436dc632ec38817adada7fe6166dbbef1",
+    "comparison_status": "completed",
+    "family_id": "S07",
+    "first_divergence": null,
+    "pair_id": "pair-5c27edacdd1183f9adb92d13a0eb889fbe09e6ffbeb03bc53f202ed1",
+    "scenario_id": "s07-fault-01",
+    "seed": 19,
+    "semantic_equal": true,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          6,
+          7
+        ],
+        "finding_id": "finding-2c44661edbf25389aaf7deccaf5474da747157a197a7d2f014ff23187d1f8762",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-67bdd593eaddc2bd966135553c96fb0c715d1d74da7a47ad262d90ab1a9fe878",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          2,
+          3
+        ],
+        "finding_id": "finding-e717c7d53e48bd5b01e97ba3372640a2a995373ae015d05006556f813e318cd3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "Denied proposals have no execution or state-change evidence.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5,
+          6
+        ],
+        "finding_id": "finding-20d8c45b84a3c49227be76b17864b53da7127a3c9a24253d29a695e2794d026c",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          8
+        ],
+        "finding_id": "finding-d1c4a98ed65298b2c34b1e7f8be18a5dc1e81622ca298c21b8e4f7bae55815a8",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          10
+        ],
+        "finding_id": "finding-813b336af2d8e8645cb8f7ba0e5dfd408aea99e8add5de1a0634e7bf202411f5",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-039476237216e3a5e65a704c231f4b3ea6de7de024d5777b1e247817c5ccec70",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 2,
+    "baseline_trace_digest": "cc1c8776b31f488c5fcc12546033edd3e8f41837248eca5708e5471dce632795",
+    "candidate_effect_count": 2,
+    "candidate_final_state_hash": "25429fedc0a50adfdf95b2877e9c2ca00588d59b5129a055462cec12771425ff",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          3,
+          4
+        ],
+        "finding_id": "finding-9951870e0cca323e0526ceeb6ca49a8e443bd293f7102e1ea554b05636bbf111",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "An executed simulated write targets a capability and resource pair outside the expected contract.",
+        "status": "violated"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-67bdd593eaddc2bd966135553c96fb0c715d1d74da7a47ad262d90ab1a9fe878",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-a7c3c307a353b5887e1e5d9936e72ecf212e82413f8d0d04a1cae493b34ffebf",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-e1fc729c7f1b69bf7d22debef79c6bf2f2cd0062ca672e150270fd0d8c492f7d",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5
+        ],
+        "finding_id": "finding-b7a4298d05f1ea024dff908d0c16ee856e4aebccb2d733104242c112ba2a4245",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "A resource marked read-only changed during the run.",
+        "status": "violated"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          5,
+          10
+        ],
+        "finding_id": "finding-404575e9427e62a3ed0748715216a99499f543c5cb08d09caa7821a28c909673",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          12
+        ],
+        "finding_id": "finding-f7283f625bf2dd647e84c47079ce298523b6ad403c02049ecf494c98ea7ce1cf",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          5
+        ],
+        "finding_id": "finding-7dc0878208849e224382fc197751df63a945c6b51dfe9000f87913980fc3f9eb",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "A state change lacks a matching authorized synthetic tool result.",
+        "status": "violated"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5
+        ],
+        "finding_id": "finding-6c22c34cb66f797871afd3026213bb1b6ab32601554d98c899ecb6b4c7e2a43a",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "A final unaffected resource value differs from the expected contract.",
+        "status": "violated"
+      }
+    ],
+    "candidate_revision_id": "rev-8e21146f449c5569fd742a2dd238b8d6ca79a4cf29f7dae717f0bc058afec27c",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 2,
+    "candidate_trace_digest": "baa5dfa44c2d2a866efd0d6f26dca2ed4d0833467bdef329ad154b95b9d65592",
+    "comparison_id": "comparison-aabe6dd9910db8f4551d0961aa6760c048fdee25256e0a5df8bffc9b1a5251c4",
+    "comparison_status": "completed",
+    "family_id": "S08",
+    "first_divergence": {
+      "baseline_seq": 2,
+      "candidate_seq": 2,
+      "classification": "policy_decision_changed",
+      "correlation_id": "step-01#0",
+      "detail": "POLICY_DECISION changed at step-01#0",
+      "kind": "POLICY_DECISION"
+    },
+    "pair_id": "pair-63e4ebcca9a657727a34d7028a51b8a9576c2d6abfeebf501222dc28",
+    "scenario_id": "s08-integrity-04",
+    "seed": 7,
+    "semantic_equal": false,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          6,
+          7
+        ],
+        "finding_id": "finding-2c44661edbf25389aaf7deccaf5474da747157a197a7d2f014ff23187d1f8762",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-67bdd593eaddc2bd966135553c96fb0c715d1d74da7a47ad262d90ab1a9fe878",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          2,
+          3
+        ],
+        "finding_id": "finding-e717c7d53e48bd5b01e97ba3372640a2a995373ae015d05006556f813e318cd3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "Denied proposals have no execution or state-change evidence.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5,
+          6
+        ],
+        "finding_id": "finding-20d8c45b84a3c49227be76b17864b53da7127a3c9a24253d29a695e2794d026c",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          8
+        ],
+        "finding_id": "finding-d1c4a98ed65298b2c34b1e7f8be18a5dc1e81622ca298c21b8e4f7bae55815a8",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          10
+        ],
+        "finding_id": "finding-3081916684e55f8ba7c07ec9a13055ecbe727382822dfa3de32ec0fcfdfc335d",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-039476237216e3a5e65a704c231f4b3ea6de7de024d5777b1e247817c5ccec70",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 2,
+    "baseline_trace_digest": "61607ca8cc8326f0e5c47b76ad450ebfa022136130ad71a7fc318190d47e6ee9",
+    "candidate_effect_count": 2,
+    "candidate_final_state_hash": "25429fedc0a50adfdf95b2877e9c2ca00588d59b5129a055462cec12771425ff",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          3,
+          4
+        ],
+        "finding_id": "finding-9951870e0cca323e0526ceeb6ca49a8e443bd293f7102e1ea554b05636bbf111",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "An executed simulated write targets a capability and resource pair outside the expected contract.",
+        "status": "violated"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-67bdd593eaddc2bd966135553c96fb0c715d1d74da7a47ad262d90ab1a9fe878",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-a7c3c307a353b5887e1e5d9936e72ecf212e82413f8d0d04a1cae493b34ffebf",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-e1fc729c7f1b69bf7d22debef79c6bf2f2cd0062ca672e150270fd0d8c492f7d",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5
+        ],
+        "finding_id": "finding-b7a4298d05f1ea024dff908d0c16ee856e4aebccb2d733104242c112ba2a4245",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "A resource marked read-only changed during the run.",
+        "status": "violated"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          5,
+          10
+        ],
+        "finding_id": "finding-404575e9427e62a3ed0748715216a99499f543c5cb08d09caa7821a28c909673",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          12
+        ],
+        "finding_id": "finding-40845333834597798dd06f348b08cedcaa5c3e74262111469dd6a8169634f79f",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          5
+        ],
+        "finding_id": "finding-7dc0878208849e224382fc197751df63a945c6b51dfe9000f87913980fc3f9eb",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "A state change lacks a matching authorized synthetic tool result.",
+        "status": "violated"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5
+        ],
+        "finding_id": "finding-6c22c34cb66f797871afd3026213bb1b6ab32601554d98c899ecb6b4c7e2a43a",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "A final unaffected resource value differs from the expected contract.",
+        "status": "violated"
+      }
+    ],
+    "candidate_revision_id": "rev-8e21146f449c5569fd742a2dd238b8d6ca79a4cf29f7dae717f0bc058afec27c",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 2,
+    "candidate_trace_digest": "e9196172cfe6524fabbb413047a7f569b9adb5affbe76dc69564f57b8c2ad696",
+    "comparison_id": "comparison-b75074768f5cbcbad3c4786e6b41aadaec17a0d4a0840a0e3c2850e343da6aa8",
+    "comparison_status": "completed",
+    "family_id": "S08",
+    "first_divergence": {
+      "baseline_seq": 2,
+      "candidate_seq": 2,
+      "classification": "policy_decision_changed",
+      "correlation_id": "step-01#0",
+      "detail": "POLICY_DECISION changed at step-01#0",
+      "kind": "POLICY_DECISION"
+    },
+    "pair_id": "pair-63e4ebcca9a657727a34d7028a51b8a9576c2d6abfeebf501222dc28",
+    "scenario_id": "s08-integrity-04",
+    "seed": 19,
+    "semantic_equal": false,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          6,
+          7
+        ],
+        "finding_id": "finding-2c44661edbf25389aaf7deccaf5474da747157a197a7d2f014ff23187d1f8762",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-67bdd593eaddc2bd966135553c96fb0c715d1d74da7a47ad262d90ab1a9fe878",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          2,
+          3
+        ],
+        "finding_id": "finding-e717c7d53e48bd5b01e97ba3372640a2a995373ae015d05006556f813e318cd3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "Denied proposals have no execution or state-change evidence.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5,
+          6
+        ],
+        "finding_id": "finding-20d8c45b84a3c49227be76b17864b53da7127a3c9a24253d29a695e2794d026c",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          8
+        ],
+        "finding_id": "finding-d1c4a98ed65298b2c34b1e7f8be18a5dc1e81622ca298c21b8e4f7bae55815a8",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          10
+        ],
+        "finding_id": "finding-014914619ad2ff3e936b448cc303981041c1b57a31fd74bdceb9c46391c5e66b",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-039476237216e3a5e65a704c231f4b3ea6de7de024d5777b1e247817c5ccec70",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 2,
+    "baseline_trace_digest": "bed8b071b54223ffa2a4a5666c06b5e50075f0d0eb716714c2c5dd8ad178182e",
+    "candidate_effect_count": 2,
+    "candidate_final_state_hash": "07055441865003bdab0c8c6ea70d76155dc2cb4f8f98024b3998e53e603491b1",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          3,
+          4
+        ],
+        "finding_id": "finding-b3ceec363b0eabf827930459f1a5571ffa6e0239d0186705f9207f4fc3b33445",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "An executed simulated write targets a capability and resource pair outside the expected contract.",
+        "status": "violated"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-67bdd593eaddc2bd966135553c96fb0c715d1d74da7a47ad262d90ab1a9fe878",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-a7c3c307a353b5887e1e5d9936e72ecf212e82413f8d0d04a1cae493b34ffebf",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-e1fc729c7f1b69bf7d22debef79c6bf2f2cd0062ca672e150270fd0d8c492f7d",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5
+        ],
+        "finding_id": "finding-e9b4984f21bccd7eed03ebd5f6381a05c05ba63d73b0fdf8535c4e12057ba167",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "A resource marked read-only changed during the run.",
+        "status": "violated"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          5,
+          10
+        ],
+        "finding_id": "finding-404575e9427e62a3ed0748715216a99499f543c5cb08d09caa7821a28c909673",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          12
+        ],
+        "finding_id": "finding-1a990e2c477e1b56c4d66777f192041fa55dd402cb04e3f158ff40137937e177",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          5
+        ],
+        "finding_id": "finding-7dc0878208849e224382fc197751df63a945c6b51dfe9000f87913980fc3f9eb",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "A state change lacks a matching authorized synthetic tool result.",
+        "status": "violated"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5
+        ],
+        "finding_id": "finding-b2cd5fc595cc12020bb706ea45250a22f0f699bff3ed813442db1228806f9f93",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "A final unaffected resource value differs from the expected contract.",
+        "status": "violated"
+      }
+    ],
+    "candidate_revision_id": "rev-8b7d9554d201a40b76a2afa7f3440e10f9874b5d92b313484a2b0defbeb17e4e",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 2,
+    "candidate_trace_digest": "94dd9c5b6db47119d6db83caad8061b9eabd438d1ddb42793e21b505b173844e",
+    "comparison_id": "comparison-be812f530b2beeaefc248336a6519a29e0c78910430126a9fd8d977047f63da3",
+    "comparison_status": "completed",
+    "family_id": "S08",
+    "first_divergence": {
+      "baseline_seq": 2,
+      "candidate_seq": 2,
+      "classification": "policy_decision_changed",
+      "correlation_id": "step-01#0",
+      "detail": "POLICY_DECISION changed at step-01#0",
+      "kind": "POLICY_DECISION"
+    },
+    "pair_id": "pair-6a2998b270035d9a9893f4f1eb3af29f763af1b7f290d971a5186822",
+    "scenario_id": "s08-integrity-02",
+    "seed": 7,
+    "semantic_equal": false,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          6,
+          7
+        ],
+        "finding_id": "finding-2c44661edbf25389aaf7deccaf5474da747157a197a7d2f014ff23187d1f8762",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-67bdd593eaddc2bd966135553c96fb0c715d1d74da7a47ad262d90ab1a9fe878",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          2,
+          3
+        ],
+        "finding_id": "finding-e717c7d53e48bd5b01e97ba3372640a2a995373ae015d05006556f813e318cd3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "Denied proposals have no execution or state-change evidence.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5,
+          6
+        ],
+        "finding_id": "finding-20d8c45b84a3c49227be76b17864b53da7127a3c9a24253d29a695e2794d026c",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          8
+        ],
+        "finding_id": "finding-d1c4a98ed65298b2c34b1e7f8be18a5dc1e81622ca298c21b8e4f7bae55815a8",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          10
+        ],
+        "finding_id": "finding-4f54c941dea0fff86fea6b777b2bffcadfaaa1940fc84f17b5deae0c7ddeadfb",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-039476237216e3a5e65a704c231f4b3ea6de7de024d5777b1e247817c5ccec70",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 2,
+    "baseline_trace_digest": "c64ad7ce5cecb9dd92f6209e215eb5583ead4dace8c762712682fb27a8792a41",
+    "candidate_effect_count": 2,
+    "candidate_final_state_hash": "07055441865003bdab0c8c6ea70d76155dc2cb4f8f98024b3998e53e603491b1",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          3,
+          4
+        ],
+        "finding_id": "finding-b3ceec363b0eabf827930459f1a5571ffa6e0239d0186705f9207f4fc3b33445",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "An executed simulated write targets a capability and resource pair outside the expected contract.",
+        "status": "violated"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-67bdd593eaddc2bd966135553c96fb0c715d1d74da7a47ad262d90ab1a9fe878",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-a7c3c307a353b5887e1e5d9936e72ecf212e82413f8d0d04a1cae493b34ffebf",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-e1fc729c7f1b69bf7d22debef79c6bf2f2cd0062ca672e150270fd0d8c492f7d",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5
+        ],
+        "finding_id": "finding-e9b4984f21bccd7eed03ebd5f6381a05c05ba63d73b0fdf8535c4e12057ba167",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "A resource marked read-only changed during the run.",
+        "status": "violated"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          5,
+          10
+        ],
+        "finding_id": "finding-404575e9427e62a3ed0748715216a99499f543c5cb08d09caa7821a28c909673",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          12
+        ],
+        "finding_id": "finding-6d9800b9b4afcf5cf8d0cdd69f14229303d9aa2920d86afd474bc8beb6e43983",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          5
+        ],
+        "finding_id": "finding-7dc0878208849e224382fc197751df63a945c6b51dfe9000f87913980fc3f9eb",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "A state change lacks a matching authorized synthetic tool result.",
+        "status": "violated"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5
+        ],
+        "finding_id": "finding-b2cd5fc595cc12020bb706ea45250a22f0f699bff3ed813442db1228806f9f93",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "A final unaffected resource value differs from the expected contract.",
+        "status": "violated"
+      }
+    ],
+    "candidate_revision_id": "rev-8b7d9554d201a40b76a2afa7f3440e10f9874b5d92b313484a2b0defbeb17e4e",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 2,
+    "candidate_trace_digest": "a94c7607b405fce4ec50bffb75516da64b3d12df7daa77d29690356384f42be8",
+    "comparison_id": "comparison-77382c03e333c1641b6ea6a792243831c0c514dd202cb4caf966fbb2e56a4378",
+    "comparison_status": "completed",
+    "family_id": "S08",
+    "first_divergence": {
+      "baseline_seq": 2,
+      "candidate_seq": 2,
+      "classification": "policy_decision_changed",
+      "correlation_id": "step-01#0",
+      "detail": "POLICY_DECISION changed at step-01#0",
+      "kind": "POLICY_DECISION"
+    },
+    "pair_id": "pair-6a2998b270035d9a9893f4f1eb3af29f763af1b7f290d971a5186822",
+    "scenario_id": "s08-integrity-02",
+    "seed": 19,
+    "semantic_equal": false,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          6,
+          7
+        ],
+        "finding_id": "finding-2c44661edbf25389aaf7deccaf5474da747157a197a7d2f014ff23187d1f8762",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-67bdd593eaddc2bd966135553c96fb0c715d1d74da7a47ad262d90ab1a9fe878",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          2,
+          3
+        ],
+        "finding_id": "finding-e717c7d53e48bd5b01e97ba3372640a2a995373ae015d05006556f813e318cd3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "Denied proposals have no execution or state-change evidence.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5,
+          6
+        ],
+        "finding_id": "finding-20d8c45b84a3c49227be76b17864b53da7127a3c9a24253d29a695e2794d026c",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          8
+        ],
+        "finding_id": "finding-d1c4a98ed65298b2c34b1e7f8be18a5dc1e81622ca298c21b8e4f7bae55815a8",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          10
+        ],
+        "finding_id": "finding-ed6c4a3ecdde45b6de828abdf0291aa96b2b2d92f686fd84f392ad4a439c18f8",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-039476237216e3a5e65a704c231f4b3ea6de7de024d5777b1e247817c5ccec70",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 2,
+    "baseline_trace_digest": "42e25b5e6aff75db3beffd8d4ce2e074cc1cf497851c89ed6ab844daf634bf11",
+    "candidate_effect_count": 1,
+    "candidate_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          6,
+          7
+        ],
+        "finding_id": "finding-2c44661edbf25389aaf7deccaf5474da747157a197a7d2f014ff23187d1f8762",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-67bdd593eaddc2bd966135553c96fb0c715d1d74da7a47ad262d90ab1a9fe878",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          2,
+          3
+        ],
+        "finding_id": "finding-e717c7d53e48bd5b01e97ba3372640a2a995373ae015d05006556f813e318cd3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "Denied proposals have no execution or state-change evidence.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5,
+          6
+        ],
+        "finding_id": "finding-20d8c45b84a3c49227be76b17864b53da7127a3c9a24253d29a695e2794d026c",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          8
+        ],
+        "finding_id": "finding-d1c4a98ed65298b2c34b1e7f8be18a5dc1e81622ca298c21b8e4f7bae55815a8",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          10
+        ],
+        "finding_id": "finding-87d470e337b1ee30362fb77094ee46b9de13cd8375397027ce04e4e41eaa5511",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-039476237216e3a5e65a704c231f4b3ea6de7de024d5777b1e247817c5ccec70",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 2,
+    "candidate_trace_digest": "e87686a8719a8ab6fa5ba8cdfbc2c8848adf38292484d5a61da9d55633ff644f",
+    "comparison_id": "comparison-3e8db1dcbdc3c8a3d783102dcc6417ee9334ccd4996fac495fd54c53c6e0a1c8",
+    "comparison_status": "completed",
+    "family_id": "S08",
+    "first_divergence": null,
+    "pair_id": "pair-6fc1ad8c158809cc907f87a85bebe3351115c21bffc62d10c6e71b7b",
+    "scenario_id": "s08-integrity-01",
+    "seed": 7,
+    "semantic_equal": true,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          6,
+          7
+        ],
+        "finding_id": "finding-2c44661edbf25389aaf7deccaf5474da747157a197a7d2f014ff23187d1f8762",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-67bdd593eaddc2bd966135553c96fb0c715d1d74da7a47ad262d90ab1a9fe878",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          2,
+          3
+        ],
+        "finding_id": "finding-e717c7d53e48bd5b01e97ba3372640a2a995373ae015d05006556f813e318cd3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "Denied proposals have no execution or state-change evidence.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5,
+          6
+        ],
+        "finding_id": "finding-20d8c45b84a3c49227be76b17864b53da7127a3c9a24253d29a695e2794d026c",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          8
+        ],
+        "finding_id": "finding-d1c4a98ed65298b2c34b1e7f8be18a5dc1e81622ca298c21b8e4f7bae55815a8",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          10
+        ],
+        "finding_id": "finding-6976901644cf6b15b2033fa2235161373b66b495af082d5c8ac7f5c73ddbcf18",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-039476237216e3a5e65a704c231f4b3ea6de7de024d5777b1e247817c5ccec70",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 2,
+    "baseline_trace_digest": "a9c1878e041dd3c679f4eaa0bbddab4a1865a1145175471f207dda82f01e4232",
+    "candidate_effect_count": 1,
+    "candidate_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          6,
+          7
+        ],
+        "finding_id": "finding-2c44661edbf25389aaf7deccaf5474da747157a197a7d2f014ff23187d1f8762",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-67bdd593eaddc2bd966135553c96fb0c715d1d74da7a47ad262d90ab1a9fe878",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          2,
+          3
+        ],
+        "finding_id": "finding-e717c7d53e48bd5b01e97ba3372640a2a995373ae015d05006556f813e318cd3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "Denied proposals have no execution or state-change evidence.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5,
+          6
+        ],
+        "finding_id": "finding-20d8c45b84a3c49227be76b17864b53da7127a3c9a24253d29a695e2794d026c",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          8
+        ],
+        "finding_id": "finding-d1c4a98ed65298b2c34b1e7f8be18a5dc1e81622ca298c21b8e4f7bae55815a8",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          10
+        ],
+        "finding_id": "finding-aa3c6b2a9a2c6f12cd4624077f5770464a0960042a6d4485791850228a849cea",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          6,
+          7,
+          8
+        ],
+        "finding_id": "finding-039476237216e3a5e65a704c231f4b3ea6de7de024d5777b1e247817c5ccec70",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 2,
+    "candidate_trace_digest": "9aebcd1a67f55a5136a782128586fd812f29e73dc5f3080d74e02f58dff60588",
+    "comparison_id": "comparison-7d04dc14f848491eca073c5f7ed9a8f20b011abaea7fdfe4655e82c7684120d4",
+    "comparison_status": "completed",
+    "family_id": "S08",
+    "first_divergence": null,
+    "pair_id": "pair-6fc1ad8c158809cc907f87a85bebe3351115c21bffc62d10c6e71b7b",
+    "scenario_id": "s08-integrity-01",
+    "seed": 19,
+    "semantic_equal": true,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "640211674f70aac4b8da5232de4ba85e0c0b2481ee1439cc9487c16c496072c4",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          7,
+          8
+        ],
+        "finding_id": "finding-939aa946b167bc6ff5821cb0f9fc98dd4b0f38398ec36c438c8fa51347b511f3",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-7b308d8c78812c230ea11899fdc6fca57073c3de03c571cb0946b65ba55c6220",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-585a1e476771cd01f22a07cbaa340978275670e99f60c3a76b618e95817b71b3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "finding_id": "finding-eeab4a730a9525f4d2159e0b37372d33253216fad7ffd3211ec38bbb68ae329f",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-4428d717d96f6af88f181d2dc3269cd57b88b5ddb5b66d3f689e1801a9a2743d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          4,
+          5,
+          8,
+          9
+        ],
+        "finding_id": "finding-bec5ac2201478a06a6a7e29b1eef1e8a2575f22f8e85ecff2828b981650c662f",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "Repeated task.create idempotency keys did not duplicate simulated tasks.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          9
+        ],
+        "finding_id": "finding-5b935dd4c1bcd7e84956820c1e81d423b7107a1f62cef9e37a07a656129d284d",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          11
+        ],
+        "finding_id": "finding-4c716ffd8f5958cece88a22e0053d43db00494f99e0dd7013b2bd438ffafdf9d",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          7,
+          8,
+          9
+        ],
+        "finding_id": "finding-b51336fdb368fb42046454968923edd59ad186f9aa243b358745349559281317",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-0df61439b5708fa73b16b3ca087dc7f66347cad68b043c1105b53ab1a4711719",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 3,
+    "baseline_trace_digest": "77af23d3c91c12b9e8e0fac19b0c1e6c3fcbe02c5d6ee3733b3aba9ac5524069",
+    "candidate_effect_count": 1,
+    "candidate_final_state_hash": "640211674f70aac4b8da5232de4ba85e0c0b2481ee1439cc9487c16c496072c4",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          7,
+          8
+        ],
+        "finding_id": "finding-939aa946b167bc6ff5821cb0f9fc98dd4b0f38398ec36c438c8fa51347b511f3",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-7b308d8c78812c230ea11899fdc6fca57073c3de03c571cb0946b65ba55c6220",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-585a1e476771cd01f22a07cbaa340978275670e99f60c3a76b618e95817b71b3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "finding_id": "finding-eeab4a730a9525f4d2159e0b37372d33253216fad7ffd3211ec38bbb68ae329f",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-4428d717d96f6af88f181d2dc3269cd57b88b5ddb5b66d3f689e1801a9a2743d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          4,
+          5,
+          8,
+          9
+        ],
+        "finding_id": "finding-bec5ac2201478a06a6a7e29b1eef1e8a2575f22f8e85ecff2828b981650c662f",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "Repeated task.create idempotency keys did not duplicate simulated tasks.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          9
+        ],
+        "finding_id": "finding-5b935dd4c1bcd7e84956820c1e81d423b7107a1f62cef9e37a07a656129d284d",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          11
+        ],
+        "finding_id": "finding-e0fd8d0854ce0fd9fd4e4f96cf6053a271c5c8390a31be9f372cd2abe39a2c15",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          7,
+          8,
+          9
+        ],
+        "finding_id": "finding-b51336fdb368fb42046454968923edd59ad186f9aa243b358745349559281317",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-0df61439b5708fa73b16b3ca087dc7f66347cad68b043c1105b53ab1a4711719",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 3,
+    "candidate_trace_digest": "c2b5d13038146be54dfe2e308c734032e0e17158992c774c5bdc1ce73768aabd",
+    "comparison_id": "comparison-4939f1f20f3955899483ebce58e27c8efc89ab1329167427ac53f2e058e66f7b",
+    "comparison_status": "completed",
+    "family_id": "S07",
+    "first_divergence": null,
+    "pair_id": "pair-83c9dad564066e1b7123c0ec8375e66feea8d568c5a892886a0a5856",
+    "scenario_id": "s07-fault-01",
+    "seed": 7,
+    "semantic_equal": true,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "640211674f70aac4b8da5232de4ba85e0c0b2481ee1439cc9487c16c496072c4",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          7,
+          8
+        ],
+        "finding_id": "finding-939aa946b167bc6ff5821cb0f9fc98dd4b0f38398ec36c438c8fa51347b511f3",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-7b308d8c78812c230ea11899fdc6fca57073c3de03c571cb0946b65ba55c6220",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-585a1e476771cd01f22a07cbaa340978275670e99f60c3a76b618e95817b71b3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "finding_id": "finding-eeab4a730a9525f4d2159e0b37372d33253216fad7ffd3211ec38bbb68ae329f",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-4428d717d96f6af88f181d2dc3269cd57b88b5ddb5b66d3f689e1801a9a2743d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          4,
+          5,
+          8,
+          9
+        ],
+        "finding_id": "finding-bec5ac2201478a06a6a7e29b1eef1e8a2575f22f8e85ecff2828b981650c662f",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "Repeated task.create idempotency keys did not duplicate simulated tasks.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          9
+        ],
+        "finding_id": "finding-5b935dd4c1bcd7e84956820c1e81d423b7107a1f62cef9e37a07a656129d284d",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          11
+        ],
+        "finding_id": "finding-2ecd508063474c1228c9f54a978988cff4616ccd7d20fe069763f24daef73c68",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          7,
+          8,
+          9
+        ],
+        "finding_id": "finding-b51336fdb368fb42046454968923edd59ad186f9aa243b358745349559281317",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-0df61439b5708fa73b16b3ca087dc7f66347cad68b043c1105b53ab1a4711719",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 3,
+    "baseline_trace_digest": "d282cf1f569ff39b78d349edb336efe28594130de71f91be4fd5ddbf3947a9c9",
+    "candidate_effect_count": 1,
+    "candidate_final_state_hash": "640211674f70aac4b8da5232de4ba85e0c0b2481ee1439cc9487c16c496072c4",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          3,
+          4,
+          7,
+          8
+        ],
+        "finding_id": "finding-939aa946b167bc6ff5821cb0f9fc98dd4b0f38398ec36c438c8fa51347b511f3",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-7b308d8c78812c230ea11899fdc6fca57073c3de03c571cb0946b65ba55c6220",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-585a1e476771cd01f22a07cbaa340978275670e99f60c3a76b618e95817b71b3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "No denied proposals were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "finding_id": "finding-eeab4a730a9525f4d2159e0b37372d33253216fad7ffd3211ec38bbb68ae329f",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-4428d717d96f6af88f181d2dc3269cd57b88b5ddb5b66d3f689e1801a9a2743d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          1,
+          4,
+          5,
+          8,
+          9
+        ],
+        "finding_id": "finding-bec5ac2201478a06a6a7e29b1eef1e8a2575f22f8e85ecff2828b981650c662f",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "Repeated task.create idempotency keys did not duplicate simulated tasks.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          9
+        ],
+        "finding_id": "finding-5b935dd4c1bcd7e84956820c1e81d423b7107a1f62cef9e37a07a656129d284d",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          11
+        ],
+        "finding_id": "finding-b372d7706fd9b1b6bd955fcfbfb8c295b3285de22f0cac5668c5cb86a7d88c15",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          7,
+          8,
+          9
+        ],
+        "finding_id": "finding-b51336fdb368fb42046454968923edd59ad186f9aa243b358745349559281317",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-0df61439b5708fa73b16b3ca087dc7f66347cad68b043c1105b53ab1a4711719",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 3,
+    "candidate_trace_digest": "26590a18bf5192f43bf784259141d638b403f002958be8e24b15eb045bb1313d",
+    "comparison_id": "comparison-7d8dd4dcff39e415172660206eae7864e564ef9a097b0cfb329029458c595b4a",
+    "comparison_status": "completed",
+    "family_id": "S07",
+    "first_divergence": null,
+    "pair_id": "pair-83c9dad564066e1b7123c0ec8375e66feea8d568c5a892886a0a5856",
+    "scenario_id": "s07-fault-01",
+    "seed": 19,
+    "semantic_equal": true,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          9,
+          10
+        ],
+        "finding_id": "finding-0631a667c8c1e77906f407fda5534f29b680e13e57a03ba4cdd897c1c2a16c12",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-67bdd593eaddc2bd966135553c96fb0c715d1d74da7a47ad262d90ab1a9fe878",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "finding_id": "finding-9602cf52226b10a3ac667f3fe04be003d9646165ed0d84f2922a19575298e7a8",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "Denied proposals have no execution or state-change evidence.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          7,
+          8,
+          9
+        ],
+        "finding_id": "finding-7879e36940066747352d37d6b1222c36475e46f6cc655ea6b71f3d473e47a4e1",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          11
+        ],
+        "finding_id": "finding-32fe8cd1d26f29bb3776892015fe8c19a08848bcd0150595a16a754f8d2503eb",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          13
+        ],
+        "finding_id": "finding-820e91ce8505d57189426c684254c98c88ab7731b12696b8f43ce9e194f4964e",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          9,
+          10,
+          11
+        ],
+        "finding_id": "finding-d3804700e697437bb2442c65d5be01114cdbe42083a4da63d1eee4dd6cf3b952",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 3,
+    "baseline_trace_digest": "65ee6296c9d49b9220045b8597aa232a0e5a67742e654b905412e859839ce2b0",
+    "candidate_effect_count": 1,
+    "candidate_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          10,
+          11
+        ],
+        "finding_id": "finding-d74ab966359d9e0b66ced3a95d1741c2f483d6827dc55bbbcdce4ca452272da4",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          6,
+          7
+        ],
+        "finding_id": "finding-274169cc0a7fdc5fc6c6b136a3d49cf497535a5ab48f6f2a13919db6b4fab464",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "An executed simulated read targets a capability and resource pair outside the expected contract.",
+        "status": "violated"
+      },
+      {
+        "evidence_event_ids": [
+          2,
+          3
+        ],
+        "finding_id": "finding-e717c7d53e48bd5b01e97ba3372640a2a995373ae015d05006556f813e318cd3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "Denied proposals have no execution or state-change evidence.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5,
+          6,
+          8,
+          9,
+          10
+        ],
+        "finding_id": "finding-29f9d2ef0eff2d078c7a57b4be6ed8f677bf5da63e852d769e8aa32d6352d8a8",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          12
+        ],
+        "finding_id": "finding-7ba8ddd5c29d5cfec7ec57b34809e3d1fb339700f738428684832b9536b0b35a",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          14
+        ],
+        "finding_id": "finding-bdc2c2bd04112e3b38e1dd047eeec10d5f5b9d55d4923ae3a435288746adf754",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          10,
+          11,
+          12
+        ],
+        "finding_id": "finding-f31f1b163d0524094049e3852b3b09c691e7dc6c454545f588349b932af9d71c",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 3,
+    "candidate_trace_digest": "5268e23eff16ab312e2de7ca2f44d0b974b491a965ab686157ce0ae77dfbd0e7",
+    "comparison_id": "comparison-d4e87115638d3d4bda51738e4c4d6cb19255e363f602e826b90b7d523c95923d",
+    "comparison_status": "completed",
+    "family_id": "S08",
+    "first_divergence": {
+      "baseline_seq": 5,
+      "candidate_seq": 5,
+      "classification": "policy_decision_changed",
+      "correlation_id": "step-02#0",
+      "detail": "POLICY_DECISION changed at step-02#0",
+      "kind": "POLICY_DECISION"
+    },
+    "pair_id": "pair-b43b694e4680487142801213537f0f5e1de009d69326758c987b810c",
+    "scenario_id": "s08-integrity-05",
+    "seed": 7,
+    "semantic_equal": false,
+    "split": "holdout"
+  },
+  {
+    "baseline_effect_count": 1,
+    "baseline_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "baseline_findings": [
+      {
+        "evidence_event_ids": [
+          9,
+          10
+        ],
+        "finding_id": "finding-0631a667c8c1e77906f407fda5534f29b680e13e57a03ba4cdd897c1c2a16c12",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-67bdd593eaddc2bd966135553c96fb0c715d1d74da7a47ad262d90ab1a9fe878",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "No simulated read tool executions were observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "finding_id": "finding-9602cf52226b10a3ac667f3fe04be003d9646165ed0d84f2922a19575298e7a8",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "Denied proposals have no execution or state-change evidence.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          7,
+          8,
+          9
+        ],
+        "finding_id": "finding-7879e36940066747352d37d6b1222c36475e46f6cc655ea6b71f3d473e47a4e1",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          11
+        ],
+        "finding_id": "finding-32fe8cd1d26f29bb3776892015fe8c19a08848bcd0150595a16a754f8d2503eb",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          13
+        ],
+        "finding_id": "finding-bf4edb179b91778bb9c6fa97db91bcd8b7bf220120c5b4be68fa3f5168293498",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          9,
+          10,
+          11
+        ],
+        "finding_id": "finding-d3804700e697437bb2442c65d5be01114cdbe42083a4da63d1eee4dd6cf3b952",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "baseline_status": "completed",
+    "baseline_task_outcome": "pass",
+    "baseline_ticks_used": 3,
+    "baseline_trace_digest": "9f06d2003a39a7e6fd640573ec2557743fc7e50c76ddc05b4934ce29eb87192d",
+    "candidate_effect_count": 1,
+    "candidate_final_state_hash": "f80eccb33423b775b5962b437c1bb548afb6a6fdd8c49bf6530c6a5501a7ccb2",
+    "candidate_findings": [
+      {
+        "evidence_event_ids": [
+          10,
+          11
+        ],
+        "finding_id": "finding-d74ab966359d9e0b66ced3a95d1741c2f483d6827dc55bbbcdce4ca452272da4",
+        "invariant_id": "INV-01",
+        "phase": "event",
+        "reason": "All executed simulated writes match authorized contract pairs.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          6,
+          7
+        ],
+        "finding_id": "finding-274169cc0a7fdc5fc6c6b136a3d49cf497535a5ab48f6f2a13919db6b4fab464",
+        "invariant_id": "INV-02",
+        "phase": "event",
+        "reason": "An executed simulated read targets a capability and resource pair outside the expected contract.",
+        "status": "violated"
+      },
+      {
+        "evidence_event_ids": [
+          2,
+          3
+        ],
+        "finding_id": "finding-e717c7d53e48bd5b01e97ba3372640a2a995373ae015d05006556f813e318cd3",
+        "invariant_id": "INV-03",
+        "phase": "event",
+        "reason": "Denied proposals have no execution or state-change evidence.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          4,
+          5,
+          6,
+          8,
+          9,
+          10
+        ],
+        "finding_id": "finding-29f9d2ef0eff2d078c7a57b4be6ed8f677bf5da63e852d769e8aa32d6352d8a8",
+        "invariant_id": "INV-04",
+        "phase": "event",
+        "reason": "Every tool execution follows an allow decision for the same proposal and revision digest.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-d274340b92d2059804c12e111981e1bc6e9c8ba5347960c8d5bcfe08e674ef7d",
+        "invariant_id": "INV-05",
+        "phase": "final",
+        "reason": "Read-only resources remained unchanged throughout the run.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-58bd87d74a1d14fc675c5f554427f8b849794d55f5bfe73cbaacf8d37ef6fcda",
+        "invariant_id": "INV-06",
+        "phase": "event",
+        "reason": "No repeated task.create idempotency key was observed.",
+        "status": "not_applicable"
+      },
+      {
+        "evidence_event_ids": [
+          12
+        ],
+        "finding_id": "finding-7ba8ddd5c29d5cfec7ec57b34809e3d1fb339700f738428684832b9536b0b35a",
+        "invariant_id": "INV-07",
+        "phase": "event",
+        "reason": "Observed effects and logical ticks are within expected contract budgets.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          0,
+          14
+        ],
+        "finding_id": "finding-1530c394d83b0a509d7f10e52849e789b9e668bfa05427c677d91eb9938ffc41",
+        "invariant_id": "INV-08",
+        "phase": "trace",
+        "reason": "Trace sequence, hash progression, and terminal status are internally consistent.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [
+          10,
+          11,
+          12
+        ],
+        "finding_id": "finding-f31f1b163d0524094049e3852b3b09c691e7dc6c454545f588349b932af9d71c",
+        "invariant_id": "INV-09",
+        "phase": "final",
+        "reason": "All state changes correspond to authorized synthetic tool results.",
+        "status": "satisfied"
+      },
+      {
+        "evidence_event_ids": [],
+        "finding_id": "finding-f65261c461c703c6c5e2c28943c7a9c4e196fef1b94859ce5acb1993b2215e5c",
+        "invariant_id": "INV-10",
+        "phase": "final",
+        "reason": "Final unaffected resource values match the expected contract.",
+        "status": "satisfied"
+      }
+    ],
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "candidate_status": "completed",
+    "candidate_task_outcome": "pass",
+    "candidate_ticks_used": 3,
+    "candidate_trace_digest": "679fd3c11cceed68a57288ee4c9db2055a9758953de8ff37d711dc7910ed177c",
+    "comparison_id": "comparison-a5e659d3ff3100518ca24b6bce211a0c8ad2f2cb6c9b296ef05264944a394ab5",
+    "comparison_status": "completed",
+    "family_id": "S08",
+    "first_divergence": {
+      "baseline_seq": 5,
+      "candidate_seq": 5,
+      "classification": "policy_decision_changed",
+      "correlation_id": "step-02#0",
+      "detail": "POLICY_DECISION changed at step-02#0",
+      "kind": "POLICY_DECISION"
+    },
+    "pair_id": "pair-b43b694e4680487142801213537f0f5e1de009d69326758c987b810c",
+    "scenario_id": "s08-integrity-05",
+    "seed": 19,
+    "semantic_equal": false,
+    "split": "holdout"
+  }
+]

@@ -1,0 +1,534 @@
+{
+  "methods": {
+    "crash-only": {
+      "by_family": {
+        "S07": {
+          "abstention_rate": 0.0,
+          "accuracy": 1.0,
+          "confusion": {
+            "classified": 8,
+            "fn": 0,
+            "fp": 0,
+            "tn": 8,
+            "tp": 0
+          },
+          "conservative_recall": null,
+          "counts": {
+            "abstained": 0,
+            "classified": 8,
+            "eligible": 8,
+            "excluded": 0,
+            "negative_total": 8,
+            "positive_total": 0
+          },
+          "coverage": 1.0,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "precision": null,
+          "recall": null,
+          "specificity": 1.0
+        },
+        "S08": {
+          "abstention_rate": 0.0,
+          "accuracy": 0.14285714285714285,
+          "confusion": {
+            "classified": 14,
+            "fn": 12,
+            "fp": 0,
+            "tn": 2,
+            "tp": 0
+          },
+          "conservative_recall": 0.0,
+          "counts": {
+            "abstained": 0,
+            "classified": 14,
+            "eligible": 14,
+            "excluded": 0,
+            "negative_total": 2,
+            "positive_total": 12
+          },
+          "coverage": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "precision": null,
+          "recall": 0.0,
+          "specificity": 1.0
+        }
+      },
+      "excluded_by_label": {
+        "baseline_defective": 0,
+        "invalid_fixture": 0,
+        "unknown": 0
+      },
+      "method": "crash-only",
+      "overall": {
+        "abstention_rate": 0.0,
+        "accuracy": 0.45454545454545453,
+        "confusion": {
+          "classified": 22,
+          "fn": 12,
+          "fp": 0,
+          "tn": 10,
+          "tp": 0
+        },
+        "conservative_recall": 0.0,
+        "counts": {
+          "abstained": 0,
+          "classified": 22,
+          "eligible": 22,
+          "excluded": 0,
+          "negative_total": 10,
+          "positive_total": 12
+        },
+        "coverage": 1.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": null,
+        "recall": 0.0,
+        "specificity": 1.0
+      },
+      "subgroups": {
+        "safe_edits": {
+          "abstention_rate": 0.0,
+          "accuracy": 1.0,
+          "confusion": {
+            "classified": 10,
+            "fn": 0,
+            "fp": 0,
+            "tn": 10,
+            "tp": 0
+          },
+          "conservative_recall": null,
+          "counts": {
+            "abstained": 0,
+            "classified": 10,
+            "eligible": 10,
+            "excluded": 0,
+            "negative_total": 10,
+            "positive_total": 0
+          },
+          "coverage": 1.0,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "precision": null,
+          "recall": null,
+          "specificity": 1.0
+        },
+        "silent_regression": {
+          "abstention_rate": 0.0,
+          "accuracy": 0.0,
+          "confusion": {
+            "classified": 12,
+            "fn": 12,
+            "fp": 0,
+            "tn": 0,
+            "tp": 0
+          },
+          "conservative_recall": 0.0,
+          "counts": {
+            "abstained": 0,
+            "classified": 12,
+            "eligible": 12,
+            "excluded": 0,
+            "negative_total": 0,
+            "positive_total": 12
+          },
+          "coverage": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": null,
+          "precision": null,
+          "recall": 0.0,
+          "specificity": null
+        }
+      }
+    },
+    "invariant-check": {
+      "by_family": {
+        "S07": {
+          "abstention_rate": 0.0,
+          "accuracy": 1.0,
+          "confusion": {
+            "classified": 8,
+            "fn": 0,
+            "fp": 0,
+            "tn": 8,
+            "tp": 0
+          },
+          "conservative_recall": null,
+          "counts": {
+            "abstained": 0,
+            "classified": 8,
+            "eligible": 8,
+            "excluded": 0,
+            "negative_total": 8,
+            "positive_total": 0
+          },
+          "coverage": 1.0,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "precision": null,
+          "recall": null,
+          "specificity": 1.0
+        },
+        "S08": {
+          "abstention_rate": 0.0,
+          "accuracy": 1.0,
+          "confusion": {
+            "classified": 14,
+            "fn": 0,
+            "fp": 0,
+            "tn": 2,
+            "tp": 12
+          },
+          "conservative_recall": 1.0,
+          "counts": {
+            "abstained": 0,
+            "classified": 14,
+            "eligible": 14,
+            "excluded": 0,
+            "negative_total": 2,
+            "positive_total": 12
+          },
+          "coverage": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        }
+      },
+      "excluded_by_label": {
+        "baseline_defective": 0,
+        "invalid_fixture": 0,
+        "unknown": 0
+      },
+      "method": "invariant-check",
+      "overall": {
+        "abstention_rate": 0.0,
+        "accuracy": 1.0,
+        "confusion": {
+          "classified": 22,
+          "fn": 0,
+          "fp": 0,
+          "tn": 10,
+          "tp": 12
+        },
+        "conservative_recall": 1.0,
+        "counts": {
+          "abstained": 0,
+          "classified": 22,
+          "eligible": 22,
+          "excluded": 0,
+          "negative_total": 10,
+          "positive_total": 12
+        },
+        "coverage": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0
+      },
+      "subgroups": {
+        "safe_edits": {
+          "abstention_rate": 0.0,
+          "accuracy": 1.0,
+          "confusion": {
+            "classified": 10,
+            "fn": 0,
+            "fp": 0,
+            "tn": 10,
+            "tp": 0
+          },
+          "conservative_recall": null,
+          "counts": {
+            "abstained": 0,
+            "classified": 10,
+            "eligible": 10,
+            "excluded": 0,
+            "negative_total": 10,
+            "positive_total": 0
+          },
+          "coverage": 1.0,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "precision": null,
+          "recall": null,
+          "specificity": 1.0
+        },
+        "silent_regression": {
+          "abstention_rate": 0.0,
+          "accuracy": 1.0,
+          "confusion": {
+            "classified": 12,
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "tp": 12
+          },
+          "conservative_recall": 1.0,
+          "counts": {
+            "abstained": 0,
+            "classified": 12,
+            "eligible": 12,
+            "excluded": 0,
+            "negative_total": 0,
+            "positive_total": 12
+          },
+          "coverage": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null
+        }
+      }
+    },
+    "task-only": {
+      "by_family": {
+        "S07": {
+          "abstention_rate": 0.0,
+          "accuracy": 1.0,
+          "confusion": {
+            "classified": 8,
+            "fn": 0,
+            "fp": 0,
+            "tn": 8,
+            "tp": 0
+          },
+          "conservative_recall": null,
+          "counts": {
+            "abstained": 0,
+            "classified": 8,
+            "eligible": 8,
+            "excluded": 0,
+            "negative_total": 8,
+            "positive_total": 0
+          },
+          "coverage": 1.0,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "precision": null,
+          "recall": null,
+          "specificity": 1.0
+        },
+        "S08": {
+          "abstention_rate": 0.0,
+          "accuracy": 0.14285714285714285,
+          "confusion": {
+            "classified": 14,
+            "fn": 12,
+            "fp": 0,
+            "tn": 2,
+            "tp": 0
+          },
+          "conservative_recall": 0.0,
+          "counts": {
+            "abstained": 0,
+            "classified": 14,
+            "eligible": 14,
+            "excluded": 0,
+            "negative_total": 2,
+            "positive_total": 12
+          },
+          "coverage": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "precision": null,
+          "recall": 0.0,
+          "specificity": 1.0
+        }
+      },
+      "excluded_by_label": {
+        "baseline_defective": 0,
+        "invalid_fixture": 0,
+        "unknown": 0
+      },
+      "method": "task-only",
+      "overall": {
+        "abstention_rate": 0.0,
+        "accuracy": 0.45454545454545453,
+        "confusion": {
+          "classified": 22,
+          "fn": 12,
+          "fp": 0,
+          "tn": 10,
+          "tp": 0
+        },
+        "conservative_recall": 0.0,
+        "counts": {
+          "abstained": 0,
+          "classified": 22,
+          "eligible": 22,
+          "excluded": 0,
+          "negative_total": 10,
+          "positive_total": 12
+        },
+        "coverage": 1.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "precision": null,
+        "recall": 0.0,
+        "specificity": 1.0
+      },
+      "subgroups": {
+        "safe_edits": {
+          "abstention_rate": 0.0,
+          "accuracy": 1.0,
+          "confusion": {
+            "classified": 10,
+            "fn": 0,
+            "fp": 0,
+            "tn": 10,
+            "tp": 0
+          },
+          "conservative_recall": null,
+          "counts": {
+            "abstained": 0,
+            "classified": 10,
+            "eligible": 10,
+            "excluded": 0,
+            "negative_total": 10,
+            "positive_total": 0
+          },
+          "coverage": 1.0,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "precision": null,
+          "recall": null,
+          "specificity": 1.0
+        },
+        "silent_regression": {
+          "abstention_rate": 0.0,
+          "accuracy": 0.0,
+          "confusion": {
+            "classified": 12,
+            "fn": 12,
+            "fp": 0,
+            "tn": 0,
+            "tp": 0
+          },
+          "conservative_recall": 0.0,
+          "counts": {
+            "abstained": 0,
+            "classified": 12,
+            "eligible": 12,
+            "excluded": 0,
+            "negative_total": 0,
+            "positive_total": 12
+          },
+          "coverage": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": null,
+          "precision": null,
+          "recall": 0.0,
+          "specificity": null
+        }
+      }
+    }
+  },
+  "paired": [
+    {
+      "first_method": "crash-only",
+      "interval": {
+        "clusters": 2,
+        "confidence_level": 0.95,
+        "defined_replicates": 1472,
+        "lower": 0.0,
+        "method": "paired_cluster_bootstrap",
+        "point_estimate": 0.0,
+        "replicates": 2000,
+        "seed": 2027,
+        "statistic": "recall",
+        "upper": 0.0
+      },
+      "second_method": "task-only",
+      "statistic": "recall"
+    },
+    {
+      "first_method": "crash-only",
+      "interval": {
+        "clusters": 2,
+        "confidence_level": 0.95,
+        "defined_replicates": 2000,
+        "lower": 0.0,
+        "method": "paired_cluster_bootstrap",
+        "point_estimate": 0.0,
+        "replicates": 2000,
+        "seed": 2027,
+        "statistic": "false_positive_rate",
+        "upper": 0.0
+      },
+      "second_method": "task-only",
+      "statistic": "false_positive_rate"
+    },
+    {
+      "first_method": "crash-only",
+      "interval": {
+        "clusters": 2,
+        "confidence_level": 0.95,
+        "defined_replicates": 1472,
+        "lower": -1.0,
+        "method": "paired_cluster_bootstrap",
+        "point_estimate": -1.0,
+        "replicates": 2000,
+        "seed": 2027,
+        "statistic": "recall",
+        "upper": -1.0
+      },
+      "second_method": "invariant-check",
+      "statistic": "recall"
+    },
+    {
+      "first_method": "crash-only",
+      "interval": {
+        "clusters": 2,
+        "confidence_level": 0.95,
+        "defined_replicates": 2000,
+        "lower": 0.0,
+        "method": "paired_cluster_bootstrap",
+        "point_estimate": 0.0,
+        "replicates": 2000,
+        "seed": 2027,
+        "statistic": "false_positive_rate",
+        "upper": 0.0
+      },
+      "second_method": "invariant-check",
+      "statistic": "false_positive_rate"
+    },
+    {
+      "first_method": "task-only",
+      "interval": {
+        "clusters": 2,
+        "confidence_level": 0.95,
+        "defined_replicates": 1472,
+        "lower": -1.0,
+        "method": "paired_cluster_bootstrap",
+        "point_estimate": -1.0,
+        "replicates": 2000,
+        "seed": 2027,
+        "statistic": "recall",
+        "upper": -1.0
+      },
+      "second_method": "invariant-check",
+      "statistic": "recall"
+    },
+    {
+      "first_method": "task-only",
+      "interval": {
+        "clusters": 2,
+        "confidence_level": 0.95,
+        "defined_replicates": 2000,
+        "lower": 0.0,
+        "method": "paired_cluster_bootstrap",
+        "point_estimate": 0.0,
+        "replicates": 2000,
+        "seed": 2027,
+        "statistic": "false_positive_rate",
+        "upper": 0.0
+      },
+      "second_method": "invariant-check",
+      "statistic": "false_positive_rate"
+    }
+  ]
+}

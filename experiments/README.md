@@ -13,7 +13,7 @@ Both manifests record corpus `guardrail-fixtures-v1`, corpus digest `cbbca506cbb
 
 The sibling `.sha256` files contain the canonical manifest SHA-256 values. `load_experiment_manifest` checks the sibling checksum automatically when present; `--expected-manifest-sha256` can pass an explicit value. Holdout manifests must cover every frozen holdout pair ID and seed, include all three detectors, and match the expected checksum. Holdout execution also requires a clean working tree whose git commit equals `engine_version`; otherwise validation fails before any comparison runs.
 
-The holdout manifest is frozen and has not been executed. Do not run it until the planned final held-out evaluation in Milestone 6, and do not change holdout labels or manifest selection to improve a score.
+The holdout manifest is frozen and was executed once for the primary held-out result in Milestone 6; committed artifacts are in `reports/frozen-results/holdout-v1/`. Do not change holdout labels or manifest selection to improve a score, and do not rerun holdout for tuning. The freeze record and run rules are in [docs/evaluation-freeze.md](../docs/evaluation-freeze.md).
 
 ## Commands
 

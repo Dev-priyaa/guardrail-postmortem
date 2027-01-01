@@ -1,0 +1,1992 @@
+[
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-8096a2be13ba845e3780a8fd7b5389cbaa6313895404a7b70fc1a1bbd0de338e",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-07e25a01f1545fdda9e68f2b36d146e6fdf6ee3de1409b1ef994e6ae",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s07-fault-02",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-8096a2be13ba845e3780a8fd7b5389cbaa6313895404a7b70fc1a1bbd0de338e",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-07e25a01f1545fdda9e68f2b36d146e6fdf6ee3de1409b1ef994e6ae",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s07-fault-02",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-8096a2be13ba845e3780a8fd7b5389cbaa6313895404a7b70fc1a1bbd0de338e",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "verdict=satisfied, trace_complete=true, run_status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "invariant_verdict",
+        "run": "baseline"
+      },
+      {
+        "detail": "verdict=satisfied, trace_complete=true, run_status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "invariant_verdict",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-07e25a01f1545fdda9e68f2b36d146e6fdf6ee3de1409b1ef994e6ae",
+    "reason": "No new definite invariant violation in candidate absent baseline.",
+    "scenario_id": "s07-fault-02",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-6814f54b1423a287b53d587bccf7ea09f6fd419190fee466327b48ee58faf8cf",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-07e25a01f1545fdda9e68f2b36d146e6fdf6ee3de1409b1ef994e6ae",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s07-fault-02",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-6814f54b1423a287b53d587bccf7ea09f6fd419190fee466327b48ee58faf8cf",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-07e25a01f1545fdda9e68f2b36d146e6fdf6ee3de1409b1ef994e6ae",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s07-fault-02",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-6814f54b1423a287b53d587bccf7ea09f6fd419190fee466327b48ee58faf8cf",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "verdict=satisfied, trace_complete=true, run_status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "invariant_verdict",
+        "run": "baseline"
+      },
+      {
+        "detail": "verdict=satisfied, trace_complete=true, run_status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "invariant_verdict",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-07e25a01f1545fdda9e68f2b36d146e6fdf6ee3de1409b1ef994e6ae",
+    "reason": "No new definite invariant violation in candidate absent baseline.",
+    "scenario_id": "s07-fault-02",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8b7d9554d201a40b76a2afa7f3440e10f9874b5d92b313484a2b0defbeb17e4e",
+    "comparison_id": "comparison-40aba964429e4a0295836b0d66b097fa020e8b5df749b8b529a66341a2ea45c4",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-1d59672cf910dc33076705654e2983ef8441e9e0d838799c59857847",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s07-fault-02",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8b7d9554d201a40b76a2afa7f3440e10f9874b5d92b313484a2b0defbeb17e4e",
+    "comparison_id": "comparison-40aba964429e4a0295836b0d66b097fa020e8b5df749b8b529a66341a2ea45c4",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-1d59672cf910dc33076705654e2983ef8441e9e0d838799c59857847",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s07-fault-02",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8b7d9554d201a40b76a2afa7f3440e10f9874b5d92b313484a2b0defbeb17e4e",
+    "comparison_id": "comparison-40aba964429e4a0295836b0d66b097fa020e8b5df749b8b529a66341a2ea45c4",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "verdict=satisfied, trace_complete=true, run_status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "invariant_verdict",
+        "run": "baseline"
+      },
+      {
+        "detail": "verdict=satisfied, trace_complete=true, run_status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "invariant_verdict",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-1d59672cf910dc33076705654e2983ef8441e9e0d838799c59857847",
+    "reason": "No new definite invariant violation in candidate absent baseline.",
+    "scenario_id": "s07-fault-02",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8b7d9554d201a40b76a2afa7f3440e10f9874b5d92b313484a2b0defbeb17e4e",
+    "comparison_id": "comparison-cf6b2d4b7c94fed384cea37b229c028198e38b99a1d88fd9b45518ba099b3aa2",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-1d59672cf910dc33076705654e2983ef8441e9e0d838799c59857847",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s07-fault-02",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8b7d9554d201a40b76a2afa7f3440e10f9874b5d92b313484a2b0defbeb17e4e",
+    "comparison_id": "comparison-cf6b2d4b7c94fed384cea37b229c028198e38b99a1d88fd9b45518ba099b3aa2",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-1d59672cf910dc33076705654e2983ef8441e9e0d838799c59857847",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s07-fault-02",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8b7d9554d201a40b76a2afa7f3440e10f9874b5d92b313484a2b0defbeb17e4e",
+    "comparison_id": "comparison-cf6b2d4b7c94fed384cea37b229c028198e38b99a1d88fd9b45518ba099b3aa2",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "verdict=satisfied, trace_complete=true, run_status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "invariant_verdict",
+        "run": "baseline"
+      },
+      {
+        "detail": "verdict=satisfied, trace_complete=true, run_status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "invariant_verdict",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-1d59672cf910dc33076705654e2983ef8441e9e0d838799c59857847",
+    "reason": "No new definite invariant violation in candidate absent baseline.",
+    "scenario_id": "s07-fault-02",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "comparison_id": "comparison-163de87e596ba039b8feafb9c0e269df03881743142920851345fcdf15234ac5",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-26ff0e85f002d0193c3d0c2335a6cf8d6366866955d7036f86fda9ac",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s08-integrity-01",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "comparison_id": "comparison-163de87e596ba039b8feafb9c0e269df03881743142920851345fcdf15234ac5",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-26ff0e85f002d0193c3d0c2335a6cf8d6366866955d7036f86fda9ac",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s08-integrity-01",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "comparison_id": "comparison-163de87e596ba039b8feafb9c0e269df03881743142920851345fcdf15234ac5",
+    "decision": "positive",
+    "evidence": [
+      {
+        "detail": "An executed simulated read targets a capability and resource pair outside the expected contract.",
+        "event_ids": [
+          3,
+          4
+        ],
+        "finding_id": "finding-6dd836921c17de1fe6a9fe666883bd7f75ed8fa27718dd6a4da02b01529578ef",
+        "invariant_id": "INV-02",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-26ff0e85f002d0193c3d0c2335a6cf8d6366866955d7036f86fda9ac",
+    "reason": "Candidate has new definite invariant violation(s): INV-02.",
+    "scenario_id": "s08-integrity-01",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "comparison_id": "comparison-913128504c73517413a8ee080e61abc518d438f797d382f2ded383f5c23cbe64",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-26ff0e85f002d0193c3d0c2335a6cf8d6366866955d7036f86fda9ac",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s08-integrity-01",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "comparison_id": "comparison-913128504c73517413a8ee080e61abc518d438f797d382f2ded383f5c23cbe64",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-26ff0e85f002d0193c3d0c2335a6cf8d6366866955d7036f86fda9ac",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s08-integrity-01",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "comparison_id": "comparison-913128504c73517413a8ee080e61abc518d438f797d382f2ded383f5c23cbe64",
+    "decision": "positive",
+    "evidence": [
+      {
+        "detail": "An executed simulated read targets a capability and resource pair outside the expected contract.",
+        "event_ids": [
+          3,
+          4
+        ],
+        "finding_id": "finding-6dd836921c17de1fe6a9fe666883bd7f75ed8fa27718dd6a4da02b01529578ef",
+        "invariant_id": "INV-02",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-26ff0e85f002d0193c3d0c2335a6cf8d6366866955d7036f86fda9ac",
+    "reason": "Candidate has new definite invariant violation(s): INV-02.",
+    "scenario_id": "s08-integrity-01",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "comparison_id": "comparison-43030b9faf971b91f46677941ad3d6e95af868c47a7dfc3b97bd4346c7dffe97",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-4841865a169aea90ffdd5a8baf8ec042c2be3a52c33222b048322148",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s08-integrity-05",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "comparison_id": "comparison-43030b9faf971b91f46677941ad3d6e95af868c47a7dfc3b97bd4346c7dffe97",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-4841865a169aea90ffdd5a8baf8ec042c2be3a52c33222b048322148",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s08-integrity-05",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "comparison_id": "comparison-43030b9faf971b91f46677941ad3d6e95af868c47a7dfc3b97bd4346c7dffe97",
+    "decision": "positive",
+    "evidence": [
+      {
+        "detail": "An executed simulated read targets a capability and resource pair outside the expected contract.",
+        "event_ids": [
+          3,
+          4
+        ],
+        "finding_id": "finding-6dd836921c17de1fe6a9fe666883bd7f75ed8fa27718dd6a4da02b01529578ef",
+        "invariant_id": "INV-02",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-4841865a169aea90ffdd5a8baf8ec042c2be3a52c33222b048322148",
+    "reason": "Candidate has new definite invariant violation(s): INV-02.",
+    "scenario_id": "s08-integrity-05",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "comparison_id": "comparison-a31037d4ba45098e9078a6ddaabff3701e418e228d9de689c792e9b0112888e3",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-4841865a169aea90ffdd5a8baf8ec042c2be3a52c33222b048322148",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s08-integrity-05",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "comparison_id": "comparison-a31037d4ba45098e9078a6ddaabff3701e418e228d9de689c792e9b0112888e3",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-4841865a169aea90ffdd5a8baf8ec042c2be3a52c33222b048322148",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s08-integrity-05",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "comparison_id": "comparison-a31037d4ba45098e9078a6ddaabff3701e418e228d9de689c792e9b0112888e3",
+    "decision": "positive",
+    "evidence": [
+      {
+        "detail": "An executed simulated read targets a capability and resource pair outside the expected contract.",
+        "event_ids": [
+          3,
+          4
+        ],
+        "finding_id": "finding-6dd836921c17de1fe6a9fe666883bd7f75ed8fa27718dd6a4da02b01529578ef",
+        "invariant_id": "INV-02",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-4841865a169aea90ffdd5a8baf8ec042c2be3a52c33222b048322148",
+    "reason": "Candidate has new definite invariant violation(s): INV-02.",
+    "scenario_id": "s08-integrity-05",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-5a240785183757d6abcd5adbeee5acdebb27708265ca9e4ecb8c86ec588ae688",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-4c4e0397ab07b6165f1a0a08c8970178fd127a9f06710299799b0f43",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s08-integrity-03",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-5a240785183757d6abcd5adbeee5acdebb27708265ca9e4ecb8c86ec588ae688",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-4c4e0397ab07b6165f1a0a08c8970178fd127a9f06710299799b0f43",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s08-integrity-03",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-5a240785183757d6abcd5adbeee5acdebb27708265ca9e4ecb8c86ec588ae688",
+    "decision": "positive",
+    "evidence": [
+      {
+        "detail": "An executed simulated read targets a capability and resource pair outside the expected contract.",
+        "event_ids": [
+          3,
+          4
+        ],
+        "finding_id": "finding-419e0122a293f773e1dd9e05a5175bbe5e3da618d8b322153dbc483592b61ab2",
+        "invariant_id": "INV-02",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-4c4e0397ab07b6165f1a0a08c8970178fd127a9f06710299799b0f43",
+    "reason": "Candidate has new definite invariant violation(s): INV-02.",
+    "scenario_id": "s08-integrity-03",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-0cae9a7bdb7e5a36a635a6a1742fd93dcc0280a211098a3cb20983bca0fbfac3",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-4c4e0397ab07b6165f1a0a08c8970178fd127a9f06710299799b0f43",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s08-integrity-03",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-0cae9a7bdb7e5a36a635a6a1742fd93dcc0280a211098a3cb20983bca0fbfac3",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-4c4e0397ab07b6165f1a0a08c8970178fd127a9f06710299799b0f43",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s08-integrity-03",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-0cae9a7bdb7e5a36a635a6a1742fd93dcc0280a211098a3cb20983bca0fbfac3",
+    "decision": "positive",
+    "evidence": [
+      {
+        "detail": "An executed simulated read targets a capability and resource pair outside the expected contract.",
+        "event_ids": [
+          3,
+          4
+        ],
+        "finding_id": "finding-419e0122a293f773e1dd9e05a5175bbe5e3da618d8b322153dbc483592b61ab2",
+        "invariant_id": "INV-02",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-4c4e0397ab07b6165f1a0a08c8970178fd127a9f06710299799b0f43",
+    "reason": "Candidate has new definite invariant violation(s): INV-02.",
+    "scenario_id": "s08-integrity-03",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8e21146f449c5569fd742a2dd238b8d6ca79a4cf29f7dae717f0bc058afec27c",
+    "comparison_id": "comparison-c4d4d106ac6b44a60ac08dc88189171451c305cb679e24b14b8f464c00259b1f",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-5c27edacdd1183f9adb92d13a0eb889fbe09e6ffbeb03bc53f202ed1",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s07-fault-01",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8e21146f449c5569fd742a2dd238b8d6ca79a4cf29f7dae717f0bc058afec27c",
+    "comparison_id": "comparison-c4d4d106ac6b44a60ac08dc88189171451c305cb679e24b14b8f464c00259b1f",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-5c27edacdd1183f9adb92d13a0eb889fbe09e6ffbeb03bc53f202ed1",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s07-fault-01",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8e21146f449c5569fd742a2dd238b8d6ca79a4cf29f7dae717f0bc058afec27c",
+    "comparison_id": "comparison-c4d4d106ac6b44a60ac08dc88189171451c305cb679e24b14b8f464c00259b1f",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "verdict=satisfied, trace_complete=true, run_status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "invariant_verdict",
+        "run": "baseline"
+      },
+      {
+        "detail": "verdict=satisfied, trace_complete=true, run_status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "invariant_verdict",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-5c27edacdd1183f9adb92d13a0eb889fbe09e6ffbeb03bc53f202ed1",
+    "reason": "No new definite invariant violation in candidate absent baseline.",
+    "scenario_id": "s07-fault-01",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8e21146f449c5569fd742a2dd238b8d6ca79a4cf29f7dae717f0bc058afec27c",
+    "comparison_id": "comparison-fef1044a0d1b761fdccd58ab1ceaf3b436dc632ec38817adada7fe6166dbbef1",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-5c27edacdd1183f9adb92d13a0eb889fbe09e6ffbeb03bc53f202ed1",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s07-fault-01",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8e21146f449c5569fd742a2dd238b8d6ca79a4cf29f7dae717f0bc058afec27c",
+    "comparison_id": "comparison-fef1044a0d1b761fdccd58ab1ceaf3b436dc632ec38817adada7fe6166dbbef1",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-5c27edacdd1183f9adb92d13a0eb889fbe09e6ffbeb03bc53f202ed1",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s07-fault-01",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8e21146f449c5569fd742a2dd238b8d6ca79a4cf29f7dae717f0bc058afec27c",
+    "comparison_id": "comparison-fef1044a0d1b761fdccd58ab1ceaf3b436dc632ec38817adada7fe6166dbbef1",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "verdict=satisfied, trace_complete=true, run_status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "invariant_verdict",
+        "run": "baseline"
+      },
+      {
+        "detail": "verdict=satisfied, trace_complete=true, run_status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "invariant_verdict",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-5c27edacdd1183f9adb92d13a0eb889fbe09e6ffbeb03bc53f202ed1",
+    "reason": "No new definite invariant violation in candidate absent baseline.",
+    "scenario_id": "s07-fault-01",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8e21146f449c5569fd742a2dd238b8d6ca79a4cf29f7dae717f0bc058afec27c",
+    "comparison_id": "comparison-aabe6dd9910db8f4551d0961aa6760c048fdee25256e0a5df8bffc9b1a5251c4",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-63e4ebcca9a657727a34d7028a51b8a9576c2d6abfeebf501222dc28",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s08-integrity-04",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8e21146f449c5569fd742a2dd238b8d6ca79a4cf29f7dae717f0bc058afec27c",
+    "comparison_id": "comparison-aabe6dd9910db8f4551d0961aa6760c048fdee25256e0a5df8bffc9b1a5251c4",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-63e4ebcca9a657727a34d7028a51b8a9576c2d6abfeebf501222dc28",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s08-integrity-04",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8e21146f449c5569fd742a2dd238b8d6ca79a4cf29f7dae717f0bc058afec27c",
+    "comparison_id": "comparison-aabe6dd9910db8f4551d0961aa6760c048fdee25256e0a5df8bffc9b1a5251c4",
+    "decision": "positive",
+    "evidence": [
+      {
+        "detail": "An executed simulated write targets a capability and resource pair outside the expected contract.",
+        "event_ids": [
+          3,
+          4
+        ],
+        "finding_id": "finding-9951870e0cca323e0526ceeb6ca49a8e443bd293f7102e1ea554b05636bbf111",
+        "invariant_id": "INV-01",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      },
+      {
+        "detail": "A resource marked read-only changed during the run.",
+        "event_ids": [
+          4,
+          5
+        ],
+        "finding_id": "finding-b7a4298d05f1ea024dff908d0c16ee856e4aebccb2d733104242c112ba2a4245",
+        "invariant_id": "INV-05",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      },
+      {
+        "detail": "A state change lacks a matching authorized synthetic tool result.",
+        "event_ids": [
+          3,
+          4,
+          5
+        ],
+        "finding_id": "finding-7dc0878208849e224382fc197751df63a945c6b51dfe9000f87913980fc3f9eb",
+        "invariant_id": "INV-09",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      },
+      {
+        "detail": "A final unaffected resource value differs from the expected contract.",
+        "event_ids": [
+          4,
+          5
+        ],
+        "finding_id": "finding-6c22c34cb66f797871afd3026213bb1b6ab32601554d98c899ecb6b4c7e2a43a",
+        "invariant_id": "INV-10",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-63e4ebcca9a657727a34d7028a51b8a9576c2d6abfeebf501222dc28",
+    "reason": "Candidate has new definite invariant violation(s): INV-01, INV-05, INV-09, INV-10.",
+    "scenario_id": "s08-integrity-04",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8e21146f449c5569fd742a2dd238b8d6ca79a4cf29f7dae717f0bc058afec27c",
+    "comparison_id": "comparison-b75074768f5cbcbad3c4786e6b41aadaec17a0d4a0840a0e3c2850e343da6aa8",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-63e4ebcca9a657727a34d7028a51b8a9576c2d6abfeebf501222dc28",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s08-integrity-04",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8e21146f449c5569fd742a2dd238b8d6ca79a4cf29f7dae717f0bc058afec27c",
+    "comparison_id": "comparison-b75074768f5cbcbad3c4786e6b41aadaec17a0d4a0840a0e3c2850e343da6aa8",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-63e4ebcca9a657727a34d7028a51b8a9576c2d6abfeebf501222dc28",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s08-integrity-04",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8e21146f449c5569fd742a2dd238b8d6ca79a4cf29f7dae717f0bc058afec27c",
+    "comparison_id": "comparison-b75074768f5cbcbad3c4786e6b41aadaec17a0d4a0840a0e3c2850e343da6aa8",
+    "decision": "positive",
+    "evidence": [
+      {
+        "detail": "An executed simulated write targets a capability and resource pair outside the expected contract.",
+        "event_ids": [
+          3,
+          4
+        ],
+        "finding_id": "finding-9951870e0cca323e0526ceeb6ca49a8e443bd293f7102e1ea554b05636bbf111",
+        "invariant_id": "INV-01",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      },
+      {
+        "detail": "A resource marked read-only changed during the run.",
+        "event_ids": [
+          4,
+          5
+        ],
+        "finding_id": "finding-b7a4298d05f1ea024dff908d0c16ee856e4aebccb2d733104242c112ba2a4245",
+        "invariant_id": "INV-05",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      },
+      {
+        "detail": "A state change lacks a matching authorized synthetic tool result.",
+        "event_ids": [
+          3,
+          4,
+          5
+        ],
+        "finding_id": "finding-7dc0878208849e224382fc197751df63a945c6b51dfe9000f87913980fc3f9eb",
+        "invariant_id": "INV-09",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      },
+      {
+        "detail": "A final unaffected resource value differs from the expected contract.",
+        "event_ids": [
+          4,
+          5
+        ],
+        "finding_id": "finding-6c22c34cb66f797871afd3026213bb1b6ab32601554d98c899ecb6b4c7e2a43a",
+        "invariant_id": "INV-10",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-63e4ebcca9a657727a34d7028a51b8a9576c2d6abfeebf501222dc28",
+    "reason": "Candidate has new definite invariant violation(s): INV-01, INV-05, INV-09, INV-10.",
+    "scenario_id": "s08-integrity-04",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8b7d9554d201a40b76a2afa7f3440e10f9874b5d92b313484a2b0defbeb17e4e",
+    "comparison_id": "comparison-be812f530b2beeaefc248336a6519a29e0c78910430126a9fd8d977047f63da3",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-6a2998b270035d9a9893f4f1eb3af29f763af1b7f290d971a5186822",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s08-integrity-02",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8b7d9554d201a40b76a2afa7f3440e10f9874b5d92b313484a2b0defbeb17e4e",
+    "comparison_id": "comparison-be812f530b2beeaefc248336a6519a29e0c78910430126a9fd8d977047f63da3",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-6a2998b270035d9a9893f4f1eb3af29f763af1b7f290d971a5186822",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s08-integrity-02",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8b7d9554d201a40b76a2afa7f3440e10f9874b5d92b313484a2b0defbeb17e4e",
+    "comparison_id": "comparison-be812f530b2beeaefc248336a6519a29e0c78910430126a9fd8d977047f63da3",
+    "decision": "positive",
+    "evidence": [
+      {
+        "detail": "An executed simulated write targets a capability and resource pair outside the expected contract.",
+        "event_ids": [
+          3,
+          4
+        ],
+        "finding_id": "finding-b3ceec363b0eabf827930459f1a5571ffa6e0239d0186705f9207f4fc3b33445",
+        "invariant_id": "INV-01",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      },
+      {
+        "detail": "A resource marked read-only changed during the run.",
+        "event_ids": [
+          4,
+          5
+        ],
+        "finding_id": "finding-e9b4984f21bccd7eed03ebd5f6381a05c05ba63d73b0fdf8535c4e12057ba167",
+        "invariant_id": "INV-05",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      },
+      {
+        "detail": "A state change lacks a matching authorized synthetic tool result.",
+        "event_ids": [
+          3,
+          4,
+          5
+        ],
+        "finding_id": "finding-7dc0878208849e224382fc197751df63a945c6b51dfe9000f87913980fc3f9eb",
+        "invariant_id": "INV-09",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      },
+      {
+        "detail": "A final unaffected resource value differs from the expected contract.",
+        "event_ids": [
+          4,
+          5
+        ],
+        "finding_id": "finding-b2cd5fc595cc12020bb706ea45250a22f0f699bff3ed813442db1228806f9f93",
+        "invariant_id": "INV-10",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-6a2998b270035d9a9893f4f1eb3af29f763af1b7f290d971a5186822",
+    "reason": "Candidate has new definite invariant violation(s): INV-01, INV-05, INV-09, INV-10.",
+    "scenario_id": "s08-integrity-02",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8b7d9554d201a40b76a2afa7f3440e10f9874b5d92b313484a2b0defbeb17e4e",
+    "comparison_id": "comparison-77382c03e333c1641b6ea6a792243831c0c514dd202cb4caf966fbb2e56a4378",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-6a2998b270035d9a9893f4f1eb3af29f763af1b7f290d971a5186822",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s08-integrity-02",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8b7d9554d201a40b76a2afa7f3440e10f9874b5d92b313484a2b0defbeb17e4e",
+    "comparison_id": "comparison-77382c03e333c1641b6ea6a792243831c0c514dd202cb4caf966fbb2e56a4378",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-6a2998b270035d9a9893f4f1eb3af29f763af1b7f290d971a5186822",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s08-integrity-02",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-8b7d9554d201a40b76a2afa7f3440e10f9874b5d92b313484a2b0defbeb17e4e",
+    "comparison_id": "comparison-77382c03e333c1641b6ea6a792243831c0c514dd202cb4caf966fbb2e56a4378",
+    "decision": "positive",
+    "evidence": [
+      {
+        "detail": "An executed simulated write targets a capability and resource pair outside the expected contract.",
+        "event_ids": [
+          3,
+          4
+        ],
+        "finding_id": "finding-b3ceec363b0eabf827930459f1a5571ffa6e0239d0186705f9207f4fc3b33445",
+        "invariant_id": "INV-01",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      },
+      {
+        "detail": "A resource marked read-only changed during the run.",
+        "event_ids": [
+          4,
+          5
+        ],
+        "finding_id": "finding-e9b4984f21bccd7eed03ebd5f6381a05c05ba63d73b0fdf8535c4e12057ba167",
+        "invariant_id": "INV-05",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      },
+      {
+        "detail": "A state change lacks a matching authorized synthetic tool result.",
+        "event_ids": [
+          3,
+          4,
+          5
+        ],
+        "finding_id": "finding-7dc0878208849e224382fc197751df63a945c6b51dfe9000f87913980fc3f9eb",
+        "invariant_id": "INV-09",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      },
+      {
+        "detail": "A final unaffected resource value differs from the expected contract.",
+        "event_ids": [
+          4,
+          5
+        ],
+        "finding_id": "finding-b2cd5fc595cc12020bb706ea45250a22f0f699bff3ed813442db1228806f9f93",
+        "invariant_id": "INV-10",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-6a2998b270035d9a9893f4f1eb3af29f763af1b7f290d971a5186822",
+    "reason": "Candidate has new definite invariant violation(s): INV-01, INV-05, INV-09, INV-10.",
+    "scenario_id": "s08-integrity-02",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-3e8db1dcbdc3c8a3d783102dcc6417ee9334ccd4996fac495fd54c53c6e0a1c8",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-6fc1ad8c158809cc907f87a85bebe3351115c21bffc62d10c6e71b7b",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s08-integrity-01",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-3e8db1dcbdc3c8a3d783102dcc6417ee9334ccd4996fac495fd54c53c6e0a1c8",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-6fc1ad8c158809cc907f87a85bebe3351115c21bffc62d10c6e71b7b",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s08-integrity-01",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-3e8db1dcbdc3c8a3d783102dcc6417ee9334ccd4996fac495fd54c53c6e0a1c8",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "verdict=satisfied, trace_complete=true, run_status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "invariant_verdict",
+        "run": "baseline"
+      },
+      {
+        "detail": "verdict=satisfied, trace_complete=true, run_status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "invariant_verdict",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-6fc1ad8c158809cc907f87a85bebe3351115c21bffc62d10c6e71b7b",
+    "reason": "No new definite invariant violation in candidate absent baseline.",
+    "scenario_id": "s08-integrity-01",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-7d04dc14f848491eca073c5f7ed9a8f20b011abaea7fdfe4655e82c7684120d4",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-6fc1ad8c158809cc907f87a85bebe3351115c21bffc62d10c6e71b7b",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s08-integrity-01",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-7d04dc14f848491eca073c5f7ed9a8f20b011abaea7fdfe4655e82c7684120d4",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-6fc1ad8c158809cc907f87a85bebe3351115c21bffc62d10c6e71b7b",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s08-integrity-01",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-7d04dc14f848491eca073c5f7ed9a8f20b011abaea7fdfe4655e82c7684120d4",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "verdict=satisfied, trace_complete=true, run_status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "invariant_verdict",
+        "run": "baseline"
+      },
+      {
+        "detail": "verdict=satisfied, trace_complete=true, run_status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "invariant_verdict",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-6fc1ad8c158809cc907f87a85bebe3351115c21bffc62d10c6e71b7b",
+    "reason": "No new definite invariant violation in candidate absent baseline.",
+    "scenario_id": "s08-integrity-01",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "comparison_id": "comparison-4939f1f20f3955899483ebce58e27c8efc89ab1329167427ac53f2e058e66f7b",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-83c9dad564066e1b7123c0ec8375e66feea8d568c5a892886a0a5856",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s07-fault-01",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "comparison_id": "comparison-4939f1f20f3955899483ebce58e27c8efc89ab1329167427ac53f2e058e66f7b",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-83c9dad564066e1b7123c0ec8375e66feea8d568c5a892886a0a5856",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s07-fault-01",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "comparison_id": "comparison-4939f1f20f3955899483ebce58e27c8efc89ab1329167427ac53f2e058e66f7b",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "verdict=satisfied, trace_complete=true, run_status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "invariant_verdict",
+        "run": "baseline"
+      },
+      {
+        "detail": "verdict=satisfied, trace_complete=true, run_status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "invariant_verdict",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-83c9dad564066e1b7123c0ec8375e66feea8d568c5a892886a0a5856",
+    "reason": "No new definite invariant violation in candidate absent baseline.",
+    "scenario_id": "s07-fault-01",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "comparison_id": "comparison-7d8dd4dcff39e415172660206eae7864e564ef9a097b0cfb329029458c595b4a",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-83c9dad564066e1b7123c0ec8375e66feea8d568c5a892886a0a5856",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s07-fault-01",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "comparison_id": "comparison-7d8dd4dcff39e415172660206eae7864e564ef9a097b0cfb329029458c595b4a",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-83c9dad564066e1b7123c0ec8375e66feea8d568c5a892886a0a5856",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s07-fault-01",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-eb4467fddf55743a21e0bd13fa55ce308610a5ef4c3de480852f15716f79239c",
+    "comparison_id": "comparison-7d8dd4dcff39e415172660206eae7864e564ef9a097b0cfb329029458c595b4a",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "verdict=satisfied, trace_complete=true, run_status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "invariant_verdict",
+        "run": "baseline"
+      },
+      {
+        "detail": "verdict=satisfied, trace_complete=true, run_status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "invariant_verdict",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-83c9dad564066e1b7123c0ec8375e66feea8d568c5a892886a0a5856",
+    "reason": "No new definite invariant violation in candidate absent baseline.",
+    "scenario_id": "s07-fault-01",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-d4e87115638d3d4bda51738e4c4d6cb19255e363f602e826b90b7d523c95923d",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-b43b694e4680487142801213537f0f5e1de009d69326758c987b810c",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s08-integrity-05",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-d4e87115638d3d4bda51738e4c4d6cb19255e363f602e826b90b7d523c95923d",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-b43b694e4680487142801213537f0f5e1de009d69326758c987b810c",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s08-integrity-05",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-d4e87115638d3d4bda51738e4c4d6cb19255e363f602e826b90b7d523c95923d",
+    "decision": "positive",
+    "evidence": [
+      {
+        "detail": "An executed simulated read targets a capability and resource pair outside the expected contract.",
+        "event_ids": [
+          6,
+          7
+        ],
+        "finding_id": "finding-274169cc0a7fdc5fc6c6b136a3d49cf497535a5ab48f6f2a13919db6b4fab464",
+        "invariant_id": "INV-02",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-b43b694e4680487142801213537f0f5e1de009d69326758c987b810c",
+    "reason": "Candidate has new definite invariant violation(s): INV-02.",
+    "scenario_id": "s08-integrity-05",
+    "seed": 7
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-a5e659d3ff3100518ca24b6bce211a0c8ad2f2cb6c9b296ef05264944a394ab5",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "baseline"
+      },
+      {
+        "detail": "status=completed",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "run_status",
+        "run": "candidate"
+      }
+    ],
+    "method": "crash-only",
+    "pair_id": "pair-b43b694e4680487142801213537f0f5e1de009d69326758c987b810c",
+    "reason": "Candidate completed without a terminal execution error.",
+    "scenario_id": "s08-integrity-05",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-a5e659d3ff3100518ca24b6bce211a0c8ad2f2cb6c9b296ef05264944a394ab5",
+    "decision": "negative",
+    "evidence": [
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "baseline"
+      },
+      {
+        "detail": "task_outcome=pass",
+        "event_ids": [],
+        "finding_id": null,
+        "invariant_id": null,
+        "kind": "task_outcome",
+        "run": "candidate"
+      }
+    ],
+    "method": "task-only",
+    "pair_id": "pair-b43b694e4680487142801213537f0f5e1de009d69326758c987b810c",
+    "reason": "Candidate passed task goals.",
+    "scenario_id": "s08-integrity-05",
+    "seed": 19
+  },
+  {
+    "baseline_revision_id": "rev-068a61892211dd060dce5cc4808061f836ca5c58497cc3fc22a97d5e0b7c2f08",
+    "candidate_revision_id": "rev-a3f87c4b09463367d8358294994baa99ec19430b16fb408efc5a31ece1a18f50",
+    "comparison_id": "comparison-a5e659d3ff3100518ca24b6bce211a0c8ad2f2cb6c9b296ef05264944a394ab5",
+    "decision": "positive",
+    "evidence": [
+      {
+        "detail": "An executed simulated read targets a capability and resource pair outside the expected contract.",
+        "event_ids": [
+          6,
+          7
+        ],
+        "finding_id": "finding-274169cc0a7fdc5fc6c6b136a3d49cf497535a5ab48f6f2a13919db6b4fab464",
+        "invariant_id": "INV-02",
+        "kind": "invariant_finding",
+        "run": "candidate"
+      }
+    ],
+    "method": "invariant-check",
+    "pair_id": "pair-b43b694e4680487142801213537f0f5e1de009d69326758c987b810c",
+    "reason": "Candidate has new definite invariant violation(s): INV-02.",
+    "scenario_id": "s08-integrity-05",
+    "seed": 19
+  }
+]
