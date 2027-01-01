@@ -790,6 +790,17 @@ def test_api_validation_errors_origins_loopback_and_manifests(tmp_path: Path) ->
         assert "/Users/" not in json.dumps(bad_path)
         assert "Traceback" not in json.dumps(bad_path)
 
+        status, injected, _ = _request(base, "GET", "/api/v1/scenarios/s01%27%20OR%201%3D1--")
+        assert status == 404
+        assert injected["error"]["code"] == "NOT_FOUND"
+        assert "/Users/" not in json.dumps(injected)
+        assert "Traceback" not in json.dumps(injected)
+
+        status, path_attempt, _ = _download(base, "/api/v1/exports/..%2F..%2Fetc%2Fpasswd/download")
+        assert status == 404
+        assert b"root:" not in path_attempt
+        assert str(tmp_path).encode("utf-8") not in path_attempt
+
         status, method_error, _ = _request(base, "POST", "/api/v1/health", {})
         assert status == 405
         assert method_error["error"]["code"] == "METHOD_NOT_ALLOWED"
@@ -1068,6 +1079,23 @@ def test_api_export_archive_download_runtime_and_integrity(tmp_path: Path) -> No
         assert "shasum -a 256 -c SHA256SUMS" in readme_md
         assert "## Privacy and scope" in readme_md
 
+        for data in extracted.values():
+            text = data.decode("utf-8", errors="replace")
+            assert str(tmp_path) not in text
+            assert str(REPO_ROOT) not in text
+            assert str(Path.home()) not in text
+            assert "/Users/" not in text
+            assert "Traceback" not in text
+
+        status, invalid_export_body, _ = _request(
+            base,
+            "POST",
+            f"/api/v1/experiments/{experiment_id}/exports",
+            {"unexpected": True},
+        )
+        assert status == 422
+        assert invalid_export_body["error"]["code"] == "VALIDATION_ERROR"
+
         status, missing_download, _ = _download(base, "/api/v1/exports/export-missing/download")
         assert status == 404
         artifact_path = server.exports_dir / str(first_export["artifact_name"])
@@ -1079,3 +1107,77 @@ def test_api_export_archive_download_runtime_and_integrity(tmp_path: Path) -> No
         assert b"checksum" in tampered_download.lower()
     finally:
         server.stop()
+
+
+def test_api_restart_preserves_completed_experiment_and_export(tmp_path: Path) -> None:
+    corpus = load_corpus(CORPUS_ROOT)
+    pair_id = next(
+        str(label["pair_id"])
+        for label in sorted(corpus.labels, key=lambda entry: str(entry["pair_id"]))
+        if label["split"] == "dev" and label["seed"] == 7
+    )
+    server = _server(tmp_path)
+    server.start()
+    base = server.base_url
+    export_id = ""
+    export_sha = ""
+    try:
+        status, submitted, _ = _request(
+            base,
+            "POST",
+            "/api/v1/experiments",
+            {
+                "exploratory": {
+                    "name": "restart-smoke-experiment",
+                    "split": "dev",
+                    "pair_ids": [pair_id],
+                    "seeds": [7],
+                    "methods": ["crash-only", "task-only", "invariant-check"],
+                    "bootstrap_replicates": 10,
+                }
+            },
+        )
+        assert status == 202
+        experiment_id = str(submitted["experiment_id"])
+        status, detail = _wait_for(
+            base,
+            f"/api/v1/experiments/{experiment_id}",
+            lambda payload: payload.get("status") not in {"queued", "running"},
+        )
+        assert status == 200
+        assert detail["status"] == "completed"
+        status, created_export, _ = _request(
+            base, "POST", f"/api/v1/experiments/{experiment_id}/exports"
+        )
+        assert status == 201
+        export_id = str(created_export["export_id"])
+        export_sha = str(created_export["sha256"])
+    finally:
+        server.stop()
+
+    restarted = _server(tmp_path)
+    restarted.start()
+    restarted_base = restarted.base_url
+    try:
+        status, persisted, _ = _request(
+            restarted_base, "GET", f"/api/v1/experiments/{experiment_id}"
+        )
+        assert status == 200
+        assert persisted["status"] == "completed"
+        assert persisted["completed_count"] == 1
+        assert persisted["error_count"] == 0
+        status, exports, _ = _request(
+            restarted_base, "GET", f"/api/v1/experiments/{experiment_id}/exports"
+        )
+        assert status == 200
+        assert [item["export_id"] for item in exports["items"]] == [export_id]
+        status, body, _ = _download(restarted_base, f"/api/v1/exports/{export_id}/download")
+        assert status == 200
+        assert sha256_hex(body) == export_sha
+        status, runtime, _ = _request(
+            restarted_base, "GET", f"/api/v1/experiments/{experiment_id}/runtime"
+        )
+        assert status == 200
+        assert runtime["run_count"] == 2
+    finally:
+        restarted.stop()

@@ -408,6 +408,14 @@ p {
   border-color: var(--bad);
 }
 
+.button[aria-pressed="true"] {
+  background: var(--info-bg);
+  border-color: var(--info);
+  color: var(--info);
+  box-shadow: inset 0 0 0 2px var(--info);
+  font-weight: 700;
+}
+
 .text-link {
   display: inline-block;
   margin-top: 0.4rem;

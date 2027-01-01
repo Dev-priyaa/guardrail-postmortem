@@ -328,6 +328,28 @@ describe("ExperimentDetailScreen", () => {
     expect(screen.getByRole("button", { name: "Create export" })).toBeDisabled();
   });
 
+  it("supports keyboard navigation across experiment tabs", async () => {
+    const client = makeClient();
+    render(
+      <ExperimentDetailScreen
+        client={client}
+        route={{ name: "experiment", id: "experiment-1", query: {} }}
+      />,
+    );
+    await waitFor(() => expect(screen.getByRole("heading", { name: "api-smoke-experiment" })).toBeInTheDocument());
+    const comparisonsTab = screen.getByRole("tab", { name: "Comparisons" });
+    comparisonsTab.focus();
+    fireEvent.keyDown(comparisonsTab, { key: "ArrowRight" });
+    const metricsTab = screen.getByRole("tab", { name: "Metrics" });
+    expect(metricsTab).toHaveAttribute("aria-selected", "true");
+    expect(document.activeElement).toBe(metricsTab);
+    fireEvent.keyDown(metricsTab, { key: "End" });
+    const artifactsTab = screen.getByRole("tab", { name: "Artifacts" });
+    expect(artifactsTab).toHaveAttribute("aria-selected", "true");
+    expect(document.activeElement).toBe(artifactsTab);
+    await waitFor(() => expect(screen.getByText("No exports created yet")).toBeInTheDocument());
+  });
+
   it("shows errors and partial warning without an all-green banner", async () => {
     const partial: ExperimentSummary = {
       ...COMPLETED,

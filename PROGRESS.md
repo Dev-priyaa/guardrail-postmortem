@@ -57,7 +57,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 
 ### Milestone 6: independent final evaluation and presentation
 
-- [ ] T6.1 Security, resilience and accessibility pass
+- [x] T6.1 Security, resilience and accessibility pass
 - [ ] T6.2 Freeze engine and methodology
 - [ ] T6.3 Final held-out evaluation
 - [ ] T6.4 Portfolio demo and README
@@ -467,9 +467,19 @@ Browser automation was unavailable on this device workspace (the paired device h
 
 Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, `pytest`, `npm --prefix web run typecheck`, `npm --prefix web run test`, and `npm --prefix web run build`: 291 Python tests and 43 web tests across 13 files passed.
 
+## Milestone 6 progress
+
+### T6.1 Security, resilience and accessibility pass
+
+Reviewed engine tool imports, export path boundaries, SQL parameterization, request size limits, restart persistence, error redaction, and secret patterns. Extended `test_safety_boundaries.py` to scan the invariant engine, detector, and metric modules for forbidden host, network, and dynamic-loader imports and calls. Added API assertions that SQL-like unknown IDs and encoded traversal attempts on export download return 404 without file content, local paths, or tracebacks; archive files are checked to exclude temp, repository, and home paths; and non-empty export request bodies are rejected with 422. Added an API restart integration test that submits an experiment, creates an export, stops the server, starts a new server on the same SQLite database and export directory, and verifies the completed experiment, export listing, checksum-matching download, and runtime summary persist. Reviewed storage SQL calls: dynamic fragments are fixed internal table or column names and parameterized clause lists, while request values bind through placeholders. No credentials, private keys, or secrets were found in tracked project files.
+
+Added an experiment-detail keyboard navigation test covering ArrowRight and End tab movement with focus following selection, and added a visible pressed-state style for `aria-pressed` toggle buttons that does not rely on color alone. Existing keyboard tests cover shared tab arrow navigation, trace timeline ArrowUp/ArrowDown navigation, shell focus management, and skip links. Browser automation remains unavailable on this device workspace, so keyboard-only verification uses jsdom and Testing Library tests plus real loopback HTTP integration tests.
+
+Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, `pytest`, `npm --prefix web run typecheck`, `npm --prefix web run test`, and `npm --prefix web run build`: 293 Python tests and 44 web tests across 13 files passed. Browser automation was unavailable on this device workspace, so visual verification was not performed here.
+
 ## Remaining work
 
-Milestone 6. See the checklist above. Development-split measurements exist in `reports/frozen-results/dev-v1/`; no held-out results exist yet.
+Milestone 6 T6.2 through T6.4. See the checklist above. Development-split measurements exist in `reports/frozen-results/dev-v1/`; no held-out results exist yet.
 
 ## Design decisions
 
@@ -506,6 +516,8 @@ Milestone 5 T5.4 commit `2340c08d2202384f3933610f81fc3e882b037374` is pushed to 
 Milestone 5 T5.5 commit `e0a02965c7b411c7096d2d847abc1db3762a571f` is pushed to `origin/main`. GitHub Actions CI run `53176087841` passed for that commit: Python job passed (lint, format, typecheck, 285 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 32 tests, build).
 
 Milestone 5 T5.6 commit `d83939dd4b240638c83057c6fd008b74b4dfa5d6` is pushed to `origin/main`. GitHub Actions CI run `53177889621` passed for that commit: Python job passed (lint, format, typecheck, 291 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 43 tests, build).
+
+Milestone 5 integration gate commit `72cbb7424347ee634a8602b8730ea11fac466390` is pushed to `origin/main`. GitHub Actions CI run `53178107779` passed for that commit: Python job passed (lint, format, typecheck, 291 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 43 tests, build).
 
 ## Blockers
 
