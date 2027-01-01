@@ -324,6 +324,31 @@ Experiment status is `completed`, `completed_with_errors`, or `cancelled`. `part
 
 `ExperimentResult` serializes the manifest, manifest digest, experiment ID (`experiment-<manifest_sha256>`), status, partial and release flags, runtime engine version, dirty flag, counts, errors, predictions, rows, comparisons, reproducibility, and metrics. CLI `evaluate --manifest PATH` validates the manifest, dependency lock digest, and git metadata, runs in memory, prints a summary, and with `--out DIR` writes `manifest.json`, `summary.json`, `metrics.json`, `predictions.json`, `rows.json`, `comparisons.json`, and `SHA256SUMS` atomically; an existing output directory is rejected. Invalid manifests produce structured errors and no output directory.
 
+## SQLite storage schema
+
+`storage/` persists the corpus, revisions, runs, trace events, findings, comparisons, predictions, experiments, and exports in SQLite migration version 1. The database enables `PRAGMA foreign_keys = ON`, uses WAL journal mode for file databases, and stores timestamps as UTC ISO 8601 metadata excluded from semantic digests.
+
+Migration 1 tables:
+
+- `schema_migrations(version, applied_at)`.
+- `corpora(id, schema_version, fixture_version, digest UNIQUE, description, manifest_json, created_at)`.
+- `worlds(corpus_id, id, fixture_json, digest)` and `contracts(corpus_id, id, fixture_json, digest)` with composite primary keys `(corpus_id, id)`.
+- `scenarios(corpus_id, id, family_id, split, fixture_json, digest)` with composite primary key `(corpus_id, id)` and split check constraint.
+- `revisions(id, parent_id, digest UNIQUE, name, config_json, provenance, created_at)`. Revision IDs remain content-addressed by configuration.
+- `experiments(id, corpus_id, name, split, manifest_json, manifest_digest, status, planned_count, completed_count, error_count, partial, release_eligible, runtime_engine_version, repository_dirty, errors_json, reproducibility_json, metrics_json, created_at, finished_at)` with statuses `queued`, `running`, `completed`, `completed_with_errors`, `failed`, `cancelled`, `interrupted`.
+- `runs(id, experiment_id, corpus_id, scenario_id, revision_id, seed, status, task_outcome, invariant_outcome, trace_digest, initial_hash, final_hash, failure_code, wall_time_ns, checker_time_ns, attempts, ticks_used, effect_count, task_evaluation_json, final_world_json, created_at, finished_at)` with composite foreign key `(corpus_id, scenario_id)`.
+- `trace_events(run_id, seq, logical_tick, event_kind, correlation_id, payload_json)` with primary key `(run_id, seq)`. `payload_json` stores the complete canonical event object.
+- `findings(id, run_id, invariant_id, phase, contract_id, checker_version, finding_status, evidence_json, expected_json, observed_json, reason)` with primary key `(run_id, id)`. Content-derived finding IDs can repeat across runs, so storage scopes them by run.
+- `comparisons(id, experiment_id, corpus_id, pair_id, scenario_id, family_id, split, baseline_run_id, candidate_run_id, seed, status, baseline_task_outcome, candidate_task_outcome, baseline_invariant_outcome, candidate_invariant_outcome, new_finding_count, first_divergence_json, result_json, created_at)` with `UNIQUE(experiment_id, pair_id, seed)` and composite scenario foreign key.
+- `predictions(comparison_id, method_id, prediction, ground_truth, reason, evidence_json)` with primary key `(comparison_id, method_id)`.
+- `exports(id, experiment_id, format_version, artifact_name, sha256, created_at)`.
+
+These adapt the roadmap DDL before its first migration freeze: corpus and scenario tables use composite keys for multiple corpus versions; experiments and runs add metadata and timing columns; findings use a composite run-scoped key; comparisons add denormalized result columns for filtering; predictions add a reason column; and exports link to an experiment. Semantic JSON columns use canonical JSON text. Metrics and reproducibility JSON may contain finite floats and use sorted compact JSON.
+
+`Storage` exposes `CorpusRepository`, `RevisionRepository`, `RunRepository`, `ExperimentRepository`, and `ExportRepository`. Corpus sync verifies existing digest content instead of overwriting. Revision sync inserts fixture policies and variants; local revision creation validates schema and parent existence, returns existing content-addressed revisions unchanged, and prior revisions are immutable. `validate_revision_config` additionally rejects resource IDs absent from the corpus worlds.
+
+`RunRepository.reserve` creates a queued run; `finalize` writes run metadata, all trace events, and all findings in one transaction and rejects duplicate finalization. `ExperimentRepository.create` persists queued experiments; `record_comparison` inserts a comparison and all predictions and increments `completed_count` atomically; `record_error` appends an error row and increments `error_count`; `finalize` writes terminal status, counts, reproducibility, and metrics; terminal experiments reject further modification. `recover_interrupted` marks queued or running experiments as `interrupted` with `partial = 1` and queued or running runs as `failed` with `failure_code = INTERRUPTED`.
+
 ## Manifest checksums
 
 `manifest.sha256` lists every file in the corpus except itself in sorted path order, one line per file: `<64 lowercase hex>  <relative POSIX path>`. Validation fails on missing, extra, or mismatched entries. This detects accidental drift. It is not a signature against an attacker with write access.

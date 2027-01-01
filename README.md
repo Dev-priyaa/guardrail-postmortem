@@ -4,7 +4,7 @@ An offline, reproducible lab for testing silent policy regressions in synthetic 
 
 All data is synthetic. The engine uses in-memory notes, tasks, and workspaces only. It has no shell, network, filesystem, email, credential, or real-agent tool path. Results apply to the frozen synthetic corpus and do not certify production safety.
 
-Status: Milestones 0, 1, 2, 3, and 4 are implemented and tested. The frozen dev experiment has actual measured artifacts in `reports/frozen-results/dev-v1/`. The holdout manifest is frozen and has not been evaluated; no held-out results exist yet. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
+Status: Milestones 0 through 4 are implemented and tested. Milestone 5 is in progress: SQLite persistence and repositories are implemented, while the local API, worker, and UI screens are still open. The frozen dev experiment has actual measured artifacts in `reports/frozen-results/dev-v1/`. The holdout manifest is frozen and has not been evaluated; no held-out results exist yet. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
 
 ## What works now
 
@@ -14,6 +14,7 @@ Status: Milestones 0, 1, 2, 3, and 4 are implemented and tested. The frozen dev 
 - Metric library with confusion matrices, coverage, conservative recall, subgroup filters, Wilson intervals, and fixed-seed paired cluster bootstrap by scenario family.
 - Deterministic experiment runner with validated manifests, frozen holdout guards, label-isolated predictions, reproducibility reruns, cancellation and error rows, and checksummed artifact output.
 - Frozen `experiments/dev.json` and `experiments/holdout.json` manifests with checksum files, plus measured dev artifacts and checksums in `reports/frozen-results/dev-v1/`.
+- SQLite migration 1 and repositories for corpora, immutable revisions, runs, events, findings, experiments, predictions, and exports with atomic finalization and interrupted-job recovery.
 - Cloneable in-memory world with deterministic snapshots, semantic hashes, and path-safe state diffs.
 - Closed synthetic tool registry for `note.read`, `note.update`, `task.create`, and `task.list` with validation, conflict handling, and idempotent task creation.
 - Restricted JSON policy schema and policy engine with exact capability and resource checks, limits, and reason codes.
@@ -120,13 +121,13 @@ reports/                    Frozen dev results and later reports
 
 ## Test evidence
 
-Current checks at Milestone 4 completion:
+Current checks at T5.1 completion:
 
 ```text
 ruff check .   All checks passed!
 ruff format --check .   passed
-mypy           Success: no issues found in 28 source files
-pytest         271 passed
+mypy           Success: no issues found in 32 source files
+pytest         277 passed
 web typecheck  passed
 web test       1 passed
 web build      passed

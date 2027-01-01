@@ -47,7 +47,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 
 ### Milestone 5: persistence, API and UI
 
-- [ ] T5.1 SQLite migrations and repositories
+- [x] T5.1 SQLite migrations and repositories
 - [ ] T5.2 Local API and worker
 - [ ] T5.3 UI shell, corpus, revisions
 - [ ] T5.4 Experiment builder and result tables
@@ -391,6 +391,16 @@ dev frozen artifact rerun exact match in test_frozen_experiment
 ```
 
 Milestone 4 is complete. The dev results are synthetic development-split measurements only; holdout has not been evaluated and no production safety claim is made.
+
+## Milestone 5 progress
+
+### T5.1 SQLite migrations and repositories
+
+Added `storage/` with `Database` (migration 1, foreign keys, WAL for file databases, reentrant lock, `BEGIN IMMEDIATE` transaction context), storage models, and repositories for corpora, revisions, runs, findings, experiments, predictions, and exports. Migration 1 adapts the roadmap DDL before freeze with composite corpus/scenario keys, run-scoped finding keys, experiment and run metadata columns, comparison filter columns, and prediction reasons. Corpus sync verifies digest content and is idempotent. Revision sync persists fixture policies and variants; local revision creation validates schema and parent existence, returns existing content-addressed revisions unchanged, and `validate_revision_config` rejects resource IDs absent from corpus worlds. Run finalization persists metadata, events, and findings in one transaction. Experiment comparison recording inserts comparison and predictions and increments progress atomically; terminal experiments reject changes; startup recovery marks active experiments interrupted and active runs failed with `INTERRUPTED`.
+
+Tests cover clean migration and idempotent reopen, corpus and revision persistence across restart, local revision validation and immutability, run finalization and event/finding pagination across restart, injected finding insert rollback, injected prediction insert rollback, experiment comparison/error/finalization/export persistence, terminal immutability, and interrupted recovery.
+
+Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, and `pytest`: 277 tests passed.
 
 ## Remaining work
 

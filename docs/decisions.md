@@ -127,3 +127,11 @@ Detector input never contains labels. The runner builds `PredictionRecord` value
 Holdout manifests require all frozen holdout pair IDs, seeds, and all three detectors, plus an expected manifest SHA-256. Holdout execution additionally requires a clean repository and runtime git commit matching the manifest engine version; otherwise validation fails before any comparison runs. Dev and validation experiments may run with a mismatched or dirty tree but are flagged `release_eligible: false`.
 
 Artifacts are written through a temporary sibling directory and renamed only after all JSON files and `SHA256SUMS` are complete. Existing output directories are rejected so frozen evidence is not overwritten.
+
+## ADR-020: SQLite migration 1 adaptations and atomic finalization
+
+Status: accepted (Milestone 5).
+
+Migration 1 adapts the roadmap DDL before freezing it: worlds, contracts, and scenarios use composite `(corpus_id, id)` keys so multiple corpus versions cannot collide; runs and comparisons carry `corpus_id` and `scenario_id` for composite foreign keys; experiments add name, split, partial, release, runtime, error, reproducibility, and metrics columns; runs add task evaluation, final world, attempts, ticks, and effect count; findings use `(run_id, id)` because content-derived finding IDs can repeat across runs; comparisons add family, split, outcomes, finding count, and divergence columns for filtering; predictions add a reason column; and exports link to experiments.
+
+One SQLite connection is guarded by a reentrant lock, and every write uses `BEGIN IMMEDIATE` through a transaction context manager so run finalization (run row, events, findings) and comparison recording (comparison, predictions, progress count) each commit or roll back together. Injected SQLite errors roll back all changes in the transaction. Startup recovery marks leftover queued or running experiments as interrupted with partial results and leftover runs as failed with failure code INTERRUPTED; completed results are immutable. JSON columns holding semantic data use canonical JSON; metrics and reproducibility JSON may contain finite floats.

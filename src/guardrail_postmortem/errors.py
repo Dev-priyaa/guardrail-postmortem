@@ -59,6 +59,10 @@ class NotFoundError(GuardrailError):
     code = "NOT_FOUND"
 
 
+class ConflictError(GuardrailError):
+    code = "CONFLICT"
+
+
 class TraceError(GuardrailError):
     code = "TRACE_ERROR"
 
