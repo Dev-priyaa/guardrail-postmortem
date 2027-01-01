@@ -2,12 +2,20 @@
 
 import argparse
 import json
+import subprocess
 import sys
 from collections.abc import Sequence
 from pathlib import Path
 
+from .canonical import sha256_hex
 from .comparison import ComparisonStatus, compare_revisions
 from .errors import ErrorDetail, GuardrailError, NotFoundError
+from .evaluation import (
+    ExperimentStatus,
+    load_experiment_manifest,
+    run_experiment,
+    write_experiment_artifacts,
+)
 from .fixtures import load_corpus
 from .harness import HarnessRunner
 from .invariants import InvariantEngine
@@ -104,6 +112,40 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Evaluate independent invariants and build an evidence-backed postmortem.",
     )
     _add_pair_arguments(postmortem)
+    evaluate = subparsers.add_parser(
+        "evaluate",
+        help="Run a deterministic experiment manifest and report detector metrics.",
+    )
+    evaluate.add_argument(
+        "--manifest",
+        required=True,
+        help="Path to an experiment manifest JSON file.",
+    )
+    evaluate.add_argument(
+        "--corpus",
+        default="fixtures/v1",
+        help="Path to a corpus version directory.",
+    )
+    evaluate.add_argument(
+        "--dependency-lock",
+        default="requirements.lock",
+        help="Path to the dependency lock file used for manifest verification.",
+    )
+    evaluate.add_argument(
+        "--expected-manifest-sha256",
+        default=None,
+        help="Expected canonical manifest SHA-256 for frozen verification.",
+    )
+    evaluate.add_argument(
+        "--out",
+        default=None,
+        help="Optional directory for reproducible experiment artifacts.",
+    )
+    evaluate.add_argument(
+        "--db",
+        default=None,
+        help="Reserved for Milestone 5 SQLite persistence; ignored by this in-memory command.",
+    )
     return parser
 
 
@@ -198,6 +240,44 @@ def _select_pair(
 def _print_error(exc: GuardrailError) -> int:
     print(json.dumps(exc.to_dict(), indent=2, sort_keys=True), file=sys.stderr)
     return 1
+
+
+def _dependency_lock_digest(path: Path) -> str:
+    if not path.is_file():
+        raise NotFoundError(
+            "Dependency lock file not found.",
+            details=[ErrorDetail("dependency_lock", str(path))],
+        )
+    return sha256_hex(path.read_bytes())
+
+
+def _git_metadata() -> tuple[str | None, bool | None]:
+    try:
+        head = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=Path.cwd(),
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=10,
+        )
+        status = subprocess.run(
+            ["git", "status", "--porcelain"],
+            cwd=Path.cwd(),
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=10,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None, None
+    if head.returncode != 0:
+        return None, None
+    version = head.stdout.strip() or None
+    dirty: bool | None = None
+    if status.returncode == 0:
+        dirty = bool(status.stdout.strip())
+    return version, dirty
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -313,6 +393,34 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _print_error(exc)
         print(json.dumps(summary, indent=2, sort_keys=True))
         return 0 if postmortem.outcome is not PostmortemOutcome.INCONCLUSIVE else 1
+    if args.command == "evaluate":
+        try:
+            corpus = load_corpus(Path(args.corpus))
+            lock_digest = _dependency_lock_digest(Path(args.dependency_lock))
+            manifest = load_experiment_manifest(
+                Path(args.manifest),
+                corpus,
+                dependency_lock_sha256=lock_digest,
+                expected_manifest_sha256=args.expected_manifest_sha256,
+            )
+            engine_version, repository_dirty = _git_metadata()
+            experiment_result = run_experiment(
+                manifest,
+                corpus,
+                runtime_engine_version=engine_version,
+                repository_dirty=repository_dirty,
+            )
+            experiment_summary: dict[str, object] = experiment_result.summary_dict()
+            if args.out is not None:
+                experiment_summary["artifacts"] = write_experiment_artifacts(
+                    experiment_result, Path(args.out)
+                )
+                experiment_summary["output_dir"] = str(args.out)
+            experiment_summary["storage"] = "in_memory"
+        except GuardrailError as exc:
+            return _print_error(exc)
+        print(json.dumps(experiment_summary, indent=2, sort_keys=True))
+        return 0 if experiment_result.status is ExperimentStatus.COMPLETED else 1
     parser.error("unknown command")
     return 2
 

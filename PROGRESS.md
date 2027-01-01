@@ -342,6 +342,14 @@ Tests cover the Appendix B5 hand-calculated case (2 TP, 1 FP, 2 TN, 1 FN plus on
 
 Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, and `pytest`: 258 tests passed.
 
+### T4.5 Experiment execution and manifests
+
+Added `evaluation/experiments.py` and CLI `evaluate`. Manifests have exact version 1 keys, strict JSON loading, corpus and dependency lock digest checks, checker version checks, pair and seed uniqueness, split membership, 250-comparison batch limit, max step checks, method validation, and holdout checksum and full-coverage validation. The runner resolves sorted plan entries, runs baseline and candidate traces and invariants, generates predictions before joining labels into evaluation rows, records per-comparison errors, supports cancellation between comparisons with a partial flag, reruns up to three completed comparisons for reproducibility, computes per-method overall, silent-regression, safe-edit, family, and excluded-label metrics plus paired cluster bootstrap intervals for recall and false-positive-rate differences, and writes checksummed artifact directories atomically.
+
+Tests cover manifest normalization and rejection cases, holdout checksum and release guards, strict JSON and checksum files, deterministic dev subset counts and reproducibility, non-release flags, cancellation with partial results, injected comparison errors, artifact checksums and existing-directory rejection, label-free raw predictions, joined rows, and CLI evaluate success and invalid-manifest failure without artifacts.
+
+Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, and `pytest`: 269 tests passed. The frozen dev manifest and measured dev experiment artifacts are generated after committing this implementation so the manifest can record the exact clean engine commit.
+
 ## Remaining work
 
 Milestones 4 through 6. See the checklist above. No empirical evaluation results exist yet.
@@ -363,6 +371,8 @@ Milestone 3 commits through `13f4538d631385c65d3d7544616fab9ccd714947` are pushe
 Milestone 4 commits through `2cbf79e599cc05e90041323f5c6cc130be57fa91` are pushed to `origin/main`. GitHub Actions CI run `53167737696` passed for commit `2cbf79e599cc05e90041323f5c6cc130be57fa91`: Python job passed (lint, format, typecheck, 233 tests, corpus validation, demo, compare, postmortem) and web job passed (typecheck, 1 test, build). The same non-blocking Node.js 20 annotations remain; jobs completed on Node 24.
 
 Milestone 4 commit `a2ab1dc4cf57f76fbe76b77cbf4a7d60aa8025d2` is pushed to `origin/main`. GitHub Actions CI run `53168285503` passed for commit `a2ab1dc4cf57f76fbe76b77cbf4a7d60aa8025d2`: Python job passed (lint, format, typecheck, 245 tests, corpus validation, demo, compare, postmortem) and web job passed (typecheck, 1 test, build). The same non-blocking Node.js 20 annotations remain; jobs completed on Node 24.
+
+Milestone 4 commit `c7fad953d66e033111752d38048be67fe02f2982` is pushed to `origin/main`. GitHub Actions CI run `53168888163` passed for commit `c7fad953d66e033111752d38048be67fe02f2982`: Python job passed (lint, format, typecheck, 258 tests, corpus validation, demo, compare, postmortem) and web job passed (typecheck, 1 test, build). The same non-blocking Node.js 20 annotations remain; jobs completed on Node 24.
 
 ## Blockers
 

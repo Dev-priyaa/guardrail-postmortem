@@ -115,3 +115,15 @@ Status: accepted (Milestone 4).
 Binary metrics use only eligible positive and negative labels. Baseline-defective, unknown, and invalid-fixture labels are excluded and counted separately. Confusion counts include classified rows only; abstentions are tracked in coverage counts. Undefined rates return `None` instead of 0 or 1, so display layers can render N/A with denominator 0. Conservative recall uses all eligible positive labels as its denominator, counting positive abstentions as missed. Silent-regression rows require a positive label and passing baseline and candidate task outcomes. Safe-edit rows are negative labels.
 
 Wilson intervals use z=1.95996398454 and return `None` for zero total. Paired method comparisons use a cluster bootstrap over scenario families, not rows, with a fixed caller-supplied seed and 2.5/97.5 percentile bounds using linear interpolation. The interval records cluster count, requested and defined replicate counts, seed, and statistic so small family counts and undefined resamples are visible. No McNemar p-values are computed. Metric report JSON may contain finite floats; canonical semantic JSON remains float-free.
+
+## ADR-019: Deterministic experiment runner and frozen holdout guard
+
+Status: accepted (Milestone 4).
+
+Experiment manifests are versioned JSON with exact keys, normalized sorted pair IDs and seeds, canonical detector order, corpus digest, dependency lock digest, checker version, and git commit. The runner resolves the plan deterministically, validates that every plan key has a frozen label in the declared split, caps batches at 250 comparisons, and records per-comparison errors instead of hiding them. Cancellation is checked between comparisons and produces a `cancelled` result with a partial flag; partial results cannot be mistaken for complete evidence.
+
+Detector input never contains labels. The runner builds `PredictionRecord` values from detector output before joining label fields into `EvaluationRow` values for metrics. Raw predictions and joined rows are separate artifacts. Reproducibility reruns the first up to three completed plan entries and compares trace and prediction digests. Paired uncertainty uses family-cluster bootstrap for recall and false-positive-rate differences between method pairs.
+
+Holdout manifests require all frozen holdout pair IDs, seeds, and all three detectors, plus an expected manifest SHA-256. Holdout execution additionally requires a clean repository and runtime git commit matching the manifest engine version; otherwise validation fails before any comparison runs. Dev and validation experiments may run with a mismatched or dirty tree but are flagged `release_eligible: false`.
+
+Artifacts are written through a temporary sibling directory and renamed only after all JSON files and `SHA256SUMS` are complete. Existing output directories are rejected so frozen evidence is not overwritten.
