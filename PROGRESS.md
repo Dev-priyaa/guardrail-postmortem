@@ -418,6 +418,8 @@ Milestone 4 commit `c7fad953d66e033111752d38048be67fe02f2982` is pushed to `orig
 
 Milestone 4 commit `3cc2d2c31bddbb468dc6218e64d39052d8412b80` is pushed to `origin/main`. GitHub Actions CI run `53169794663` passed for commit `3cc2d2c31bddbb468dc6218e64d39052d8412b80`: Python job passed (lint, format, typecheck, 269 tests, corpus validation, demo, compare, postmortem) and web job passed (typecheck, 1 test, build). The same non-blocking Node.js 20 annotations remain; jobs completed on Node 24.
 
+Milestone 4 final commit `09d223d798936e31df92c46782b62e14019d3d68` is pushed to `origin/main`. GitHub Actions CI run `53170223579` passed for commit `09d223d798936e31df92c46782b62e14019d3d68`: Python job passed (lint, format, typecheck, 271 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 1 test, build). The same non-blocking Node.js 20 annotations remain; jobs completed on Node 24.
+
 ## Blockers
 
 None. Milestones 5 and 6 remain open work, not blockers.
