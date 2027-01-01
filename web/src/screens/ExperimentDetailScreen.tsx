@@ -117,7 +117,11 @@ export function ExperimentDetailScreen({
   const [reloadToken, setReloadToken] = useState(0);
   const [cancelError, setCancelError] = useState<unknown>(null);
   const [cancelRequested, setCancelRequested] = useState(false);
-  const [activeTab, setActiveTab] = useState("comparisons");
+  const [activeTab, setActiveTab] = useState(() =>
+    DETAIL_TABS.some((tab) => tab.id === route.query.tab)
+      ? (route.query.tab ?? "comparisons")
+      : "comparisons",
+  );
   const [familyFilter, setFamilyFilter] = useState("");
   const [resultFilter, setResultFilter] = useState("all");
   const [predictionFilter, setPredictionFilter] = useState("all");

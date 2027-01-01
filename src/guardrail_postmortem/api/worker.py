@@ -342,9 +342,27 @@ class JobWorker:
             progress.candidate_findings,
             progress.baseline_findings,
         )
+        scenario = self.corpus.scenarios[progress.scenario_id]
+        baseline_revision = self.storage.revisions.get_revision(
+            progress.baseline_revision_id
+        ).revision
+        candidate_revision = self.storage.revisions.get_revision(
+            progress.candidate_revision_id
+        ).revision
+        postmortem = build_postmortem(
+            comparison=progress.comparison,
+            contract=self.corpus.contracts[scenario.expected_contract_id],
+            baseline_revision=baseline_revision,
+            candidate_revision=candidate_revision,
+            baseline_trace=TraceBundle.from_run_result(progress.baseline_run),
+            candidate_trace=TraceBundle.from_run_result(progress.candidate_run),
+            baseline_findings=progress.baseline_findings,
+            candidate_findings=progress.candidate_findings,
+        )
         result_payload = progress.comparison_record.to_dict()
         result_payload["baseline_run_id"] = baseline_run_id
         result_payload["candidate_run_id"] = candidate_run_id
+        result_payload["postmortem"] = postmortem.to_dict()
         result_payload["new_finding_ids"] = [
             cast(JsonValue, finding.finding_id) for finding in new_findings
         ]

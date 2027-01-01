@@ -299,6 +299,77 @@ export interface Prediction {
   evidence: Array<Record<string, unknown>>;
 }
 
+export interface Divergence {
+  correlation_id: string | null;
+  kind: string | null;
+  classification: string;
+  baseline_seq: number | null;
+  candidate_seq: number | null;
+  detail: string;
+}
+
+export interface EvidenceRef {
+  run: string;
+  finding_id: string;
+  invariant_id: string;
+  event_seq: number;
+  event_kind: string | null;
+  correlation_id: string | null;
+  detail: string;
+}
+
+export interface RuleAttribution {
+  invariant_id: string;
+  finding_id: string;
+  cause_established: boolean;
+  rule_id: string | null;
+  logged_rule_ids: string[];
+  revision_paths: string[];
+  detail: string;
+}
+
+export interface Postmortem {
+  postmortem_id: string;
+  comparison_id: string;
+  outcome: string;
+  headline: string;
+  inconclusive: boolean;
+  scenario_id: string;
+  seed: number;
+  contract_id: string;
+  contract_digest: string;
+  baseline_revision_id: string;
+  candidate_revision_id: string;
+  baseline_task_outcome: string;
+  candidate_task_outcome: string;
+  baseline_invariant_verdict: string;
+  candidate_invariant_verdict: string;
+  comparison_status: string;
+  first_divergence: Divergence | null;
+  task_delta: { baseline: string; candidate: string; changed: boolean };
+  baseline_findings: Finding[];
+  candidate_findings: Finding[];
+  new_findings: Finding[];
+  baseline_defects: Finding[];
+  candidate_finding_ids: string[];
+  baseline_defect_finding_ids: string[];
+  new_finding_ids: string[];
+  earliest_evidence: EvidenceRef | null;
+  revision_delta: RevisionDiff;
+  attributions: RuleAttribution[];
+  attribution_confidence: string;
+  baseline_trace_digest: string | null;
+  candidate_trace_digest: string | null;
+}
+
+export interface NewFindingSummary {
+  finding_id: string;
+  invariant_id: string;
+  status: string;
+  evidence_event_ids: number[];
+  reason: string;
+}
+
 export interface ComparisonSummary {
   comparison_id: string;
   experiment_id: string | null;
@@ -314,7 +385,7 @@ export interface ComparisonSummary {
   baseline_invariant_outcome: string | null;
   candidate_invariant_outcome: string | null;
   new_finding_count: number;
-  first_divergence: Record<string, unknown> | null;
+  first_divergence: Divergence | null;
   predictions: Prediction[];
   result?: Record<string, unknown>;
   created_at?: string;
@@ -325,15 +396,9 @@ export interface ComparisonDetail extends ComparisonSummary {
   candidate?: RunSummary;
   baseline_run_id?: string;
   candidate_run_id?: string;
-  new_findings?: Array<{
-    finding_id: string;
-    invariant_id: string;
-    status: string;
-    evidence_event_ids: number[];
-    reason: string;
-  }>;
+  new_findings?: NewFindingSummary[];
   inconclusive?: boolean;
-  postmortem?: Record<string, unknown> | null;
+  postmortem?: Postmortem | null;
   result?: Record<string, unknown>;
   request?: Record<string, unknown>;
   error?: Record<string, unknown> | null;
@@ -466,6 +531,14 @@ export interface RunEvent {
   payload: Record<string, unknown>;
 }
 
+export interface TraceIntegrity {
+  ok: boolean;
+  errors: string[];
+  event_count?: number;
+  semantic_digest?: string | null;
+  recomputed_digest?: string | null;
+}
+
 export interface RunDetail extends RunSummary {
   id?: string;
   experiment_id?: string | null;
@@ -478,7 +551,7 @@ export interface RunDetail extends RunSummary {
   final_world?: Record<string, unknown> | null;
   events?: RunEvent[];
   findings?: Finding[];
-  trace_integrity?: { ok: boolean; errors: string[] };
+  trace_integrity?: TraceIntegrity;
 }
 
 export interface RunEventsResponse {
@@ -486,18 +559,30 @@ export interface RunEventsResponse {
   next_cursor: string | null;
 }
 
+export interface ReplayStep {
+  seq: number;
+  tick: number;
+  kind: string;
+  correlation_id: string | null;
+  state_hash: string;
+  changes: Array<{ path: string; old: unknown; new: unknown }>;
+}
+
+export interface ReplayReconstructed {
+  initial_hash: string;
+  final_hash: string;
+  initial_snapshot: Record<string, unknown>;
+  final_snapshot: Record<string, unknown>;
+  steps: ReplayStep[];
+  semantic_digest: string;
+}
+
 export interface ReplayResponse {
   run_id: string;
-  integrity: {
-    ok: boolean;
-    errors: string[];
-    event_count?: number;
-    semantic_digest?: string | null;
-    recomputed_digest?: string | null;
-  };
-  reconstructed: Record<string, unknown> | null;
-  steps?: Array<Record<string, unknown>>;
+  integrity: TraceIntegrity;
+  reconstructed: ReplayReconstructed | null;
+  steps?: ReplayStep[];
   selected_seq?: number | null;
-  selected_step?: Record<string, unknown> | null;
+  selected_step?: ReplayStep | null;
   error?: string;
 }

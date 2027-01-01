@@ -51,7 +51,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 - [x] T5.2 Local API and worker
 - [x] T5.3 UI shell, corpus, revisions
 - [x] T5.4 Experiment builder and result tables
-- [ ] T5.5 Trace and counterexample UI
+- [x] T5.5 Trace and counterexample UI
 - [ ] T5.6 Metrics and exports
 
 ### Milestone 6: independent final evaluation and presentation
@@ -434,6 +434,18 @@ Added `NewExperimentScreen.test.tsx` and `ExperimentDetailScreen.test.tsx`. Web 
 
 Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, `pytest`, `npm --prefix web run typecheck`, `npm --prefix web run test`, and `npm --prefix web run build`: 285 Python tests and 24 web tests across 10 files passed. Browser automation was unavailable on this device workspace (the paired device has no Chrome runtime), so visual verification was not performed here.
 
+### T5.5 Trace and counterexample UI
+
+Implemented `RunDetailScreen` in place of the run placeholder. It renders the exact revision, scenario, seed, task verdict, invariant verdict, final state hash, effect/ticks/attempts counts, and trace integrity status; a filterable trace timeline for all events, decisions, denied events, state changes, and results; selectable event rows with ArrowUp/ArrowDown keyboard navigation; previous/next event buttons; jump to first finding; related events for the same correlation ID; event details with pre/post state hashes, correlation ID, expected and observed finding values, structured state diff, and payload JSON; a findings table with statuses and evidence-event buttons; and side-by-side initial and reconstructed final world snapshots. Separate buttons verify trace integrity and rerun recorded replay through read-only `GET /runs/{id}` and `GET /runs/{id}/replay` calls. The screen states that recorded replay reconstructs state from stored events without invoking the harness, policy engine, or tool registry, and shows an explicit integrity/inconclusive warning instead of snapshots when verification fails.
+
+Replaced the basic comparison screen with the counterexample postmortem view. It shows the outcome headline, separate baseline and candidate task and invariant verdicts, both exact revision hashes with links, the configuration diff, first divergence with classification and sequence numbers, exact synthetic capability and resource for the divergent action, proposed action arguments, and a paired baseline/candidate timeline aligned by correlation ID and event kind with occurrence indexes and a highlighted divergence row. Candidate regression findings render cards with invariant definitions, expected contract, observed trace, evidence links to run events, structured state consequences, affected fictional task, and rule attribution showing the logged rule ID and changed JSON Pointer path or "Cause not established." Baseline-defect comparisons show baseline defects with an explicit notice that the candidate is not claimed to cause a new violation. No-new-violation and inconclusive comparisons show covered check statuses and limitations without claiming certification. Evidence actions provide view complete trace, copy and preview evidence summary, export postmortem link to an experiment's Artifacts tab (disabled with an explanation for standalone comparisons), and create a new synthetic revision from the candidate.
+
+Experiment comparison jobs now persist the same postmortem evidence in their stored comparison result so drilldown from experiment result tables shows attribution and full finding evidence consistently. Added a focused API test assertion for the stored experiment postmortem.
+
+Added `RunDetailScreen.test.tsx` and `ComparisonScreen.test.tsx`. Web tests cover run summary and integrity state, trace filters and empty filter state, event selection, keyboard navigation, previous/next and first-finding jumps, finding evidence links, expected/observed values, state diffs, replay snapshots and rerun controls, corrupted-trace warnings, unknown-run not-found handling, worked-example task pass with candidate violation, first divergence and exact resource/action, aligned timeline highlighting, evidence cards and attribution, evidence summary preview and clipboard copy, safe-candidate covered checks and limitations, baseline-defect non-causation, inconclusive warnings, and unknown-comparison not-found handling.
+
+Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, `pytest`, `npm --prefix web run typecheck`, `npm --prefix web run test`, and `npm --prefix web run build`: 285 Python tests and 32 web tests across 12 files passed. Browser automation was unavailable on this device workspace, so visual verification was not performed here.
+
 ## Remaining work
 
 Milestones 5 and 6. See the checklist above. Development-split measurements exist in `reports/frozen-results/dev-v1/`; no held-out results exist yet.
@@ -467,6 +479,8 @@ Milestone 5 T5.1 commit `cc888319cc67e46946b5e4bc2f92353282226dcf` is pushed to 
 Milestone 5 T5.2 commit `575564cbe19a04bb18938308748db4e88faec997` is pushed to `origin/main`. GitHub Actions CI run `53172750845` passed for that commit: Python job passed (lint, format, typecheck, 285 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 1 test, build).
 
 Milestone 5 T5.3 commit `683743f1a678d7a513c7fa4c807db48a8376fb70` is pushed to `origin/main`. GitHub Actions CI run `53174183843` passed for that commit: Python job passed (lint, format, typecheck, 285 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 15 tests, build).
+
+Milestone 5 T5.4 commit `2340c08d2202384f3933610f81fc3e882b037374` is pushed to `origin/main`. GitHub Actions CI run `53174836473` passed for that commit: Python job passed (lint, format, typecheck, 285 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 24 tests, build).
 
 ## Blockers
 

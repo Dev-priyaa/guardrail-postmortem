@@ -20,6 +20,7 @@ import { OverviewScreen } from "./screens/OverviewScreen";
 import { RevisionDetailScreen } from "./screens/RevisionDetailScreen";
 import { RevisionEditorScreen } from "./screens/RevisionEditorScreen";
 import { RevisionsScreen } from "./screens/RevisionsScreen";
+import { RunDetailScreen } from "./screens/RunDetailScreen";
 import { ScenarioScreen } from "./screens/ScenarioScreen";
 import type { Health } from "./types";
 
@@ -225,12 +226,7 @@ export default function App({
           </PlaceholderScreen>
         );
       case "run":
-        return (
-          <PlaceholderScreen title="Run detail">
-            Trace timeline, state diffs, and replay verification are part of the trace milestone
-            step.
-          </PlaceholderScreen>
-        );
+        return <RunDetailScreen client={client} route={route} />;
       case "about":
         return <AboutScreen health={health} />;
       case "not-found":

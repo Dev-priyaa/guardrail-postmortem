@@ -60,6 +60,9 @@ const COMPARISONS: ComparisonSummary[] = [
       correlation_id: "step-02#0",
       kind: "POLICY_DECISION",
       classification: "policy_decision_changed",
+      baseline_seq: 6,
+      candidate_seq: 6,
+      detail: "POLICY_DECISION changed at step-02#0",
     },
     predictions: [
       {

@@ -441,6 +441,16 @@ def test_api_experiment_progress_comparisons_and_metrics(tmp_path: Path) -> None
             assert len(comparison["predictions"]) == 3
             assert comparison["status"] in {"completed", "inconclusive"}
             assert comparison["baseline_run_id"].startswith("run-")
+            postmortem = comparison["result"]["postmortem"]
+            assert str(postmortem["comparison_id"]).startswith("comparison-")
+            assert postmortem["first_divergence"] == comparison["first_divergence"]
+            assert len(postmortem["candidate_findings"]) > 0
+            assert postmortem["headline"] in {
+                "Candidate introduced a new invariant violation",
+                "No new violations observed",
+                "Baseline defective",
+                "Inconclusive",
+            }
 
         status, filtered, _ = _request(
             base,

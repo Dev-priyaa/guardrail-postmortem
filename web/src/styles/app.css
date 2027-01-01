@@ -754,6 +754,28 @@ tbody tr:last-child td {
   display: inline-block;
 }
 
+.row-selected {
+  background: var(--info-bg);
+}
+
+.row-divergence {
+  background: var(--warn-bg);
+}
+
+.row-divergence td:first-child {
+  border-left: 4px solid var(--warn);
+}
+
+.event-select {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+
+.divergence-panel {
+  border-left: 4px solid var(--warn);
+  padding-left: 0.9rem;
+}
+
 @media (max-width: 860px) {
   .app-shell {
     grid-template-columns: 1fr;
