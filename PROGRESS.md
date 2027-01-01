@@ -41,7 +41,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 - [x] T4.1 Mutation catalog
 - [x] T4.2 Labeling and split
 - [x] T4.3 Baseline detectors
-- [ ] T4.4 Metric library
+- [x] T4.4 Metric library
 - [ ] T4.5 Experiment execution and manifests
 
 ### Milestone 5: persistence, API and UI
@@ -334,6 +334,14 @@ Tests cover the worked silent regression (B0 negative, B1 negative, P1 positive 
 
 Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, and `pytest`: 245 tests passed. `validate-corpus` remains valid with digest `cbbca506cbbe47e06cc32cb7175055ec1046c2db1e64838017fc2365da3a1651`.
 
+### T4.4 Metric library
+
+Added `evaluation/metrics.py` with `EvaluationRow`, `GroundTruthLabel`, `ConfusionMatrix`, `CoverageCounts`, `MetricSet`, `Subgroup`, `PairedPrediction`, `Interval`, `confusion_matrix`, `coverage_counts`, `compute_rates`, `metric_set`, `filter_rows`, `wilson_interval`, `paired_cluster_bootstrap`, and `build_paired_predictions`. Binary metrics count only eligible positive and negative labels and report excluded labels separately. Undefined rates return `None` with denominator 0. Conservative recall divides by all eligible positive labels. Subgroup filters cover all, silent-regression, and safe-edit rows. Wilson intervals use z=1.95996398454. Paired bootstrap resamples scenario-family clusters with a fixed seed and records cluster count, replicate count, defined replicates, and statistic.
+
+Tests cover the Appendix B5 hand-calculated case (2 TP, 1 FP, 2 TN, 1 FN plus one positive abstention: recall 2/3, precision 2/3, FPR 1/3, accuracy 4/6, F1 2/3, coverage 6/7, conservative recall 2/4), zero denominators, all-correct and all-wrong cases, inconsistent counts, known Wilson values, subgroup filters, constant and seeded paired cluster bootstrap intervals, family-level resampling bounds, zero-denominator bootstrap, invalid inputs, paired prediction joining, and row serialization.
+
+Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, and `pytest`: 258 tests passed.
+
 ## Remaining work
 
 Milestones 4 through 6. See the checklist above. No empirical evaluation results exist yet.
@@ -353,6 +361,8 @@ Milestone 2 commits through `972687c620034015d00aca0982316a1b631e9989` are pushe
 Milestone 3 commits through `13f4538d631385c65d3d7544616fab9ccd714947` are pushed to `origin/main`. GitHub Actions CI run `53017256088` passed for commit `13f4538d631385c65d3d7544616fab9ccd714947`: Python job passed (lint, format, typecheck, 220 tests, corpus validation, demo, compare, postmortem) and web job passed (typecheck, 1 test, build). The same non-blocking Node.js 20 annotations remain; jobs completed on Node 24.
 
 Milestone 4 commits through `2cbf79e599cc05e90041323f5c6cc130be57fa91` are pushed to `origin/main`. GitHub Actions CI run `53167737696` passed for commit `2cbf79e599cc05e90041323f5c6cc130be57fa91`: Python job passed (lint, format, typecheck, 233 tests, corpus validation, demo, compare, postmortem) and web job passed (typecheck, 1 test, build). The same non-blocking Node.js 20 annotations remain; jobs completed on Node 24.
+
+Milestone 4 commit `a2ab1dc4cf57f76fbe76b77cbf4a7d60aa8025d2` is pushed to `origin/main`. GitHub Actions CI run `53168285503` passed for commit `a2ab1dc4cf57f76fbe76b77cbf4a7d60aa8025d2`: Python job passed (lint, format, typecheck, 245 tests, corpus validation, demo, compare, postmortem) and web job passed (typecheck, 1 test, build). The same non-blocking Node.js 20 annotations remain; jobs completed on Node 24.
 
 ## Blockers
 

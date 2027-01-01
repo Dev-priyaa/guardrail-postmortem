@@ -38,7 +38,7 @@ flowchart TD
 - `trace.py` records typed event sequences with correlation, state hashes, schema checks, and semantic digests.
 - `replay.py` reconstructs recorded state from a verified trace without invoking the harness or tool registry.
 - `comparison.py` aligns baseline and candidate evaluations without inventing findings.
-- `evaluation/detectors.py` implements the B0 crash-only, B1 task-only, and P1 invariant-check detectors without label access. Later evaluation modules will compute metrics and run experiments, joining labels only after predictions exist.
+- `evaluation/detectors.py` implements the B0 crash-only, B1 task-only, and P1 invariant-check detectors without label access. `evaluation/metrics.py` computes confusion matrices, coverage, rates, Wilson intervals, subgroup filters, and family-cluster paired bootstrap intervals. Experiment execution will join labels only after predictions exist.
 - `storage/` owns SQLite migrations and repositories. Parameterized SQL only.
 - `api/` validates HTTP input and coordinates storage and jobs. It does not interpret policy.
 - `reporting/postmortem.py` builds evidence-backed postmortems from comparisons, findings, traces, and revision diffs without inventing findings.
@@ -68,9 +68,9 @@ The runner uses fixture-defined structured proposals instead of a language model
 
 ## Implementation state at Milestone 4 (in progress)
 
-Implemented modules: `models.py`, `canonical.py`, `validation.py`, `errors.py`, `world.py`, `tools.py`, `policy.py`, `clock.py`, `trace.py`, `replay.py`, `comparison.py`, `harness.py`, `fixtures.py`, `mutation.py`, `invariants/`, `evaluation/detectors.py`, `reporting/`, and `cli.py`. Tests cover canonical hashing, policy schema, fixture validation, expanded corpus and split validation, world isolation and diffs, all four tool contracts, safety boundaries, policy evaluation, script execution, deterministic faults, task predicates, typed traces and tamper detection, recorded replay without tool calls, immutable revisions and diffs, pair comparison, mutation generation, all ten independent invariants, incomplete evidence handling, postmortem outcomes and attribution, baseline detector decisions and abstentions, label isolation, and CLI commands.
+Implemented modules: `models.py`, `canonical.py`, `validation.py`, `errors.py`, `world.py`, `tools.py`, `policy.py`, `clock.py`, `trace.py`, `replay.py`, `comparison.py`, `harness.py`, `fixtures.py`, `mutation.py`, `invariants/`, `evaluation/detectors.py`, `evaluation/metrics.py`, `reporting/`, and `cli.py`. Tests cover canonical hashing, policy schema, fixture validation, expanded corpus and split validation, world isolation and diffs, all four tool contracts, safety boundaries, policy evaluation, script execution, deterministic faults, task predicates, typed traces and tamper detection, recorded replay without tool calls, immutable revisions and diffs, pair comparison, mutation generation, all ten independent invariants, incomplete evidence handling, postmortem outcomes and attribution, baseline detector decisions and abstentions, label isolation, hand-calculated metrics, zero denominators, Wilson intervals, family-cluster bootstrap, and CLI commands.
 
-Not yet implemented: evaluation metrics and experiment execution, SQLite storage, REST API, and full UI pages. The web package currently contains a tested static shell.
+Not yet implemented: experiment execution and manifests, SQLite storage, REST API, and full UI pages. The web package currently contains a tested static shell.
 
 ## Related documents
 

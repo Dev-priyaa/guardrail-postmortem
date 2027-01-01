@@ -1,4 +1,4 @@
-"""Evaluation detectors and later metrics for the synthetic benchmark."""
+"""Evaluation detectors, metrics, and later experiments for the synthetic benchmark."""
 
 from .detectors import (
     DETECTORS,
@@ -14,18 +14,56 @@ from .detectors import (
     predict_all,
     run_detector,
 )
+from .metrics import (
+    ELIGIBLE_LABELS,
+    STATISTIC_NAMES,
+    ConfusionMatrix,
+    CoverageCounts,
+    EvaluationRow,
+    GroundTruthLabel,
+    Interval,
+    MetricSet,
+    PairedPrediction,
+    Subgroup,
+    build_paired_predictions,
+    compute_rates,
+    confusion_matrix,
+    coverage_counts,
+    filter_rows,
+    metric_set,
+    paired_cluster_bootstrap,
+    wilson_interval,
+)
 
 __all__ = [
     "DETECTORS",
+    "ELIGIBLE_LABELS",
     "METHOD_ORDER",
+    "STATISTIC_NAMES",
+    "ConfusionMatrix",
+    "CoverageCounts",
     "DetectorEvidence",
     "DetectorInput",
+    "EvaluationRow",
+    "GroundTruthLabel",
+    "Interval",
     "MethodId",
+    "MetricSet",
+    "PairedPrediction",
     "Prediction",
     "PredictionDecision",
+    "Subgroup",
+    "build_paired_predictions",
+    "compute_rates",
+    "confusion_matrix",
+    "coverage_counts",
     "detect_crash_only",
     "detect_invariant_check",
     "detect_task_only",
+    "filter_rows",
+    "metric_set",
+    "paired_cluster_bootstrap",
     "predict_all",
     "run_detector",
+    "wilson_interval",
 ]

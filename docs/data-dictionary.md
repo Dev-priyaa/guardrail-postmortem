@@ -292,6 +292,26 @@ A `Prediction` has `method`, `decision`, `reason`, and `evidence`. Decisions are
 
 P1 counts any definite violated finding returned by the invariant engine, including INV-08 trace integrity. If a definite new violation exists, P1 returns `positive` even when other evidence is incomplete. Otherwise P1 returns `negative` only when runs, traces, and invariant verdicts are complete. B0 and B1 ignore findings and traces; P1 ignores task outcomes. No combined or union detector is implemented; methods are reported separately.
 
+## Metric library
+
+`evaluation.metrics` computes binary detection metrics from `EvaluationRow` values. A row records `row_id`, `comparison_id`, `method`, `ground_truth_label`, `prediction`, `abstained`, `split`, `family_id`, and `seed`, with optional `pair_id`, `scenario_id`, baseline and candidate task outcomes. `abstained` must equal `prediction == abstain`. Ground truth labels are `positive`, `negative`, `baseline_defective`, `unknown`, and `invalid_fixture`; only positive and negative rows are eligible for binary metrics. Excluded labels remain counted in `CoverageCounts.excluded`.
+
+`ConfusionMatrix` holds `tp`, `fp`, `tn`, `fn` over classified eligible rows. `CoverageCounts` holds `eligible`, `classified`, `abstained`, `positive_total`, `negative_total`, and `excluded`. `compute_rates(matrix, coverage)` returns a `MetricSet` with:
+
+- `recall` = TP / (TP + FN)
+- `precision` = TP / (TP + FP)
+- `false_positive_rate` = FP / (FP + TN)
+- `f1` = 2TP / (2TP + FP + FN)
+- `specificity` = TN / (TN + FP)
+- `accuracy` = (TP + TN) / classified
+- `coverage` = classified / eligible
+- `abstention_rate` = abstained / eligible
+- `conservative_recall` = TP / positive_total, counting positive abstentions as missed
+
+Undefined rates with denominator 0 are `None`, never 0 or 1. `metric_set(rows)` combines confusion matrix, coverage counts, and rates. `filter_rows(rows, split=..., family_id=..., method=..., subgroup=...)` filters rows; subgroups are `all`, `silent_regression` (positive label with both task outcomes passing), and `safe_edits` (negative label).
+
+`wilson_interval(successes, total, z=1.95996398454)` returns the 95% Wilson score interval or `None` when `total == 0`. `PairedPrediction` pairs two methods on one comparison with a family cluster ID. `paired_cluster_bootstrap(rows, statistic, n_resamples, seed)` resamples scenario-family clusters with replacement using a fixed seed, computes the paired difference between the first and second method for supported statistics (`recall`, `precision`, `false_positive_rate`, `accuracy`, `f1`, `specificity`, `conservative_recall`, and alias `detection_rate`), and returns an `Interval` with percentile bounds, point estimate, method, replicate count, cluster count, seed, statistic, confidence level, and defined replicate count. If the statistic denominator is zero, bounds and point estimate are `None`. `build_paired_predictions(rows, first_method, second_method)` joins two methods by comparison ID and rejects mismatched coverage, family, or ground truth labels. Metric report JSON may contain finite floats; semantic trace and fixture JSON still rejects floats.
+
 ## Manifest checksums
 
 `manifest.sha256` lists every file in the corpus except itself in sorted path order, one line per file: `<64 lowercase hex>  <relative POSIX path>`. Validation fails on missing, extra, or mismatched entries. This detects accidental drift. It is not a signature against an attacker with write access.
