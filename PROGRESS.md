@@ -58,7 +58,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 ### Milestone 6: independent final evaluation and presentation
 
 - [x] T6.1 Security, resilience and accessibility pass
-- [ ] T6.2 Freeze engine and methodology
+- [x] T6.2 Freeze engine and methodology
 - [ ] T6.3 Final held-out evaluation
 - [ ] T6.4 Portfolio demo and README
 
@@ -477,9 +477,15 @@ Added an experiment-detail keyboard navigation test covering ArrowRight and End 
 
 Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, `pytest`, `npm --prefix web run typecheck`, `npm --prefix web run test`, and `npm --prefix web run build`: 293 Python tests and 44 web tests across 13 files passed. Browser automation was unavailable on this device workspace, so visual verification was not performed here.
 
+### T6.2 Freeze engine and methodology
+
+Added `docs/evaluation-freeze.md` recording the frozen corpus digest, checker version, dependency lock digest, dev and holdout manifest digests and file hashes, dev artifacts, evaluation engine commit `3cc2d2c31bddbb468dc6218e64d39052d8412b80`, pre-freeze commit `4822b88db338f9be8c3511a73b88330ddc1df31c`, dev measurements sign-off, known limitations, and planned holdout run rules. Verified the frozen corpus digest `cbbca506...a1651` with `validate-corpus`, the holdout canonical manifest checksum `d347f2ae...8470` against `experiments/holdout.sha256`, and the frozen dev rerun test matching committed dev artifacts while validating the holdout checksum without evaluating holdout. Confirmed the holdout manifest and checksum are unchanged from the Milestone 4 freeze commit `09d223d798936e31df92c46782b62e14019d3d68`. Documented that the primary holdout run will execute once from a clean checkout of the engine commit because the release guard requires matching git metadata, and that no tuning or manifest selection based on holdout results is permitted.
+
+Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, `pytest`, `npm --prefix web run typecheck`, `npm --prefix web run test`, and `npm --prefix web run build`: 293 Python tests and 44 web tests across 13 files passed. Frozen corpus validation returned digest `cbbca506cbbe47e06cc32cb7175055ec1046c2db1e64838017fc2365da3a1651`, and `tests/integration/test_frozen_experiment.py` passed 2 tests.
+
 ## Remaining work
 
-Milestone 6 T6.2 through T6.4. See the checklist above. Development-split measurements exist in `reports/frozen-results/dev-v1/`; no held-out results exist yet.
+Milestone 6 T6.3 and T6.4. See the checklist above. Development-split measurements exist in `reports/frozen-results/dev-v1/`; no held-out results exist yet.
 
 ## Design decisions
 
@@ -518,6 +524,8 @@ Milestone 5 T5.5 commit `e0a02965c7b411c7096d2d847abc1db3762a571f` is pushed to 
 Milestone 5 T5.6 commit `d83939dd4b240638c83057c6fd008b74b4dfa5d6` is pushed to `origin/main`. GitHub Actions CI run `53177889621` passed for that commit: Python job passed (lint, format, typecheck, 291 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 43 tests, build).
 
 Milestone 5 integration gate commit `72cbb7424347ee634a8602b8730ea11fac466390` is pushed to `origin/main`. GitHub Actions CI run `53178107779` passed for that commit: Python job passed (lint, format, typecheck, 291 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 43 tests, build).
+
+Milestone 6 T6.1 commit `4822b88db338f9be8c3511a73b88330ddc1df31c` is pushed to `origin/main`. GitHub Actions CI run `53178419251` passed for that commit: Python job passed (lint, format, typecheck, 293 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 44 tests, build).
 
 ## Blockers
 

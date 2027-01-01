@@ -50,6 +50,10 @@ The frozen holdout manifest `experiments/holdout.json` must cover all holdout pa
 - Runtime performance depends on fixture size and hardware and is not comparable to production agent latency.
 - A correct report is not proof of causality when multiple configuration changes coincide.
 
+## Evaluation freeze
+
+The frozen evaluation inputs, code reference, dev measurements sign-off, and holdout run rules are recorded in [evaluation-freeze.md](evaluation-freeze.md). The freeze happened on 2027-01-01 before any holdout evaluation. The holdout manifest remains frozen at canonical SHA-256 `d347f2ae8b1f6e1bf740fdac1659ca9a7d23b6732e4fa286ee9e48d458748470` and records engine commit `3cc2d2c31bddbb468dc6218e64d39052d8412b80`. No tuning on holdout is permitted.
+
 ## Current measured status
 
 Development experiment `dev-v1` ran on the dev split only and is recorded in `reports/frozen-results/dev-v1/` with 50 completed comparisons, 150 predictions, 0 errors, 0 abstentions, 4 excluded baseline-defective labels, and 3/3 reproducibility matches. Actual dev results and intervals are in `reports/README.md`. Holdout has not been evaluated, so no held-out claim exists yet.

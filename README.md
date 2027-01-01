@@ -4,7 +4,7 @@ An offline, reproducible lab for testing silent policy regressions in synthetic 
 
 All data is synthetic. The engine uses in-memory notes, tasks, and workspaces only. It has no shell, network, filesystem, email, credential, or real-agent tool path. Results apply to the frozen synthetic corpus and do not certify production safety.
 
-Status: Milestones 0 through 5 are implemented and tested: SQLite persistence, repositories, the loopback API, the bounded job worker, corpus and revision screens, experiment builder and result tables, trace replay and counterexample postmortem screens, method comparison, and reproducible experiment export controls. Milestone 5 was verified through integration tests against the real loopback HTTP server, jsdom keyboard and accessibility tests, and the production build; browser automation was unavailable on the development device workspace, so a live browser walkthrough was not performed. Milestone 6 is in progress: the T6.1 security, resilience, and accessibility pass is complete; T6.2 through T6.4 remain. The frozen dev experiment has actual measured artifacts in `reports/frozen-results/dev-v1/`. The holdout manifest is frozen and has not been evaluated; no held-out results exist yet. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
+Status: Milestones 0 through 5 are implemented and tested: SQLite persistence, repositories, the loopback API, the bounded job worker, corpus and revision screens, experiment builder and result tables, trace replay and counterexample postmortem screens, method comparison, and reproducible experiment export controls. Milestone 5 was verified through integration tests against the real loopback HTTP server, jsdom keyboard and accessibility tests, and the production build; browser automation was unavailable on the development device workspace, so a live browser walkthrough was not performed. Milestone 6 is in progress: the T6.1 security, resilience, and accessibility pass and T6.2 evaluation freeze are complete; T6.3 and T6.4 remain. The frozen dev experiment has actual measured artifacts in `reports/frozen-results/dev-v1/`. The holdout manifest is frozen and has not been evaluated; no held-out results exist yet. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
 
 ## What works now
 
@@ -164,6 +164,7 @@ Browser automation was unavailable on the development device workspace, so the i
 
 - [Progress and test evidence](PROGRESS.md)
 - [Architecture](docs/architecture.md)
+- [Evaluation freeze](docs/evaluation-freeze.md)
 - [Threat model](docs/threat-model.md)
 - [Data dictionary](docs/data-dictionary.md)
 - [Decision log](docs/decisions.md)

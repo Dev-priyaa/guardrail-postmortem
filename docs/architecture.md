@@ -77,6 +77,7 @@ Implemented UI: persistent shell, overview, corpus explorer and scenario detail,
 ## Related documents
 
 - [Threat model](threat-model.md)
+- [Evaluation freeze](evaluation-freeze.md)
 - [Data dictionary](data-dictionary.md)
 - [Decision log](decisions.md)
 - [Demo walkthrough](demo.md)

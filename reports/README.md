@@ -6,7 +6,7 @@ This directory holds reproducible summaries derived from frozen experiment artif
 
 - `frozen-results/dev-v1/`: actual development-split experiment artifacts generated from clean commit `3cc2d2c31bddbb468dc6218e64d39052d8412b80` using `experiments/dev.json` (manifest SHA-256 `8d773c85365bd355c135feb8f866de214a54ecee84df88029ff6496b641da0df`).
 
-No held-out results exist yet. `experiments/holdout.json` is frozen and will be run once for the planned final evaluation in Milestone 6.
+No held-out results exist yet. `experiments/holdout.json` is frozen and will be run once for the planned final evaluation in Milestone 6. The frozen inputs, dev sign-off, and holdout run rules are recorded in [docs/evaluation-freeze.md](../docs/evaluation-freeze.md).
 
 ## Development experiment results (actual measurements)
 

@@ -43,6 +43,8 @@ Holdout evaluation command, reserved for the planned final evaluation:
 python -m guardrail_postmortem.cli evaluate --manifest experiments/holdout.json --corpus fixtures/v1 --dependency-lock requirements.lock
 ```
 
+The holdout manifest records engine commit `3cc2d2c31bddbb468dc6218e64d39052d8412b80`, and the release guard requires a clean working tree whose commit equals that value. Run the planned holdout evaluation once from a clean detached worktree at that commit, passing the frozen holdout manifest and lock from the main checkout (or copies outside the worktree), with the worktree's `fixtures/v1`, and writing to a new `reports/frozen-results/holdout-v1/` directory. The freeze record and run rules are in [docs/evaluation-freeze.md](../docs/evaluation-freeze.md).
+
 ## Artifact layout
 
 `--out DIR` writes atomically through a temporary sibling directory:
