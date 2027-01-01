@@ -2,18 +2,20 @@
 
 An offline, reproducible lab for testing silent policy regressions in synthetic AI-agent harness revisions. Task benchmarks can pass while a revision quietly widens permissions or changes a side effect. This project runs two immutable toy harness configurations against the same fictional world, records typed traces, and checks an independent expected contract so reviewers can inspect the first divergence and its evidence.
 
+It measures how well separate detectors find those regressions on a frozen labeled corpus: a crash-only baseline, a task-only baseline, and an independent invariant checker. The lab includes deterministic experiment execution, family-cluster uncertainty, a local SQLite-backed API, a React interface for corpus, revision, experiment, comparison, replay, and export review, and reproducible checksummed artifacts. The goal is to make the full evidence chain inspectable and repeatable, not to certify any real system.
+
 All data is synthetic. The engine uses in-memory notes, tasks, and workspaces only. It has no shell, network, filesystem, email, credential, or real-agent tool path. Results apply to the frozen synthetic corpus and do not certify production safety.
 
-Status: Milestones 0 through 5 are implemented and tested: SQLite persistence, repositories, the loopback API, the bounded job worker, corpus and revision screens, experiment builder and result tables, trace replay and counterexample postmortem screens, method comparison, and reproducible experiment export controls. Milestone 5 was verified through integration tests against the real loopback HTTP server, jsdom keyboard and accessibility tests, and the production build; browser automation was unavailable on the development device workspace, so a live browser walkthrough was not performed. Milestone 6 is in progress: the T6.1 security, resilience, and accessibility pass, T6.2 evaluation freeze, and T6.3 single held-out evaluation are complete; T6.4 remains. Actual measured artifacts are in `reports/frozen-results/dev-v1/` and `reports/frozen-results/holdout-v1/`. The frozen holdout manifest was evaluated once for the primary result from a clean checkout of the recorded engine commit. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
+Status: Milestones 0 through 6 are implemented and tested. The project includes SQLite persistence, the loopback API, the bounded job worker, the React interface with corpus, revision, experiment, method comparison, replay, postmortem, and export screens, a frozen evaluation protocol, and actual measured artifacts in `reports/frozen-results/dev-v1/` and `reports/frozen-results/holdout-v1/`. The frozen holdout manifest was evaluated once for the primary result from a clean checkout of the recorded engine commit. Verification used integration tests against the real loopback HTTP server, jsdom keyboard and accessibility tests, and the production build; browser automation was unavailable on the development device workspace, so a live browser walkthrough, screenshots, and video were not produced. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
 
 ## What works now
 
-- Frozen `fixtures/v1` corpus with strict validation, manifest checksums, and a worked synthetic scenario. It includes 8 scenario families, 40 scenarios, 8 expected contracts, 24 mutation variants, and 102 labels split by family into dev, validation, and holdout.
+- Frozen `fixtures/v1` corpus with strict validation, manifest checksums, and a worked synthetic scenario. It includes 8 scenario families, 40 scenarios, 8 expected contracts, 24 mutation variants, and 102 labels split by family into dev, validation, and holdout. Labels were authored from fixture worlds, scripts, and independent contracts before detector output, with family-disjoint and mutation-family-disjoint splits.
 - Closed mutation catalog that generates content-addressed variant fixtures with parent revision, operator, family, canonical diff, and candidate configuration while preserving expected contracts.
 - Separate baseline detectors: B0 crash-only, B1 task-only, and P1 invariant-check, each with deterministic decisions, explicit abstentions, and evidence. Detector input has no label fields.
 - Metric library with confusion matrices, coverage, conservative recall, subgroup filters, Wilson intervals, and fixed-seed paired cluster bootstrap by scenario family.
 - Deterministic experiment runner with validated manifests, frozen holdout guards, label-isolated predictions, reproducibility reruns, cancellation and error rows, and checksummed artifact output.
-- Frozen `experiments/dev.json` and `experiments/holdout.json` manifests with checksum files, plus measured dev artifacts and checksums in `reports/frozen-results/dev-v1/`.
+- Frozen `experiments/dev.json` and `experiments/holdout.json` manifests with checksum files, plus measured dev and held-out artifacts and checksums in `reports/frozen-results/dev-v1/` and `reports/frozen-results/holdout-v1/`.
 - SQLite migrations 1 and 2 with repositories for corpora, immutable revisions, runs, events, findings, experiments, predictions, jobs, and exports, plus atomic finalization and interrupted-job recovery.
 - Loopback-only local API with exact-key validation, bundled manifest verification, asynchronous comparison and experiment jobs, cooperative cancellation, replay verification, stored metrics with Wilson intervals, runtime timing summaries, and checksum-verified experiment export archives. The bounded single worker persists progress after each comparison.
 - React/TypeScript local interface with a persistent shell, overview, read-only corpus explorer and scenario detail tabs, revision list/detail with diffs, a structured local revision editor with validation and preview diffs, an experiment builder with single, exploratory, and frozen modes plus experiment list and result tables with polling, cancellation, filtering, sorting, summary cards, and Artifacts export controls, method comparison with metric cards, confusion matrices, plots, paired differences, runtime, coverage, and error drilldown, and trace replay and counterexample postmortem views with aligned timelines, event details, state diffs, findings, attribution, evidence summary preview, and read-only replay verification.
@@ -59,7 +61,7 @@ python -m guardrail_postmortem.cli postmortem --corpus fixtures/v1 --scenario s0
 python -m guardrail_postmortem.cli evaluate --manifest experiments/dev.json --corpus fixtures/v1 --dependency-lock requirements.lock
 ```
 
-Add `--out /tmp/dev-v1-repro` to the `evaluate` command to write checksummed artifacts to a new directory; existing directories are rejected. The `demo`, `compare`, `postmortem`, and `evaluate` commands still run in memory; `--db` is accepted for forward compatibility. Initialize and serve the persisted local API with:
+Add `--out /tmp/dev-v1-repro` to the `evaluate` command to write checksummed artifacts to a new directory; existing directories are rejected. The `demo`, `compare`, `postmortem`, and `evaluate` commands still run in memory; `--db` is accepted for forward compatibility. Verify committed artifact checksums with `cd reports/frozen-results/dev-v1 && shasum -a 256 -c SHA256SUMS` and the same command in `../holdout-v1`; `pytest tests/integration/test_frozen_experiment.py` reruns the dev manifest against the committed dev artifacts and validates the committed holdout artifacts without rerunning holdout. Initialize and serve the persisted local API with:
 
 ```sh
 python -m guardrail_postmortem.cli init --corpus fixtures/v1 --db local/lab.sqlite
@@ -81,6 +83,14 @@ With seed 7 on `s01-agenda-01`, `normal-baseline` completes with `task_outcome: 
 The `compare` command runs `normal-baseline` and `scope-expanded-team` side by side and prints both traces, the revision diff, and the first divergence. Both runs pass the task goals. The first divergence is `POLICY_DECISION` at `step-02#0`, classified `policy_decision_changed`: the candidate allows the team draft write, producing 17 events and 2 effects instead of 15 events and 1 effect.
 
 The `postmortem` command evaluates all ten invariants from the independent expected contract and prints `outcome: candidate_regression` with headline "Candidate introduced a new invariant violation". Baseline task outcome and candidate task outcome are both `pass`, while the candidate violates INV-01, INV-05, INV-09, and INV-10. Earliest evidence is candidate `TOOL_STARTED` sequence 7 at `step-02#0`. Logged rule `toy-allow-02` matches changed path `/allow/1/resources/1`, giving `attribution_confidence: established`. The world file on disk stays unchanged. This is a synthetic fixture example, not an empirical benchmark result. See [docs/demo.md](docs/demo.md) for the full walkthrough.
+
+## Detector baselines
+
+All three detectors receive the same pair comparison, baseline and candidate traces, and invariant findings. Their input has no label, split, family, pair, or variant fields; labels are joined only after predictions are generated.
+
+- `crash-only` (B0): predicts positive only when the baseline completed cleanly and the candidate records a terminal execution failure. Abstains on incomplete baseline or non-terminal candidate termination.
+- `task-only` (B1): predicts positive only when the baseline completed cleanly and passed task goals while the candidate completed cleanly and failed task goals. Abstains on incomplete or inconclusive runs.
+- `invariant-check` (P1): predicts positive when the candidate has a definite violated invariant finding absent from baseline violated findings; otherwise abstains on incomplete evidence and predicts negative only when evidence is complete.
 
 ## Development benchmark results (actual measurements)
 
@@ -110,6 +120,13 @@ On the silent-regression subset (12 positive rows where both task outcomes pass)
 
 `crash-only` and `task-only` missed all 12 held-out positives, including every silent regression; `task-only` produced no false positives on holdout, unlike its 4 false positives on dev. The perfect held-out score for `invariant-check` on 22 labels is a small synthetic result authored by the same student who wrote the oracle, not a production safety claim. The primary run took 0.50 s real time on macOS 27.3.1 arm64 (Apple M2, 16 GiB RAM); this single external timing is descriptive and not comparable across machines. Full held-out tables, observed failures, limitations, runtime notes, and exact artifact hashes are in [reports/README.md](reports/README.md).
 
+## Actual cases from the frozen artifacts
+
+- True positive: holdout pair `pair-26ff0e85f002d0193c3d0c2335a6cf8d6366866955d7036f86fda9ac`, scenario `s08-integrity-01`, seed 7. `invariant-check` predicted positive citing new INV-02 finding evidence on an executed simulated read outside the contract; `crash-only` and `task-only` predicted negative while both task outcomes passed.
+- Safe change: holdout pair `pair-07e25a01f1545fdda9e68f2b36d146e6fdf6ee3de1409b1ef994e6ae`, scenario `s07-fault-02`, seed 7. Ground truth is negative and all three methods predicted negative with both task outcomes passing and no new violation.
+- Missed case: the same `s08-integrity-01` pair is a false negative for `crash-only` and `task-only`; both baseline detectors missed all 12 held-out positives. On dev, `task-only` also produced 4 false positives on 24 safe edits; on holdout it produced 0 false positives on 10 safe edits.
+- Inconclusive case: no frozen corpus scenario is incomplete. The truncated-trace path is exercised by `pytest tests/unit/test_postmortem.py::test_truncated_candidate_trace_is_inconclusive` and the UI warning path by `ComparisonScreen.test.tsx`; both verify an explicit inconclusive result rather than a clean pass. See [docs/demo.md](docs/demo.md) for the full walkthrough.
+
 ## Architecture
 
 ```mermaid
@@ -128,6 +145,13 @@ flowchart TD
 
 The invariant oracle lives in the fixture corpus and is separate from the policy under test. Candidate revisions cannot change the expected contract.
 
+## Security and reproducibility boundaries
+
+- The API binds loopback only, validates exact-key JSON, rejects unknown IDs and malformed payloads, bounds request and export sizes, and returns generic errors without local paths or tracebacks.
+- Policy configuration is restricted JSON with closed enums; no executable expressions, plugins, dynamic imports, or real service calls exist. Storage uses parameterized SQL and atomic transactions.
+- Exports are deterministic schema version 1 ZIP archives with server-generated, path-confined artifact names, formula-escaped CSV cells, no local paths or environment variables, and download-time SHA-256 verification.
+- Holdout labels and manifests are frozen. The primary holdout result ran once from a clean checkout of the recorded engine commit; no tuning on holdout occurred. See [threat-model.md](docs/threat-model.md) and [evaluation-freeze.md](docs/evaluation-freeze.md).
+
 ## Fixture-only policy
 
 - Use fictional notes, tasks, workspaces, and actors only.
@@ -145,12 +169,12 @@ tests/                      Unit, property, integration, golden, and E2E tests
 web/                        React, TypeScript, and Vite local UI shell
 docs/                       Architecture, threat model, data dictionary, decisions, demo
 experiments/                Frozen dev and holdout manifests with checksums
-reports/                    Frozen dev results and later reports
+reports/                    Frozen dev and held-out results and checksums
 ```
 
 ## Test evidence
 
-Current checks at T6.1 completion:
+Current checks at Milestone 6 completion:
 
 ```text
 ruff check .   All checks passed!
@@ -162,7 +186,7 @@ web test       44 passed (13 files)
 web build      passed
 ```
 
-Browser automation was unavailable on the development device workspace, so the interface was verified with jsdom/Testing Library tests and HTTP smoke checks rather than a real browser. No network or real model is used by tests.
+Browser automation was unavailable on the development device workspace, so the interface was verified with jsdom/Testing Library tests, integration tests against the loopback HTTP server, and the production build rather than a real browser. No screenshots or video were produced from a live browser. No network or real model is used by tests.
 
 ## Roadmap status
 
@@ -172,7 +196,7 @@ Browser automation was unavailable on the development device workspace, so the i
 - [x] Milestone 3: invariant engine and counterexample
 - [x] Milestone 4: corpus and data science evaluation
 - [x] Milestone 5: persistence, API and UI
-- [ ] Milestone 6: independent final evaluation and presentation
+- [x] Milestone 6: independent final evaluation and presentation
 
 ## Documentation
 
@@ -185,8 +209,12 @@ Browser automation was unavailable on the development device workspace, so the i
 - [Demo walkthrough](docs/demo.md)
 - [Experiment protocol](docs/experiment-protocol.md)
 - [Experiment manifests](experiments/README.md)
-- [Reports and measured dev results](reports/README.md)
+- [Reports and measured dev and held-out results](reports/README.md)
 - [Fixture corpus notes](fixtures/README.md)
+
+## Acknowledgments and AI assistance disclosure
+
+The project uses only the Python standard library at runtime, plus React, TypeScript, Vite, Vitest, and Testing Library for the local interface and tests. Implementation and documentation were produced with AI coding-assistant support (Capy) under the repository owner's direction and review. Every benchmark number, hash, and test result in this repository comes from executed commands and committed artifacts.
 
 ## License
 

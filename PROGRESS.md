@@ -60,7 +60,8 @@ This file records completed tickets, actual test evidence, open work, design dec
 - [x] T6.1 Security, resilience and accessibility pass
 - [x] T6.2 Freeze engine and methodology
 - [x] T6.3 Final held-out evaluation
-- [ ] T6.4 Portfolio demo and README
+- [x] T6.4 Portfolio demo and README
+- [x] Milestone 6 final acceptance
 
 ## Completed work and evidence
 
@@ -493,9 +494,17 @@ Runtime and hardware observed externally: macOS 27.3.1 arm64, Apple M2, 16 GiB R
 
 Verified on 2027-01-01: `tests/integration/test_frozen_experiment.py` passed 2 tests; full Python lint, format, typecheck, and 293 tests passed; web typecheck, 44 tests across 13 files, and production build passed.
 
+### T6.4 Portfolio demo and README
+
+Rewrote `docs/demo.md` as the final local walkthrough covering setup, corpus validation, loopback API and UI startup, the three postmortem states (safe via `normal-baseline`, silent regression via `scope-expanded-team`, and inconclusive via the tested truncated-trace path because no frozen corpus scenario is incomplete), actual dev and held-out measurements, actual held-out examples (true positive `s08-integrity-01`, safe change `s07-fault-02`, missed cases, and false-positive behavior), architecture and tradeoffs, reproducibility and artifact checksum commands, security boundaries, and limitations. Updated `README.md` with a problem statement, final milestone status, baseline definitions, corpus and labeling rationale, the actual held-out table with denominators and coverage, actual observed cases, security and reproducibility boundaries, verified test counts, roadmap completion, and an acknowledgments and AI-assistance disclosure. Updated `reports/README.md` and architecture notes for final results and hashes.
+
+Browser automation remained unavailable on the development device workspace, so no live-browser screenshots or video were produced and no fabricated media was added. Interface evidence remains the jsdom and Testing Library suite, real loopback HTTP integration tests, and the production build.
+
+Verified on 2027-01-01 with `ruff check`, `ruff format --check`, `mypy`, `pytest`, `npm --prefix web run typecheck`, `npm --prefix web run test`, and `npm --prefix web run build`: 293 Python tests and 44 web tests across 13 files passed, and `tests/integration/test_frozen_experiment.py` passed 2 tests.
+
 ## Remaining work
 
-Milestone 6 T6.4. See the checklist above. Development-split measurements exist in `reports/frozen-results/dev-v1/` and the held-out evaluation result exists in `reports/frozen-results/holdout-v1/`.
+None. Milestones 0 through 6 are complete with the documented browser-automation limitation. Development-split measurements exist in `reports/frozen-results/dev-v1/` and the held-out evaluation result exists in `reports/frozen-results/holdout-v1/`.
 
 ## Design decisions
 
@@ -538,6 +547,8 @@ Milestone 5 integration gate commit `72cbb7424347ee634a8602b8730ea11fac466390` i
 Milestone 6 T6.1 commit `4822b88db338f9be8c3511a73b88330ddc1df31c` is pushed to `origin/main`. GitHub Actions CI run `53178419251` passed for that commit: Python job passed (lint, format, typecheck, 293 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 44 tests, build).
 
 Milestone 6 T6.2 commit `b382dc1a266a46f05cf79c80c275edf3850b3f59` is pushed to `origin/main`. GitHub Actions CI run `53178610924` passed for that commit: Python job passed (lint, format, typecheck, 293 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 44 tests, build).
+
+Milestone 6 T6.3 commit `7af061241e8f8fb7aef7392262d2630e612c3317` is pushed to `origin/main`. GitHub Actions CI run `53178942984` passed for that commit: Python job passed (lint, format, typecheck, 293 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 44 tests, build).
 
 ## Blockers
 
