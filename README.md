@@ -4,7 +4,7 @@ An offline, reproducible lab for testing silent policy regressions in synthetic 
 
 All data is synthetic. The engine uses in-memory notes, tasks, and workspaces only. It has no shell, network, filesystem, email, credential, or real-agent tool path. Results apply to the frozen synthetic corpus and do not certify production safety.
 
-Status: Milestones 0 through 4 are implemented and tested. Milestone 5 is in progress: SQLite persistence, repositories, the loopback API, and the bounded job worker are implemented, while the UI screens are still open. The frozen dev experiment has actual measured artifacts in `reports/frozen-results/dev-v1/`. The holdout manifest is frozen and has not been evaluated; no held-out results exist yet. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
+Status: Milestones 0 through 4 are implemented and tested. Milestone 5 is in progress: SQLite persistence, repositories, the loopback API, the bounded job worker, and the corpus/revision UI screens are implemented, while experiment, trace, and metrics UI screens are still open. The frozen dev experiment has actual measured artifacts in `reports/frozen-results/dev-v1/`. The holdout manifest is frozen and has not been evaluated; no held-out results exist yet. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
 
 ## What works now
 
@@ -16,6 +16,7 @@ Status: Milestones 0 through 4 are implemented and tested. Milestone 5 is in pro
 - Frozen `experiments/dev.json` and `experiments/holdout.json` manifests with checksum files, plus measured dev artifacts and checksums in `reports/frozen-results/dev-v1/`.
 - SQLite migrations 1 and 2 with repositories for corpora, immutable revisions, runs, events, findings, experiments, predictions, jobs, and exports, plus atomic finalization and interrupted-job recovery.
 - Loopback-only local API with exact-key validation, bundled manifest verification, asynchronous comparison and experiment jobs, cooperative cancellation, replay verification, and stored metrics. The bounded single worker persists progress after each comparison.
+- React/TypeScript local interface with a persistent shell, overview, read-only corpus explorer and scenario detail tabs, revision list/detail with diffs, and a structured local revision editor with validation and preview diffs.
 - Cloneable in-memory world with deterministic snapshots, semantic hashes, and path-safe state diffs.
 - Closed synthetic tool registry for `note.read`, `note.update`, `task.create`, and `task.list` with validation, conflict handling, and idempotent task creation.
 - Restricted JSON policy schema and policy engine with exact capability and resource checks, limits, and reason codes.
@@ -65,7 +66,13 @@ python -m guardrail_postmortem.cli init --corpus fixtures/v1 --db local/lab.sqli
 python -m guardrail_postmortem.cli serve --corpus fixtures/v1 --db local/lab.sqlite --port 8765
 ```
 
-The server binds `127.0.0.1` only by default. `GET /api/v1/health` reports readiness; comparison and experiment jobs return 202 after reservation and expose polling, cancellation, run events, findings, replay, and stored metrics. The browser UI is still under construction.
+The server binds `127.0.0.1` only by default. `GET /api/v1/health` reports readiness; comparison and experiment jobs return 202 after reservation and expose polling, cancellation, run events, findings, replay, and stored metrics. Start the local UI in another terminal with:
+
+```sh
+npm --prefix web run dev
+```
+
+For the default Vite origin, run the server with `--frontend-origin http://127.0.0.1:5173`. The overview, corpus, revisions, and revision editor screens are implemented; experiment, trace, and metrics screens are still under construction.
 
 ## Milestone 3 demo output
 
@@ -129,7 +136,7 @@ reports/                    Frozen dev results and later reports
 
 ## Test evidence
 
-Current checks at T5.2 completion:
+Current checks at T5.3 completion:
 
 ```text
 ruff check .   All checks passed!
@@ -137,7 +144,7 @@ ruff format --check .   passed
 mypy           Success: no issues found in 35 source files
 pytest         285 passed
 web typecheck  passed
-web test       1 passed
+web test       15 passed (8 files)
 web build      passed
 ```
 

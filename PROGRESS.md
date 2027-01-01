@@ -49,7 +49,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 
 - [x] T5.1 SQLite migrations and repositories
 - [x] T5.2 Local API and worker
-- [ ] T5.3 UI shell, corpus, revisions
+- [x] T5.3 UI shell, corpus, revisions
 - [ ] T5.4 Experiment builder and result tables
 - [ ] T5.5 Trace and counterexample UI
 - [ ] T5.6 Metrics and exports
@@ -412,6 +412,16 @@ Tests cover health and corpus/revision review, local immutable revision creation
 
 Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, and `pytest`: 285 tests passed.
 
+### T5.3 UI shell, corpus, revisions
+
+Added the React/TypeScript application shell with persistent sidebar navigation, corpus version/digest and engine metadata header, local/offline badge, skip link, route-change focus on the main landmark, synthetic-data notice, and accessible loading/error/empty states. Added hash routing with query-state preservation and return links, plus a typed fetch client with actionable network errors. Added `GET /corpora/{id}/stats` for actual corpus counts, family and split distributions, public label balance, and editor resource options.
+
+Implemented the Overview screen with the exact worked-example pair (`s01-agenda-01`, fixture normal-baseline and scope-expanded-team revisions, seed 7), duplicate-submit protection, actual corpus/revision/experiment cards, conditional latest metric with denominator, latest experiments table, and three-step explanation. Implemented the read-only Corpus explorer with combined family/split/search/labeled filters, sortable table headers, reset filters, dataset stats, manifest JSON download, and scenario detail tabs for initial world, task script, expected contract, fault schedule, and provenance with arrow-key tab navigation and a not-found page. Implemented revision listing with provenance categories and search, revision detail with config, effective rules, parent diff, and compare selectors, and a local-only revision editor with structured allow-rule/resource fields, limits, execution flags, schema-limited JSON view, validation, inline field errors, preview diff, stale-validation save blocking, and immutable save navigation.
+
+Added jsdom and Testing Library dev dependencies pinned in `web/package.json` and `web/package-lock.json`. UI tests cover route parsing, policy preview diffs, validation error mapping, combined corpus filters and reset/return links, scenario tabs and keyboard navigation, revision filtering, editor invalid-schema errors, stale validation, single save, malformed JSON rejection, and shell focus management.
+
+Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, `pytest`, `npm --prefix web run typecheck`, `npm --prefix web run test`, and `npm --prefix web run build`: 285 Python tests and 15 web tests passed. Browser automation was unavailable on this device workspace, so visual verification was not performed here.
+
 ## Remaining work
 
 Milestones 5 and 6. See the checklist above. Development-split measurements exist in `reports/frozen-results/dev-v1/`; no held-out results exist yet.
@@ -441,6 +451,8 @@ Milestone 4 commit `3cc2d2c31bddbb468dc6218e64d39052d8412b80` is pushed to `orig
 Milestone 4 final commit `09d223d798936e31df92c46782b62e14019d3d68` is pushed to `origin/main`. GitHub Actions CI run `53170223579` passed for commit `09d223d798936e31df92c46782b62e14019d3d68`: Python job passed (lint, format, typecheck, 271 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 1 test, build). The same non-blocking Node.js 20 annotations remain; jobs completed on Node 24.
 
 Milestone 5 T5.1 commit `cc888319cc67e46946b5e4bc2f92353282226dcf` is pushed to `origin/main`. GitHub Actions CI run `53171162931` passed for that commit: Python job passed (lint, format, typecheck, 277 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 1 test, build).
+
+Milestone 5 T5.2 commit `575564cbe19a04bb18938308748db4e88faec997` is pushed to `origin/main`. GitHub Actions CI run `53172750845` passed for that commit: Python job passed (lint, format, typecheck, 285 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 1 test, build).
 
 ## Blockers
 

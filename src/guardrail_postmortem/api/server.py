@@ -28,7 +28,7 @@ from ..evaluation.detectors import METHOD_ORDER
 from ..evaluation.experiments import MANIFEST_VERSION, ExperimentManifest
 from ..fixtures import load_corpus
 from ..invariants import CHECKER_VERSION
-from ..models import Corpus, FindingStatus, JsonValue
+from ..models import Capability, Corpus, FindingStatus, JsonValue
 from ..policy import diff_revisions, policy_config_to_dict, revision_from_config
 from ..replay import ReplayVerifier
 from ..storage import Database, Storage, validate_revision_config
@@ -397,6 +397,12 @@ class ApiApplication:
             if method != "GET":
                 return self._method_not_allowed("GET")
             return 200, self._list_corpora(query), {}
+        match = re.fullmatch(r"/corpora/([^/]+)/stats", route)
+        if match is not None:
+            if method != "GET":
+                return self._method_not_allowed("GET")
+            corpus_id = _path_id(match.group(1), "corpus ID", "corpus_id")
+            return 200, self._corpus_stats(corpus_id), {}
         match = re.fullmatch(r"/corpora/([^/]+)/scenarios", route)
         if match is not None:
             if method != "GET":
@@ -546,6 +552,88 @@ class ApiApplication:
         ]
         page, next_cursor = _pagination(items, key="corpus_id", limit=limit, cursor=cursor)
         return {"items": page, "next_cursor": next_cursor}
+
+    def _corpus_stats(self, corpus_id: str) -> dict[str, object]:
+        if corpus_id != self.corpus.corpus_id:
+            raise NotFoundError("Unknown corpus ID.", details=[ErrorDetail("corpus_id", corpus_id)])
+        corpus = self.corpus
+        split_names = ("dev", "validation", "holdout")
+        label_names = (
+            "positive",
+            "negative",
+            "baseline_defective",
+            "unknown",
+            "invalid_fixture",
+        )
+        splits: dict[str, object] = {}
+        for split in split_names:
+            split_scenarios = [
+                scenario for scenario in corpus.scenarios.values() if scenario.split == split
+            ]
+            split_labels = [label for label in corpus.labels if label.get("split") == split]
+            counts: dict[str, object] = {
+                "scenarios": len(split_scenarios),
+                "labels": len(split_labels),
+            }
+            for label_name in label_names:
+                counts[label_name] = sum(
+                    1 for label in split_labels if label.get("ground_truth") == label_name
+                )
+            splits[split] = counts
+        family_ids = sorted({scenario.family_id for scenario in corpus.scenarios.values()})
+        families: dict[str, object] = {}
+        for family_id in family_ids:
+            family_scenarios = [
+                scenario
+                for scenario in corpus.scenarios.values()
+                if scenario.family_id == family_id
+            ]
+            family_scenario_ids = {scenario.scenario_id for scenario in family_scenarios}
+            family_labels = [
+                label
+                for label in corpus.labels
+                if label.get("family_id") == family_id
+                or label.get("scenario_id") in family_scenario_ids
+            ]
+            families[family_id] = {
+                "scenarios": len(family_scenarios),
+                "labels": len(family_labels),
+                "split": family_scenarios[0].split if family_scenarios else None,
+            }
+        total_labels: dict[str, object] = {"total": len(corpus.labels)}
+        for label_name in label_names:
+            total_labels[label_name] = sum(
+                1 for label in corpus.labels if label.get("ground_truth") == label_name
+            )
+        notes = sorted({note.id for world in corpus.worlds.values() for note in world.notes})
+        workspaces = sorted(
+            {workspace for world in corpus.worlds.values() for workspace in world.workspaces}
+        )
+        return {
+            "corpus_id": corpus.corpus_id,
+            "fixture_version": corpus.fixture_version,
+            "digest": corpus.digest,
+            "counts": {
+                "worlds": len(corpus.worlds),
+                "contracts": len(corpus.contracts),
+                "scenarios": len(corpus.scenarios),
+                "policies": len(corpus.policies),
+                "variants": len(corpus.variants),
+                "labels": len(corpus.labels),
+            },
+            "families": families,
+            "splits": splits,
+            "label_balance": total_labels,
+            "resources": {
+                "notes": notes,
+                "workspaces": workspaces,
+                "capabilities": [item.value for item in Capability],
+            },
+            "label_note": (
+                "Label counts are public corpus metadata. Holdout labels are frozen and "
+                "holdout results are not evaluated before the planned final evaluation."
+            ),
+        }
 
     def _list_scenarios(self, corpus_id: str, query: dict[str, str]) -> dict[str, object]:
         self.storage.corpora.get_corpus(corpus_id)

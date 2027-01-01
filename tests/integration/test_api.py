@@ -157,6 +157,18 @@ def test_api_health_corpus_and_revision_review(tmp_path: Path) -> None:
         assert len(corpora["items"]) == 1
         assert corpora["items"][0]["corpus_id"] == corpus.corpus_id
 
+        status, stats, _ = _request(base, "GET", "/api/v1/corpora/guardrail-fixtures-v1/stats")
+        assert status == 200
+        assert stats["counts"]["scenarios"] == 40
+        assert stats["counts"]["labels"] == 102
+        assert stats["splits"]["holdout"]["labels"] == 22
+        assert stats["label_balance"]["positive"] == 48
+        assert stats["resources"]["notes"][0] == "note.archive.readonly"
+        assert "Holdout labels are frozen" in stats["label_note"]
+        status, unknown_stats, _ = _request(base, "GET", "/api/v1/corpora/other/stats")
+        assert status == 404
+        assert unknown_stats["error"]["code"] == "NOT_FOUND"
+
         status, scenarios, _ = _request(
             base,
             "GET",
