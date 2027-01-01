@@ -85,7 +85,7 @@ def _small_manifest(corpus: Any) -> Any:
 def test_database_migrations_are_idempotent_and_complete(tmp_path: Path) -> None:
     db_path = tmp_path / "migrate.sqlite"
     db = Database(db_path)
-    assert db.schema_version() == 1
+    assert db.schema_version() == 2
     tables = set(db.table_names())
     assert {
         "schema_migrations",
@@ -101,17 +101,18 @@ def test_database_migrations_are_idempotent_and_complete(tmp_path: Path) -> None
         "comparisons",
         "predictions",
         "exports",
+        "jobs",
     } <= tables
     with db.connection() as conn:
         assert conn.execute("PRAGMA foreign_keys").fetchone()[0] == 1
         migration_rows = conn.execute("SELECT version FROM schema_migrations").fetchall()
-        assert [int(row["version"]) for row in migration_rows] == [1]
+        assert [int(row["version"]) for row in migration_rows] == [1, 2]
     db.close()
     reopened = Database(db_path)
-    assert reopened.schema_version() == 1
+    assert reopened.schema_version() == 2
     with reopened.connection() as conn:
         migration_rows = conn.execute("SELECT version FROM schema_migrations").fetchall()
-        assert [int(row["version"]) for row in migration_rows] == [1]
+        assert [int(row["version"]) for row in migration_rows] == [1, 2]
     reopened.close()
 
 

@@ -8,7 +8,7 @@ Guardrail Postmortem is an offline, reproducible lab for comparing two versions 
 
 ```mermaid
 flowchart TD
-    UI[Local React UI] --> API[FastAPI and CLI]
+    UI[Local React UI] --> API[Loopback HTTP API and CLI]
     API --> Coordinator[Experiment coordinator]
     Coordinator --> Corpus[Frozen synthetic corpus]
     Coordinator --> Storage[SQLite repositories]
@@ -39,7 +39,8 @@ flowchart TD
 - `replay.py` reconstructs recorded state from a verified trace without invoking the harness or tool registry.
 - `comparison.py` aligns baseline and candidate evaluations without inventing findings.
 - `evaluation/detectors.py` implements the B0 crash-only, B1 task-only, and P1 invariant-check detectors without label access. `evaluation/metrics.py` computes confusion matrices, coverage, rates, Wilson intervals, subgroup filters, and family-cluster paired bootstrap intervals. `evaluation/experiments.py` validates manifests, runs deterministic batches, reruns a fixed reproducibility subset, joins labels only after predictions exist, and writes checksummed artifacts.
-- `storage/` owns SQLite migration 1, `Database` transactions, and repositories for corpora, revisions, runs, findings, experiments, predictions, and exports. Parameterized SQL only; writes are atomic transactions.
+- `storage/` owns SQLite migrations 1 and 2, `Database` transactions, and repositories for corpora, revisions, runs, findings, experiments, predictions, jobs, and exports. Parameterized SQL only; writes are atomic transactions.
+- `api/` owns the loopback-only HTTP server, exact-key request validation, status mapping, and the bounded single job worker with cooperative cancellation.
 - `api/` validates HTTP input and coordinates storage and jobs. It does not interpret policy.
 - `reporting/postmortem.py` builds evidence-backed postmortems from comparisons, findings, traces, and revision diffs without inventing findings.
 
@@ -70,7 +71,7 @@ The runner uses fixture-defined structured proposals instead of a language model
 
 Implemented modules: `models.py`, `canonical.py`, `validation.py`, `errors.py`, `world.py`, `tools.py`, `policy.py`, `clock.py`, `trace.py`, `replay.py`, `comparison.py`, `harness.py`, `fixtures.py`, `mutation.py`, `invariants/`, `evaluation/detectors.py`, `evaluation/metrics.py`, `evaluation/experiments.py`, `storage/`, `reporting/`, and `cli.py`. Tests cover canonical hashing, policy schema, fixture validation, expanded corpus and split validation, world isolation and diffs, all four tool contracts, safety boundaries, policy evaluation, script execution, deterministic faults, task predicates, typed traces and tamper detection, recorded replay without tool calls, immutable revisions and diffs, pair comparison, mutation generation, all ten independent invariants, incomplete evidence handling, postmortem outcomes and attribution, baseline detector decisions and abstentions, label isolation, hand-calculated metrics, zero denominators, Wilson intervals, family-cluster bootstrap, experiment manifest validation, cancellation, reproducibility reruns, artifact checksums, and CLI commands.
 
-Not yet implemented: REST API, worker endpoints, and full UI pages. The web package currently contains a tested static shell.
+Not yet implemented: full UI pages. The REST API, worker endpoints, replay, and metrics endpoints are implemented over SQLite storage. The web package currently contains a tested static shell.
 
 ## Related documents
 

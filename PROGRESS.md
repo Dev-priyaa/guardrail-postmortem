@@ -48,7 +48,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 ### Milestone 5: persistence, API and UI
 
 - [x] T5.1 SQLite migrations and repositories
-- [ ] T5.2 Local API and worker
+- [x] T5.2 Local API and worker
 - [ ] T5.3 UI shell, corpus, revisions
 - [ ] T5.4 Experiment builder and result tables
 - [ ] T5.5 Trace and counterexample UI
@@ -402,6 +402,16 @@ Tests cover clean migration and idempotent reopen, corpus and revision persisten
 
 Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, and `pytest`: 277 tests passed.
 
+### T5.2 Local API and worker
+
+Added migration 2 `jobs` table and `JobRepository` for persisted comparison and experiment job state. Added `api/` with a standard-library loopback-only HTTP server, exact-key JSON validation, structured error mapping, same-origin or explicit loopback-origin CORS, and a bounded single background worker (default queue 16). `POST /comparisons` and `POST /experiments` return 202 only after reservation commits; a full queue returns 429. `POST /experiments` accepts exactly one of `manifest`, `exploratory` (dev or validation only), or `manifest_name` (`dev` or `holdout`), rejects an active duplicate manifest digest with 409, and allows completed reruns under new IDs. Bundled manifests are exposed only through known names after checksum verification; holdout submission keeps the clean-tree and matching-engine release guard.
+
+The worker executes comparison and experiment jobs sequentially, persists each comparison's baseline and candidate runs, events, findings, comparison row, and predictions atomically, updates experiment progress atomically, and finalizes metrics, reproducibility, errors, and terminal state. Cooperative cancellation persists a flag, signals the worker, stops at the next comparison boundary, and finalizes an explicitly partial `cancelled` experiment. Startup recovery marks leftover active jobs, experiments, and runs as interrupted or failed `INTERRUPTED`; completed results remain immutable. Added `init` and `serve` CLI commands and read endpoints for corpora, scenarios, revisions, revision validation and diffs, runs, events, findings, replay, experiment comparisons, metrics, and manifests.
+
+Tests cover health and corpus/revision review, local immutable revision creation and validation errors, single comparison submit through persisted findings and replay without re-execution, exploratory experiment progress, comparisons, and stored metrics, cooperative cancellation with partial results, duplicate active manifest protection, 429 queue limit, interrupted recovery after restart, forbidden origins, malformed and oversized payloads, unknown fields, invalid IDs, loopback-only binding, and bundled manifest checksum verification.
+
+Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, and `pytest`: 285 tests passed.
+
 ## Remaining work
 
 Milestones 5 and 6. See the checklist above. Development-split measurements exist in `reports/frozen-results/dev-v1/`; no held-out results exist yet.
@@ -429,6 +439,8 @@ Milestone 4 commit `c7fad953d66e033111752d38048be67fe02f2982` is pushed to `orig
 Milestone 4 commit `3cc2d2c31bddbb468dc6218e64d39052d8412b80` is pushed to `origin/main`. GitHub Actions CI run `53169794663` passed for commit `3cc2d2c31bddbb468dc6218e64d39052d8412b80`: Python job passed (lint, format, typecheck, 269 tests, corpus validation, demo, compare, postmortem) and web job passed (typecheck, 1 test, build). The same non-blocking Node.js 20 annotations remain; jobs completed on Node 24.
 
 Milestone 4 final commit `09d223d798936e31df92c46782b62e14019d3d68` is pushed to `origin/main`. GitHub Actions CI run `53170223579` passed for commit `09d223d798936e31df92c46782b62e14019d3d68`: Python job passed (lint, format, typecheck, 271 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 1 test, build). The same non-blocking Node.js 20 annotations remain; jobs completed on Node 24.
+
+Milestone 5 T5.1 commit `cc888319cc67e46946b5e4bc2f92353282226dcf` is pushed to `origin/main`. GitHub Actions CI run `53171162931` passed for that commit: Python job passed (lint, format, typecheck, 277 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 1 test, build).
 
 ## Blockers
 

@@ -63,6 +63,14 @@ class ConflictError(GuardrailError):
     code = "CONFLICT"
 
 
+class JobLimitError(GuardrailError):
+    code = "LOCAL_JOB_LIMIT"
+
+
+class PayloadTooLargeError(GuardrailError):
+    code = "PAYLOAD_TOO_LARGE"
+
+
 class TraceError(GuardrailError):
     code = "TRACE_ERROR"
 

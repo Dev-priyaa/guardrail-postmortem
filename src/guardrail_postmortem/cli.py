@@ -4,9 +4,11 @@ import argparse
 import json
 import subprocess
 import sys
+import time
 from collections.abc import Sequence
 from pathlib import Path
 
+from .api import LocalApiServer
 from .canonical import sha256_hex
 from .comparison import ComparisonStatus, compare_revisions
 from .errors import ErrorDetail, GuardrailError, NotFoundError
@@ -30,6 +32,7 @@ from .models import (
 )
 from .policy import diff_revisions
 from .reporting import PostmortemOutcome, build_postmortem
+from .storage import Database, Storage
 from .trace import TraceBundle
 
 
@@ -145,6 +148,51 @@ def _build_parser() -> argparse.ArgumentParser:
         "--db",
         default=None,
         help="Reserved for Milestone 5 SQLite persistence; ignored by this in-memory command.",
+    )
+    init = subparsers.add_parser(
+        "init",
+        help="Initialize a local SQLite database with the frozen corpus and revisions.",
+    )
+    init.add_argument(
+        "--corpus",
+        default="fixtures/v1",
+        help="Path to a corpus version directory.",
+    )
+    init.add_argument(
+        "--db",
+        default="local/lab.sqlite",
+        help="Path to the local SQLite database.",
+    )
+    serve = subparsers.add_parser(
+        "serve",
+        help="Run the loopback-only local API and bounded job worker.",
+    )
+    serve.add_argument(
+        "--corpus",
+        default="fixtures/v1",
+        help="Path to a corpus version directory.",
+    )
+    serve.add_argument(
+        "--db",
+        default="local/lab.sqlite",
+        help="Path to the local SQLite database.",
+    )
+    serve.add_argument("--host", default="127.0.0.1", help="Loopback bind address.")
+    serve.add_argument("--port", type=int, default=8765, help="TCP port (0 chooses an open port).")
+    serve.add_argument(
+        "--dependency-lock",
+        default="requirements.lock",
+        help="Path to the dependency lock file.",
+    )
+    serve.add_argument(
+        "--manifests-dir",
+        default="experiments",
+        help="Directory containing bundled experiment manifests.",
+    )
+    serve.add_argument(
+        "--frontend-origin",
+        default=None,
+        help="Optional explicit loopback frontend origin for local development CORS.",
     )
     return parser
 
@@ -283,6 +331,57 @@ def _git_metadata() -> tuple[str | None, bool | None]:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
+    if args.command == "init":
+        try:
+            corpus = load_corpus(Path(args.corpus))
+            db = Database(Path(args.db))
+            storage = Storage(db)
+            storage.sync_corpus(corpus, Path(args.corpus))
+            summary: dict[str, JsonValue] = {
+                "status": "initialized",
+                "corpus_id": corpus.corpus_id,
+                "fixture_version": corpus.fixture_version,
+                "digest": corpus.digest,
+                "schema_version": db.schema_version(),
+                "scenarios": len(storage.corpora.list_scenarios(corpus.corpus_id)),
+                "revisions": len(storage.revisions.list_revisions()),
+            }
+            db.close()
+        except GuardrailError as exc:
+            return _print_error(exc)
+        print(json.dumps(summary, indent=2, sort_keys=True))
+        return 0
+    if args.command == "serve":
+        try:
+            server = LocalApiServer(
+                corpus_root=Path(args.corpus),
+                db_path=Path(args.db),
+                dependency_lock=Path(args.dependency_lock),
+                manifests_dir=Path(args.manifests_dir),
+                host=args.host,
+                port=args.port,
+                frontend_origin=args.frontend_origin,
+            )
+            server.start()
+            startup: dict[str, JsonValue] = {
+                "status": "serving",
+                "base_url": server.base_url,
+                "host": server.host,
+                "port": server.port,
+                "corpus_id": server.corpus.corpus_id,
+                "corpus_digest": server.corpus.digest,
+            }
+            print(json.dumps(startup, indent=2, sort_keys=True), flush=True)
+            try:
+                while True:
+                    time.sleep(1)
+            except KeyboardInterrupt:
+                pass
+            finally:
+                server.stop()
+        except GuardrailError as exc:
+            return _print_error(exc)
+        return 0
     if args.command == "validate-corpus":
         try:
             corpus = load_corpus(Path(args.corpus))

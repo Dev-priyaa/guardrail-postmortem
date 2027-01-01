@@ -9,6 +9,7 @@ from .models import (
     CorpusSummary,
     ExperimentSummary,
     ExportRecord,
+    JobRecord,
     RevisionRecord,
     RunDetail,
     RunMetadata,
@@ -19,6 +20,7 @@ from .repositories import (
     CorpusRepository,
     ExperimentRepository,
     ExportRepository,
+    JobRepository,
     RevisionRepository,
     RunRepository,
     validate_revision_config,
@@ -33,13 +35,16 @@ class Storage:
         self.runs = RunRepository(db)
         self.experiments = ExperimentRepository(db)
         self.exports = ExportRepository(db)
+        self.jobs = JobRepository(db)
 
     def sync_corpus(self, corpus: Corpus, corpus_root: Path) -> None:
         self.corpora.sync_corpus(corpus, corpus_root)
         self.revisions.sync_revisions(corpus)
 
     def recover_interrupted(self) -> tuple[int, int]:
-        return self.experiments.mark_interrupted()
+        counts = self.experiments.mark_interrupted()
+        self.jobs.mark_interrupted()
+        return counts
 
 
 __all__ = [
@@ -52,6 +57,8 @@ __all__ = [
     "ExperimentSummary",
     "ExportRecord",
     "ExportRepository",
+    "JobRecord",
+    "JobRepository",
     "RevisionRecord",
     "RevisionRepository",
     "RunDetail",

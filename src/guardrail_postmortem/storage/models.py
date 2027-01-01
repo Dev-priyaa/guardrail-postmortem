@@ -237,6 +237,36 @@ class ExperimentSummary:
 
 
 @dataclass(frozen=True, slots=True)
+class JobRecord:
+    id: str
+    kind: str
+    experiment_id: str | None
+    status: str
+    request: dict[str, JsonValue]
+    result: dict[str, JsonValue] | None
+    error: dict[str, JsonValue] | None
+    cancel_requested: bool
+    created_at: str
+    started_at: str | None
+    finished_at: str | None
+
+    def to_dict(self) -> dict[str, JsonValue]:
+        return {
+            "job_id": self.id,
+            "kind": self.kind,
+            "experiment_id": self.experiment_id,
+            "status": self.status,
+            "request": self.request,
+            "result": self.result,
+            "error": self.error,
+            "cancel_requested": self.cancel_requested,
+            "created_at": self.created_at,
+            "started_at": self.started_at,
+            "finished_at": self.finished_at,
+        }
+
+
+@dataclass(frozen=True, slots=True)
 class ExportRecord:
     id: str
     experiment_id: str

@@ -4,7 +4,7 @@ An offline, reproducible lab for testing silent policy regressions in synthetic 
 
 All data is synthetic. The engine uses in-memory notes, tasks, and workspaces only. It has no shell, network, filesystem, email, credential, or real-agent tool path. Results apply to the frozen synthetic corpus and do not certify production safety.
 
-Status: Milestones 0 through 4 are implemented and tested. Milestone 5 is in progress: SQLite persistence and repositories are implemented, while the local API, worker, and UI screens are still open. The frozen dev experiment has actual measured artifacts in `reports/frozen-results/dev-v1/`. The holdout manifest is frozen and has not been evaluated; no held-out results exist yet. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
+Status: Milestones 0 through 4 are implemented and tested. Milestone 5 is in progress: SQLite persistence, repositories, the loopback API, and the bounded job worker are implemented, while the UI screens are still open. The frozen dev experiment has actual measured artifacts in `reports/frozen-results/dev-v1/`. The holdout manifest is frozen and has not been evaluated; no held-out results exist yet. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
 
 ## What works now
 
@@ -14,7 +14,8 @@ Status: Milestones 0 through 4 are implemented and tested. Milestone 5 is in pro
 - Metric library with confusion matrices, coverage, conservative recall, subgroup filters, Wilson intervals, and fixed-seed paired cluster bootstrap by scenario family.
 - Deterministic experiment runner with validated manifests, frozen holdout guards, label-isolated predictions, reproducibility reruns, cancellation and error rows, and checksummed artifact output.
 - Frozen `experiments/dev.json` and `experiments/holdout.json` manifests with checksum files, plus measured dev artifacts and checksums in `reports/frozen-results/dev-v1/`.
-- SQLite migration 1 and repositories for corpora, immutable revisions, runs, events, findings, experiments, predictions, and exports with atomic finalization and interrupted-job recovery.
+- SQLite migrations 1 and 2 with repositories for corpora, immutable revisions, runs, events, findings, experiments, predictions, jobs, and exports, plus atomic finalization and interrupted-job recovery.
+- Loopback-only local API with exact-key validation, bundled manifest verification, asynchronous comparison and experiment jobs, cooperative cancellation, replay verification, and stored metrics. The bounded single worker persists progress after each comparison.
 - Cloneable in-memory world with deterministic snapshots, semantic hashes, and path-safe state diffs.
 - Closed synthetic tool registry for `note.read`, `note.update`, `task.create`, and `task.list` with validation, conflict handling, and idempotent task creation.
 - Restricted JSON policy schema and policy engine with exact capability and resource checks, limits, and reason codes.
@@ -26,7 +27,7 @@ Status: Milestones 0 through 4 are implemented and tested. Milestone 5 is in pro
 - Pair comparison aligned by correlation ID and event kind, with semantic field whitelists, divergence classification, task delta, and inconclusive evidence handling.
 - Independent invariant engine implementing INV-01 through INV-10 over traces and frozen expected contracts, with explicit incomplete-evidence handling and task/invariant verdict separation.
 - Evidence-backed postmortems with new findings, baseline defect handling, earliest evidence, revision diffs, and rule attribution only when a logged rule ID matches a changed allow-rule path.
-- CLI commands `validate-corpus`, `demo`, `compare`, and `postmortem`.
+- CLI commands `validate-corpus`, `demo`, `compare`, `postmortem`, `evaluate`, `init`, and `serve`.
 
 ## Quickstart
 
@@ -57,7 +58,14 @@ python -m guardrail_postmortem.cli postmortem --corpus fixtures/v1 --scenario s0
 python -m guardrail_postmortem.cli evaluate --manifest experiments/dev.json --corpus fixtures/v1 --dependency-lock requirements.lock
 ```
 
-Add `--out /tmp/dev-v1-repro` to the `evaluate` command to write checksummed artifacts to a new directory; existing directories are rejected. The `--db` option is accepted for forward compatibility. SQLite persistence is added in Milestone 5, so these commands run in memory and create no database file.
+Add `--out /tmp/dev-v1-repro` to the `evaluate` command to write checksummed artifacts to a new directory; existing directories are rejected. The `demo`, `compare`, `postmortem`, and `evaluate` commands still run in memory; `--db` is accepted for forward compatibility. Initialize and serve the persisted local API with:
+
+```sh
+python -m guardrail_postmortem.cli init --corpus fixtures/v1 --db local/lab.sqlite
+python -m guardrail_postmortem.cli serve --corpus fixtures/v1 --db local/lab.sqlite --port 8765
+```
+
+The server binds `127.0.0.1` only by default. `GET /api/v1/health` reports readiness; comparison and experiment jobs return 202 after reservation and expose polling, cancellation, run events, findings, replay, and stored metrics. The browser UI is still under construction.
 
 ## Milestone 3 demo output
 
@@ -110,7 +118,7 @@ The invariant oracle lives in the fixture corpus and is separate from the policy
 ## Repository layout
 
 ```text
-src/guardrail_postmortem/   Python engine, CLI, and later API/storage
+src/guardrail_postmortem/   Python engine, CLI, loopback API, and SQLite storage
 fixtures/v1/                Frozen synthetic corpus
 tests/                      Unit, property, integration, golden, and E2E tests
 web/                        React, TypeScript, and Vite local UI shell
@@ -121,13 +129,13 @@ reports/                    Frozen dev results and later reports
 
 ## Test evidence
 
-Current checks at T5.1 completion:
+Current checks at T5.2 completion:
 
 ```text
 ruff check .   All checks passed!
 ruff format --check .   passed
-mypy           Success: no issues found in 32 source files
-pytest         277 passed
+mypy           Success: no issues found in 35 source files
+pytest         285 passed
 web typecheck  passed
 web test       1 passed
 web build      passed

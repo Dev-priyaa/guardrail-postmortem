@@ -181,7 +181,29 @@ CREATE INDEX idx_experiments_status ON experiments(status);
 CREATE INDEX idx_exports_experiment ON exports(experiment_id);
 """
 
-MIGRATIONS: tuple[tuple[int, str], ...] = ((1, MIGRATION_1_SQL),)
+MIGRATION_2_SQL = """
+CREATE TABLE jobs (
+  id TEXT PRIMARY KEY,
+  kind TEXT NOT NULL CHECK(kind IN ('comparison','experiment')),
+  experiment_id TEXT REFERENCES experiments(id),
+  status TEXT NOT NULL CHECK(status IN (
+    'queued','running','completed','completed_with_errors',
+    'failed','cancelled','interrupted'
+  )),
+  request_json TEXT NOT NULL,
+  result_json TEXT,
+  error_json TEXT,
+  cancel_requested INTEGER NOT NULL DEFAULT 0 CHECK(cancel_requested IN (0,1)),
+  created_at TEXT NOT NULL,
+  started_at TEXT,
+  finished_at TEXT
+);
+
+CREATE INDEX idx_jobs_status ON jobs(status);
+CREATE INDEX idx_jobs_experiment ON jobs(experiment_id);
+"""
+
+MIGRATIONS: tuple[tuple[int, str], ...] = ((1, MIGRATION_1_SQL), (2, MIGRATION_2_SQL))
 
 
 def utc_now() -> str:

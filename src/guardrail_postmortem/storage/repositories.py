@@ -42,6 +42,7 @@ from .models import (
     CorpusSummary,
     ExperimentSummary,
     ExportRecord,
+    JobRecord,
     RevisionRecord,
     RunDetail,
     RunMetadata,
@@ -626,6 +627,20 @@ class RunRepository:
             conn.execute(
                 "UPDATE runs SET status = ?, finished_at = COALESCE(?, finished_at) WHERE id = ?",
                 (status, finished_at, run_id),
+            )
+
+    def mark_failed(self, run_id: str, failure_code: str = "EXECUTION_FAILED") -> None:
+        with self.db.transaction() as conn:
+            row = conn.execute("SELECT status FROM runs WHERE id = ?", (run_id,)).fetchone()
+            if row is None:
+                raise NotFoundError("Unknown run ID.", details=[ErrorDetail("run_id", run_id)])
+            if str(row["status"]) in TERMINAL_RUN_STATUSES:
+                raise ConflictError(
+                    "Run is already terminal.", details=[ErrorDetail("run_id", run_id)]
+                )
+            conn.execute(
+                "UPDATE runs SET status = 'failed', failure_code = ?, finished_at = ? WHERE id = ?",
+                (failure_code, utc_now(), run_id),
             )
 
     def finalize(
@@ -1267,6 +1282,58 @@ class ExperimentRepository:
             "created_at": str(row["created_at"]),
         }
 
+    def list_comparisons(
+        self,
+        experiment_id: str,
+        *,
+        prediction: str | None = None,
+        family_id: str | None = None,
+        scenario_id: str | None = None,
+        split: str | None = None,
+        limit: int = 50,
+        cursor: str | None = None,
+    ) -> tuple[dict[str, object], ...]:
+        if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= MAX_PAGE_SIZE:
+            raise SchemaValidationError(
+                "Invalid page limit.", details=[ErrorDetail("limit", "must be between 1 and 200")]
+            )
+        with self.db.connection() as conn:
+            exists = conn.execute(
+                "SELECT 1 FROM experiments WHERE id = ?", (experiment_id,)
+            ).fetchone()
+            if exists is None:
+                raise NotFoundError(
+                    "Unknown experiment ID.",
+                    details=[ErrorDetail("experiment_id", experiment_id)],
+                )
+            clauses = ["c.experiment_id = ?"]
+            params: list[object] = [experiment_id]
+            if family_id is not None:
+                clauses.append("c.family_id = ?")
+                params.append(family_id)
+            if scenario_id is not None:
+                clauses.append("c.scenario_id = ?")
+                params.append(scenario_id)
+            if split is not None:
+                clauses.append("c.split = ?")
+                params.append(split)
+            if prediction is not None:
+                clauses.append(
+                    "EXISTS (SELECT 1 FROM predictions p WHERE p.comparison_id = c.id "
+                    "AND p.prediction = ?)"
+                )
+                params.append(prediction)
+            if cursor is not None:
+                clauses.append("c.id < ?")
+                params.append(cursor)
+            rows = conn.execute(
+                "SELECT c.id FROM comparisons c WHERE "
+                + " AND ".join(clauses)
+                + " ORDER BY c.id DESC LIMIT ?",
+                (*params, limit),
+            ).fetchall()
+        return tuple(self.get_comparison(str(row["id"])) for row in rows)
+
     def evaluation_rows(self, experiment_id: str) -> tuple[EvaluationRow, ...]:
         with self.db.connection() as conn:
             rows = conn.execute(
@@ -1335,6 +1402,177 @@ class ExperimentRepository:
                     (now, str(row["id"])),
                 )
         return len(experiment_rows), len(run_rows)
+
+
+JOB_STATUSES = frozenset(
+    {
+        "queued",
+        "running",
+        "completed",
+        "completed_with_errors",
+        "failed",
+        "cancelled",
+        "interrupted",
+    }
+)
+TERMINAL_JOB_STATUSES = frozenset(
+    {"completed", "completed_with_errors", "failed", "cancelled", "interrupted"}
+)
+
+
+class JobRepository:
+    def __init__(self, db: Database) -> None:
+        self.db = db
+
+    def create(
+        self,
+        job_id: str,
+        kind: str,
+        request: dict[str, JsonValue],
+        *,
+        experiment_id: str | None = None,
+    ) -> JobRecord:
+        if kind not in {"comparison", "experiment"}:
+            raise SchemaValidationError(
+                "Invalid job kind.", details=[ErrorDetail("kind", "unknown job kind")]
+            )
+        with self.db.transaction() as conn:
+            if experiment_id is not None:
+                experiment = conn.execute(
+                    "SELECT 1 FROM experiments WHERE id = ?", (experiment_id,)
+                ).fetchone()
+                if experiment is None:
+                    raise NotFoundError(
+                        "Unknown experiment ID.",
+                        details=[ErrorDetail("experiment_id", experiment_id)],
+                    )
+            existing = conn.execute("SELECT 1 FROM jobs WHERE id = ?", (job_id,)).fetchone()
+            if existing is not None:
+                raise ConflictError(
+                    "Job ID already exists.", details=[ErrorDetail("job_id", job_id)]
+                )
+            conn.execute(
+                "INSERT INTO jobs(id, kind, experiment_id, status, request_json, created_at) "
+                "VALUES (?, ?, ?, 'queued', ?, ?)",
+                (job_id, kind, experiment_id, _canonical_text(request), utc_now()),
+            )
+            row = conn.execute("SELECT * FROM jobs WHERE id = ?", (job_id,)).fetchone()
+            assert row is not None
+            return self._record_from_row(row)
+
+    def _record_from_row(self, row: sqlite3.Row) -> JobRecord:
+        return JobRecord(
+            id=str(row["id"]),
+            kind=str(row["kind"]),
+            experiment_id=(str(row["experiment_id"]) if row["experiment_id"] is not None else None),
+            status=str(row["status"]),
+            request=_parse_json_object(str(row["request_json"])),
+            result=(
+                _parse_json_object(str(row["result_json"]))
+                if row["result_json"] is not None
+                else None
+            ),
+            error=(
+                _parse_json_object(str(row["error_json"]))
+                if row["error_json"] is not None
+                else None
+            ),
+            cancel_requested=bool(int(row["cancel_requested"])),
+            created_at=str(row["created_at"]),
+            started_at=str(row["started_at"]) if row["started_at"] is not None else None,
+            finished_at=str(row["finished_at"]) if row["finished_at"] is not None else None,
+        )
+
+    def get(self, job_id: str) -> JobRecord:
+        with self.db.connection() as conn:
+            row = conn.execute("SELECT * FROM jobs WHERE id = ?", (job_id,)).fetchone()
+        if row is None:
+            raise NotFoundError("Unknown job ID.", details=[ErrorDetail("job_id", job_id)])
+        return self._record_from_row(row)
+
+    def find_active_by_experiment(self, experiment_id: str) -> JobRecord | None:
+        with self.db.connection() as conn:
+            row = conn.execute(
+                "SELECT * FROM jobs WHERE experiment_id = ? AND kind = 'experiment' "
+                "AND status IN ('queued','running') ORDER BY created_at DESC, id DESC LIMIT 1",
+                (experiment_id,),
+            ).fetchone()
+        return self._record_from_row(row) if row is not None else None
+
+    def set_running(self, job_id: str) -> None:
+        with self.db.transaction() as conn:
+            row = conn.execute("SELECT status FROM jobs WHERE id = ?", (job_id,)).fetchone()
+            if row is None:
+                raise NotFoundError("Unknown job ID.", details=[ErrorDetail("job_id", job_id)])
+            if str(row["status"]) != "queued":
+                raise ConflictError("Job is not queued.", details=[ErrorDetail("job_id", job_id)])
+            conn.execute(
+                "UPDATE jobs SET status = 'running', started_at = ? WHERE id = ?",
+                (utc_now(), job_id),
+            )
+
+    def request_cancel(self, job_id: str) -> JobRecord:
+        with self.db.transaction() as conn:
+            row = conn.execute("SELECT status FROM jobs WHERE id = ?", (job_id,)).fetchone()
+            if row is None:
+                raise NotFoundError("Unknown job ID.", details=[ErrorDetail("job_id", job_id)])
+            if str(row["status"]) in TERMINAL_JOB_STATUSES:
+                raise ConflictError(
+                    "Job is already terminal.", details=[ErrorDetail("job_id", job_id)]
+                )
+            conn.execute("UPDATE jobs SET cancel_requested = 1 WHERE id = ?", (job_id,))
+            updated = conn.execute("SELECT * FROM jobs WHERE id = ?", (job_id,)).fetchone()
+            assert updated is not None
+            return self._record_from_row(updated)
+
+    def finish(
+        self,
+        job_id: str,
+        status: str,
+        *,
+        result: dict[str, JsonValue] | None = None,
+        error: dict[str, JsonValue] | None = None,
+    ) -> JobRecord:
+        if status not in TERMINAL_JOB_STATUSES:
+            raise SchemaValidationError(
+                "Invalid terminal job status.",
+                details=[ErrorDetail("status", "must be a terminal job status")],
+            )
+        with self.db.transaction() as conn:
+            row = conn.execute("SELECT status FROM jobs WHERE id = ?", (job_id,)).fetchone()
+            if row is None:
+                raise NotFoundError("Unknown job ID.", details=[ErrorDetail("job_id", job_id)])
+            if str(row["status"]) in TERMINAL_JOB_STATUSES:
+                raise ConflictError(
+                    "Job is already terminal.", details=[ErrorDetail("job_id", job_id)]
+                )
+            conn.execute(
+                "UPDATE jobs SET status = ?, result_json = ?, error_json = ?, finished_at = ? "
+                "WHERE id = ?",
+                (
+                    status,
+                    _canonical_text(result) if result is not None else None,
+                    _canonical_text(error) if error is not None else None,
+                    utc_now(),
+                    job_id,
+                ),
+            )
+            updated = conn.execute("SELECT * FROM jobs WHERE id = ?", (job_id,)).fetchone()
+            assert updated is not None
+            return self._record_from_row(updated)
+
+    def mark_interrupted(self) -> int:
+        now = utc_now()
+        with self.db.transaction() as conn:
+            rows = conn.execute(
+                "SELECT id FROM jobs WHERE status IN ('queued','running')"
+            ).fetchall()
+            for row in rows:
+                conn.execute(
+                    "UPDATE jobs SET status = 'interrupted', finished_at = ? WHERE id = ?",
+                    (now, str(row["id"])),
+                )
+        return len(rows)
 
 
 class ExportRepository:

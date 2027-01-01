@@ -47,6 +47,41 @@ def test_cli_validate_corpus_reports_structured_error(tmp_path: Path, capsys: ob
     assert any("world_id" in detail["field"] for detail in payload["error"]["details"])
 
 
+def test_cli_init_creates_local_database(tmp_path: Path, capsys: object) -> None:
+    db_path = tmp_path / "lab.sqlite"
+    exit_code = main(["init", "--corpus", str(CORPUS), "--db", str(db_path)])
+    assert hasattr(capsys, "readouterr")
+    captured = capsys.readouterr()  # type: ignore[attr-defined]
+    assert exit_code == 0
+    payload = json.loads(captured.out)
+    assert payload["status"] == "initialized"
+    assert payload["schema_version"] == 2
+    assert payload["scenarios"] == 40
+    assert payload["revisions"] == 26
+    assert db_path.is_file()
+
+
+def test_cli_serve_rejects_non_loopback_host(tmp_path: Path, capsys: object) -> None:
+    exit_code = main(
+        [
+            "serve",
+            "--corpus",
+            str(CORPUS),
+            "--db",
+            str(tmp_path / "lab.sqlite"),
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "0",
+        ]
+    )
+    assert hasattr(capsys, "readouterr")
+    captured = capsys.readouterr()  # type: ignore[attr-defined]
+    assert exit_code == 1
+    payload = json.loads(captured.err)
+    assert payload["error"]["code"] == "LOOPBACK_ONLY"
+
+
 def test_cli_module_entrypoint_runs() -> None:
     result = subprocess.run(
         [

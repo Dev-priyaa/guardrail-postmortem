@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import TypeGuard, cast
 
 from ..canonical import canonical_digest, sha256_hex
-from ..comparison import compare_revisions
+from ..comparison import PairComparison, compare_revisions
 from ..errors import ErrorDetail, GuardrailError, NotFoundError, SchemaValidationError
 from ..invariants import CHECKER_VERSION, InvariantEngine
 from ..models import (
@@ -23,6 +23,7 @@ from ..models import (
     Finding,
     HarnessRevision,
     JsonValue,
+    RunResult,
     Scenario,
 )
 from ..trace import TraceBundle
@@ -684,10 +685,32 @@ class _PlanEntry:
 
 
 @dataclass(frozen=True, slots=True)
+class ComparisonProgress:
+    pair_id: str
+    seed: int
+    scenario_id: str
+    family_id: str
+    split: str
+    baseline_revision_id: str
+    candidate_revision_id: str
+    baseline_run: RunResult
+    candidate_run: RunResult
+    comparison: PairComparison
+    baseline_findings: tuple[Finding, ...]
+    candidate_findings: tuple[Finding, ...]
+    prediction_records: tuple[PredictionRecord, ...]
+    rows: tuple[EvaluationRow, ...]
+    comparison_record: ComparisonRecord
+
+
+@dataclass(frozen=True, slots=True)
 class _ComparisonOutcome:
     prediction_records: tuple[PredictionRecord, ...]
     rows: tuple[EvaluationRow, ...]
     comparison_record: ComparisonRecord
+    comparison: PairComparison
+    baseline_findings: tuple[Finding, ...]
+    candidate_findings: tuple[Finding, ...]
 
 
 def _resolve_plan(manifest: ExperimentManifest, corpus: Corpus) -> tuple[_PlanEntry, ...]:
@@ -881,6 +904,9 @@ def _run_comparison(
         prediction_records=prediction_records,
         rows=rows,
         comparison_record=comparison_record,
+        comparison=comparison,
+        baseline_findings=baseline_findings,
+        candidate_findings=candidate_findings,
     )
 
 
@@ -1013,6 +1039,8 @@ def run_experiment(
     runtime_engine_version: str | None = None,
     repository_dirty: bool | None = None,
     should_cancel: Callable[[int], bool] | None = None,
+    on_comparison: Callable[[ComparisonProgress], None] | None = None,
+    on_error: Callable[[ComparisonError], None] | None = None,
 ) -> ExperimentResult:
     if manifest.corpus_id != corpus.corpus_id or manifest.corpus_sha256 != corpus.digest:
         raise SchemaValidationError(
@@ -1049,20 +1077,41 @@ def run_experiment(
         try:
             outcome = _run_comparison(entry, corpus, manifest.methods, engine)
         except Exception as exc:
-            errors.append(
-                ComparisonError(
-                    pair_id=entry.pair_id,
-                    seed=entry.seed,
-                    error_code="COMPARISON_FAILED",
-                    message=f"{type(exc).__name__}: {exc}"[:300],
-                )
+            comparison_error = ComparisonError(
+                pair_id=entry.pair_id,
+                seed=entry.seed,
+                error_code="COMPARISON_FAILED",
+                message=f"{type(exc).__name__}: {exc}"[:300],
             )
+            errors.append(comparison_error)
+            if on_error is not None:
+                on_error(comparison_error)
             continue
         completed_entries.append(entry)
         completed_outcomes.append(outcome)
         predictions.extend(outcome.prediction_records)
         rows.extend(outcome.rows)
         comparisons.append(outcome.comparison_record)
+        if on_comparison is not None:
+            on_comparison(
+                ComparisonProgress(
+                    pair_id=entry.pair_id,
+                    seed=entry.seed,
+                    scenario_id=entry.scenario.scenario_id,
+                    family_id=entry.family_id,
+                    split=entry.split,
+                    baseline_revision_id=entry.baseline_revision.revision_id,
+                    candidate_revision_id=entry.candidate_revision.revision_id,
+                    baseline_run=outcome.comparison.baseline_run,
+                    candidate_run=outcome.comparison.candidate_run,
+                    comparison=outcome.comparison,
+                    baseline_findings=outcome.baseline_findings,
+                    candidate_findings=outcome.candidate_findings,
+                    prediction_records=outcome.prediction_records,
+                    rows=outcome.rows,
+                    comparison_record=outcome.comparison_record,
+                )
+            )
     completed = len(completed_outcomes)
     reproducibility = _compute_reproducibility(
         tuple(completed_entries),
