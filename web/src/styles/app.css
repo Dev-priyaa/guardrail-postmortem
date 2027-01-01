@@ -776,6 +776,71 @@ tbody tr:last-child td {
   padding-left: 0.9rem;
 }
 
+.plot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.plot-panel {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.85rem;
+  background: var(--surface-alt);
+}
+
+.plot-panel figcaption {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.plot-row {
+  margin: 0.8rem 0;
+}
+
+.plot-label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: baseline;
+  margin-bottom: 0.3rem;
+}
+
+.plot-track {
+  position: relative;
+  height: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  background: var(--surface);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.plot-bar {
+  height: 100%;
+  background: var(--accent);
+}
+
+.plot-interval {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid var(--text);
+  border-right: 2px solid var(--text);
+  background: transparent;
+  pointer-events: none;
+}
+
+.plot-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
 @media (max-width: 860px) {
   .app-shell {
     grid-template-columns: 1fr;

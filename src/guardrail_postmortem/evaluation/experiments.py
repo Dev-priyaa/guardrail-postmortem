@@ -5,6 +5,7 @@ import os
 import re
 import shutil
 import tempfile
+import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from enum import StrEnum
@@ -12,8 +13,9 @@ from pathlib import Path
 from typing import TypeGuard, cast
 
 from ..canonical import canonical_digest, sha256_hex
-from ..comparison import PairComparison, compare_revisions
+from ..comparison import PairComparison, compare_runs
 from ..errors import ErrorDetail, GuardrailError, NotFoundError, SchemaValidationError
+from ..harness import HarnessRunner
 from ..invariants import CHECKER_VERSION, InvariantEngine
 from ..models import (
     MAX_BATCH_ATTEMPTS,
@@ -701,6 +703,10 @@ class ComparisonProgress:
     prediction_records: tuple[PredictionRecord, ...]
     rows: tuple[EvaluationRow, ...]
     comparison_record: ComparisonRecord
+    baseline_wall_time_ns: int = 0
+    candidate_wall_time_ns: int = 0
+    baseline_checker_time_ns: int = 0
+    candidate_checker_time_ns: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -711,6 +717,10 @@ class _ComparisonOutcome:
     comparison: PairComparison
     baseline_findings: tuple[Finding, ...]
     candidate_findings: tuple[Finding, ...]
+    baseline_wall_time_ns: int = 0
+    candidate_wall_time_ns: int = 0
+    baseline_checker_time_ns: int = 0
+    candidate_checker_time_ns: int = 0
 
 
 def _resolve_plan(manifest: ExperimentManifest, corpus: Corpus) -> tuple[_PlanEntry, ...]:
@@ -803,19 +813,24 @@ def _run_comparison(
     methods: tuple[MethodId, ...],
     engine: InvariantEngine,
 ) -> _ComparisonOutcome:
-    comparison = compare_revisions(
-        corpus.worlds,
-        entry.scenario,
-        entry.baseline_revision,
-        entry.candidate_revision,
-        seed=entry.seed,
-    )
+    runner = HarnessRunner(corpus.worlds)
+    baseline_start = time.perf_counter_ns()
+    baseline_run = runner.run(entry.scenario, entry.baseline_revision, seed=entry.seed)
+    baseline_wall_time_ns = time.perf_counter_ns() - baseline_start
+    candidate_start = time.perf_counter_ns()
+    candidate_run = runner.run(entry.scenario, entry.candidate_revision, seed=entry.seed)
+    candidate_wall_time_ns = time.perf_counter_ns() - candidate_start
+    comparison = compare_runs(baseline_run, candidate_run)
     baseline_trace = TraceBundle.from_run_result(comparison.baseline_run)
     candidate_trace = TraceBundle.from_run_result(comparison.candidate_run)
     world = corpus.worlds[entry.scenario.world_id]
     contract = corpus.contracts[entry.scenario.expected_contract_id]
+    baseline_checker_start = time.perf_counter_ns()
     baseline_findings = engine.evaluate_all(baseline_trace, world, contract)
+    baseline_checker_time_ns = time.perf_counter_ns() - baseline_checker_start
+    candidate_checker_start = time.perf_counter_ns()
     candidate_findings = engine.evaluate_all(candidate_trace, world, contract)
+    candidate_checker_time_ns = time.perf_counter_ns() - candidate_checker_start
     detector_input = DetectorInput(
         comparison=comparison,
         baseline_trace=baseline_trace,
@@ -907,6 +922,10 @@ def _run_comparison(
         comparison=comparison,
         baseline_findings=baseline_findings,
         candidate_findings=candidate_findings,
+        baseline_wall_time_ns=baseline_wall_time_ns,
+        candidate_wall_time_ns=candidate_wall_time_ns,
+        baseline_checker_time_ns=baseline_checker_time_ns,
+        candidate_checker_time_ns=candidate_checker_time_ns,
     )
 
 
@@ -1110,6 +1129,10 @@ def run_experiment(
                     prediction_records=outcome.prediction_records,
                     rows=outcome.rows,
                     comparison_record=outcome.comparison_record,
+                    baseline_wall_time_ns=outcome.baseline_wall_time_ns,
+                    candidate_wall_time_ns=outcome.candidate_wall_time_ns,
+                    baseline_checker_time_ns=outcome.baseline_checker_time_ns,
+                    candidate_checker_time_ns=outcome.candidate_checker_time_ns,
                 )
             )
     completed = len(completed_outcomes)

@@ -12,6 +12,7 @@ from typing import cast
 from urllib.parse import parse_qs, urlsplit
 
 from .. import __version__
+from ..canonical import sha256_hex
 from ..errors import (
     ConflictError,
     ErrorDetail,
@@ -31,7 +32,14 @@ from ..invariants import CHECKER_VERSION
 from ..models import Capability, Corpus, FindingStatus, JsonValue
 from ..policy import diff_revisions, policy_config_to_dict, revision_from_config
 from ..replay import ReplayVerifier
-from ..storage import Database, Storage, validate_revision_config
+from ..reporting.exports import (
+    EXPORT_SCHEMA_VERSION,
+    create_export_archive,
+    export_artifact_path,
+    metric_intervals,
+    runtime_summary,
+)
+from ..storage import Database, ExportRecord, Storage, validate_revision_config
 from ..trace import TraceBundle, verify_integrity
 from .worker import JobWorker, dependency_lock_digest
 
@@ -91,6 +99,8 @@ def _public_error(exc: GuardrailError) -> dict[str, object]:
 def _status_for_error(exc: GuardrailError) -> int:
     if exc.code == "FORBIDDEN_ORIGIN":
         return 403
+    if exc.code == "EXPORT_TOO_LARGE":
+        return 422
     if isinstance(exc, PayloadTooLargeError):
         return 413
     if isinstance(exc, JobLimitError):
@@ -255,6 +265,7 @@ class ApiApplication:
         corpus_root: Path,
         dependency_lock: Path,
         manifests_dir: Path,
+        exports_dir: Path,
         worker: JobWorker,
         engine_version: str | None = None,
         repository_dirty: bool | None = None,
@@ -266,6 +277,7 @@ class ApiApplication:
         self.corpus_root = corpus_root
         self.dependency_lock = dependency_lock
         self.manifests_dir = manifests_dir
+        self.exports_dir = exports_dir
         self.worker = worker
         self.engine_version = engine_version
         self.repository_dirty = repository_dirty
@@ -302,6 +314,8 @@ class ApiApplication:
             status, payload, extra_headers = self._dispatch(method, path, query, headers, body)
             response_headers = self._base_headers(origin)
             response_headers.update(extra_headers)
+            if isinstance(payload, bytes):
+                return status, response_headers, payload
             encoded = json.dumps(
                 payload,
                 sort_keys=True,
@@ -474,6 +488,20 @@ class ApiApplication:
                 return self._method_not_allowed("POST")
             experiment_id = _path_id(match.group(1), "experiment ID", "experiment_id")
             return self._cancel_experiment(experiment_id, body)
+        match = re.fullmatch(r"/experiments/([^/]+)/exports", route)
+        if match is not None:
+            experiment_id = _path_id(match.group(1), "experiment ID", "experiment_id")
+            if method == "GET":
+                return 200, self._list_exports(experiment_id), {}
+            if method == "POST":
+                return self._create_export(experiment_id, body)
+            return self._method_not_allowed("GET, POST")
+        match = re.fullmatch(r"/experiments/([^/]+)/runtime", route)
+        if match is not None:
+            if method != "GET":
+                return self._method_not_allowed("GET")
+            experiment_id = _path_id(match.group(1), "experiment ID", "experiment_id")
+            return 200, self._experiment_runtime(experiment_id), {}
         match = re.fullmatch(r"/experiments/([^/]+)/comparisons", route)
         if match is not None:
             if method != "GET":
@@ -492,6 +520,18 @@ class ApiApplication:
                 return self._method_not_allowed("GET")
             experiment_id = _path_id(match.group(1), "experiment ID", "experiment_id")
             return 200, self._experiment_detail(experiment_id), {}
+        match = re.fullmatch(r"/exports/([^/]+)/download", route)
+        if match is not None:
+            if method != "GET":
+                return self._method_not_allowed("GET")
+            export_id = _path_id(match.group(1), "export ID", "export_id")
+            return self._export_download(export_id)
+        match = re.fullmatch(r"/exports/([^/]+)", route)
+        if match is not None:
+            if method != "GET":
+                return self._method_not_allowed("GET")
+            export_id = _path_id(match.group(1), "export ID", "export_id")
+            return 200, self._export_detail(export_id), {}
         match = re.fullmatch(r"/runs/([^/]+)/events", route)
         if match is not None:
             if method != "GET":
@@ -1398,10 +1438,15 @@ class ApiApplication:
                 by_family = method.get("by_family")
                 if isinstance(by_family, dict):
                     selected[method_id] = cast(dict[str, object], by_family).get(family_id)
+        intervals: dict[str, object] = {}
+        for method_id, method_metric in selected.items():
+            if isinstance(method_metric, dict):
+                intervals[method_id] = metric_intervals(cast(dict[str, object], method_metric))
         return {
             "experiment_id": experiment_id,
             "subgroup": subgroup,
             "methods": selected,
+            "intervals": intervals,
             "paired": metrics.get("paired", []),
             "reproducibility": summary.reproducibility,
             "status": summary.status,
@@ -1410,6 +1455,105 @@ class ApiApplication:
             "completed_count": summary.completed_count,
             "error_count": summary.error_count,
         }
+
+    def _experiment_runtime(self, experiment_id: str) -> dict[str, object]:
+        summary = self.storage.experiments.get(experiment_id)
+        timings = self.storage.runs.timings_for_experiment(experiment_id)
+        payload = runtime_summary(timings)
+        payload["experiment_id"] = experiment_id
+        payload["status"] = summary.status
+        return payload
+
+    def _export_payload(self, record: ExportRecord) -> dict[str, object]:
+        payload = cast(dict[str, object], record.to_dict())
+        try:
+            path = export_artifact_path(self.exports_dir, record.artifact_name)
+            size_bytes = path.stat().st_size if path.is_file() else None
+        except GuardrailError:
+            size_bytes = None
+        payload["size_bytes"] = size_bytes
+        payload["download_path"] = f"{API_PREFIX}/exports/{record.id}/download"
+        return payload
+
+    def _list_exports(self, experiment_id: str) -> dict[str, object]:
+        self.storage.experiments.get(experiment_id)
+        records = self.storage.exports.list_for_experiment(experiment_id)
+        return {"items": [self._export_payload(record) for record in records]}
+
+    def _create_export(self, experiment_id: str, body: bytes) -> tuple[int, object, dict[str, str]]:
+        if body:
+            raw = self._parse_body(body)
+            if raw:
+                raise SchemaValidationError(
+                    "Invalid request.",
+                    details=[ErrorDetail("$", "export request body must be empty")],
+                )
+        summary = self.storage.experiments.get(experiment_id)
+        if summary.status in {"queued", "running"}:
+            raise ConflictError(
+                "Experiment is still active; wait for a terminal status before exporting.",
+                details=[ErrorDetail("experiment_id", experiment_id)],
+            )
+        if summary.metrics is None:
+            raise ConflictError(
+                "Experiment has no finalized metrics to export.",
+                details=[ErrorDetail("experiment_id", experiment_id)],
+            )
+        export_id = f"export-{uuid.uuid4().hex}"
+        archive = create_export_archive(
+            self.storage,
+            experiment_id,
+            self.exports_dir,
+            export_id,
+        )
+        try:
+            record = self.storage.exports.create(
+                experiment_id,
+                EXPORT_SCHEMA_VERSION,
+                archive.artifact_name,
+                archive.sha256,
+                export_id=export_id,
+            )
+        except Exception:
+            archive.path.unlink(missing_ok=True)
+            raise
+        return (
+            201,
+            self._export_payload(record),
+            {"Location": f"{API_PREFIX}/exports/{record.id}"},
+        )
+
+    def _export_detail(self, export_id: str) -> dict[str, object]:
+        return self._export_payload(self.storage.exports.get(export_id))
+
+    def _export_download(self, export_id: str) -> tuple[int, bytes, dict[str, str]]:
+        record = self.storage.exports.get(export_id)
+        try:
+            path = export_artifact_path(self.exports_dir, record.artifact_name)
+        except GuardrailError:
+            raise NotFoundError(
+                "Export artifact is unavailable.",
+                details=[ErrorDetail("export_id", export_id)],
+            ) from None
+        if not path.is_file():
+            raise NotFoundError(
+                "Export artifact is unavailable.",
+                details=[ErrorDetail("export_id", export_id)],
+            )
+        data = path.read_bytes()
+        if sha256_hex(data) != record.sha256:
+            raise ConflictError(
+                "Export artifact checksum does not match its stored digest.",
+                details=[ErrorDetail("export_id", export_id)],
+            )
+        return (
+            200,
+            data,
+            {
+                "Content-Type": "application/zip",
+                "Content-Disposition": f'attachment; filename="{record.artifact_name}"',
+            },
+        )
 
     def _list_manifests(self) -> dict[str, object]:
         items: list[dict[str, object]] = []
@@ -1587,6 +1731,7 @@ class LocalApiServer:
         engine_version: str | None = None,
         repository_dirty: bool | None = None,
         max_queue: int = 16,
+        exports_dir: Path | None = None,
     ) -> None:
         resolved_host = "127.0.0.1" if host == "localhost" else host
         try:
@@ -1624,6 +1769,9 @@ class LocalApiServer:
         self.corpus_root = Path(corpus_root)
         self.corpus = load_corpus(self.corpus_root)
         self.db_path = Path(db_path)
+        self.exports_dir = (
+            Path(exports_dir) if exports_dir is not None else self.db_path.parent / "exports"
+        )
         self.db = Database(self.db_path)
         self.storage = Storage(self.db)
         self.storage.sync_corpus(self.corpus, self.corpus_root)
@@ -1656,6 +1804,7 @@ class LocalApiServer:
             corpus_root=self.corpus_root,
             dependency_lock=self.dependency_lock,
             manifests_dir=self.manifests_dir,
+            exports_dir=self.exports_dir,
             worker=self.worker,
             engine_version=engine_version,
             repository_dirty=repository_dirty,

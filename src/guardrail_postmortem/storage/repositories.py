@@ -834,6 +834,27 @@ class RunRepository:
             ).fetchall()
         return tuple(self._event_from_row(row) for row in rows)
 
+    def timings_for_experiment(self, experiment_id: str) -> tuple[dict[str, object], ...]:
+        with self.db.connection() as conn:
+            rows = conn.execute(
+                "SELECT id, status, wall_time_ns, checker_time_ns FROM runs "
+                "WHERE experiment_id = ? ORDER BY id",
+                (experiment_id,),
+            ).fetchall()
+        return tuple(
+            {
+                "run_id": str(row["id"]),
+                "status": str(row["status"]),
+                "wall_time_ns": (
+                    int(row["wall_time_ns"]) if row["wall_time_ns"] is not None else None
+                ),
+                "checker_time_ns": (
+                    int(row["checker_time_ns"]) if row["checker_time_ns"] is not None else None
+                ),
+            }
+            for row in rows
+        )
+
     def findings(self, run_id: str, status: str | None = None) -> tuple[Finding, ...]:
         with self.db.connection() as conn:
             exists = conn.execute("SELECT 1 FROM runs WHERE id = ?", (run_id,)).fetchone()
@@ -1585,8 +1606,10 @@ class ExportRepository:
         format_version: int,
         artifact_name: str,
         sha256: str,
+        *,
+        export_id: str | None = None,
     ) -> ExportRecord:
-        export_id = f"export-{uuid.uuid4().hex}"
+        resolved_id = export_id or f"export-{uuid.uuid4().hex}"
         with self.db.transaction() as conn:
             experiment = conn.execute(
                 "SELECT 1 FROM experiments WHERE id = ?", (experiment_id,)
@@ -1598,9 +1621,9 @@ class ExportRepository:
             conn.execute(
                 "INSERT INTO exports(id, experiment_id, format_version, artifact_name, sha256, "
                 "created_at) VALUES (?, ?, ?, ?, ?, ?)",
-                (export_id, experiment_id, format_version, artifact_name, sha256, utc_now()),
+                (resolved_id, experiment_id, format_version, artifact_name, sha256, utc_now()),
             )
-            row = conn.execute("SELECT * FROM exports WHERE id = ?", (export_id,)).fetchone()
+            row = conn.execute("SELECT * FROM exports WHERE id = ?", (resolved_id,)).fetchone()
             assert row is not None
             return self._record_from_row(row)
 

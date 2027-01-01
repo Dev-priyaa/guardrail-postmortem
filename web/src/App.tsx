@@ -15,6 +15,7 @@ import { ComparisonScreen } from "./screens/ComparisonScreen";
 import { CorpusScreen } from "./screens/CorpusScreen";
 import { ExperimentDetailScreen } from "./screens/ExperimentDetailScreen";
 import { ExperimentsScreen } from "./screens/ExperimentsScreen";
+import { MethodComparisonScreen } from "./screens/MethodComparisonScreen";
 import { NewExperimentScreen } from "./screens/NewExperimentScreen";
 import { OverviewScreen } from "./screens/OverviewScreen";
 import { RevisionDetailScreen } from "./screens/RevisionDetailScreen";
@@ -47,25 +48,6 @@ function useHashRoute(): [AppRoute, Navigate] {
     }
   }, []);
   return [parseRoute(hash), navigate];
-}
-
-function PlaceholderScreen({ title, children }: { title: string; children: string }) {
-  return (
-    <div className="screen">
-      <div className="page-heading">
-        <div>
-          <p className="eyebrow">Planned interface section</p>
-          <h1>{title}</h1>
-        </div>
-      </div>
-      <div className="empty-state">
-        <p>{children}</p>
-        <a className="button secondary" href="#/overview">
-          Back to overview
-        </a>
-      </div>
-    </div>
-  );
 }
 
 function AboutScreen({ health }: { health: Health | null }) {
@@ -220,11 +202,7 @@ export default function App({
       case "experiment":
         return <ExperimentDetailScreen client={client} route={route} />;
       case "method-comparison":
-        return (
-          <PlaceholderScreen title="Method Comparison">
-            Stored metric tables and uncertainty views are part of the metrics milestone step.
-          </PlaceholderScreen>
-        );
+        return <MethodComparisonScreen client={client} route={route} navigate={navigate} />;
       case "run":
         return <RunDetailScreen client={client} route={route} />;
       case "about":

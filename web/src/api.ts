@@ -7,8 +7,10 @@ import type {
   CorpusSummary,
   ErrorDetail,
   ExperimentMetrics,
+  ExperimentRuntime,
   ExperimentSubmitResponse,
   ExperimentSummary,
+  ExportSummary,
   Health,
   JobInfo,
   ManifestSummary,
@@ -294,6 +296,35 @@ export class ApiClient {
     signal?: AbortSignal,
   ): Promise<ExperimentMetrics> {
     return this.request(`/experiments/${encodeURIComponent(experimentId)}/metrics`, { signal });
+  }
+
+  getExperimentRuntime(
+    experimentId: string,
+    signal?: AbortSignal,
+  ): Promise<ExperimentRuntime> {
+    return this.request(`/experiments/${encodeURIComponent(experimentId)}/runtime`, { signal });
+  }
+
+  listExports(
+    experimentId: string,
+    signal?: AbortSignal,
+  ): Promise<{ items: ExportSummary[] }> {
+    return this.request(`/experiments/${encodeURIComponent(experimentId)}/exports`, { signal });
+  }
+
+  createExport(experimentId: string, signal?: AbortSignal): Promise<ExportSummary> {
+    return this.request(`/experiments/${encodeURIComponent(experimentId)}/exports`, {
+      method: "POST",
+      signal,
+    });
+  }
+
+  getExport(exportId: string, signal?: AbortSignal): Promise<ExportSummary> {
+    return this.request(`/exports/${encodeURIComponent(exportId)}`, { signal });
+  }
+
+  exportDownloadUrl(exportId: string): string {
+    return `${this.baseUrl}/exports/${encodeURIComponent(exportId)}/download`;
   }
 
   listManifests(signal?: AbortSignal): Promise<{ items: ManifestSummary[] }> {

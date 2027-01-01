@@ -331,12 +331,16 @@ class JobWorker:
             progress.comparison.baseline_run,
             progress.baseline_findings,
             invariant_outcome=invariant_verdict(progress.baseline_findings),
+            wall_time_ns=progress.baseline_wall_time_ns,
+            checker_time_ns=progress.baseline_checker_time_ns,
         )
         self.storage.runs.finalize(
             candidate_run_id,
             progress.comparison.candidate_run,
             progress.candidate_findings,
             invariant_outcome=invariant_verdict(progress.candidate_findings),
+            wall_time_ns=progress.candidate_wall_time_ns,
+            checker_time_ns=progress.candidate_checker_time_ns,
         )
         new_findings = new_violated_findings(
             progress.candidate_findings,

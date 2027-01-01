@@ -7,6 +7,7 @@ import type {
   ComparisonSummary,
   ExperimentMetrics,
   ExperimentSummary,
+  ExportSummary,
   MethodMetric,
 } from "../types";
 
@@ -20,6 +21,19 @@ const DETAIL_TABS = [
 ];
 
 const ACTIVE_STATUSES = new Set(["queued", "running"]);
+
+function formatBytes(value: number | null): string {
+  if (value === null) {
+    return "Unavailable";
+  }
+  if (value < 1024) {
+    return `${value} B`;
+  }
+  if (value < 1024 * 1024) {
+    return `${(value / 1024).toFixed(1)} KiB`;
+  }
+  return `${(value / (1024 * 1024)).toFixed(2)} MiB`;
+}
 
 function groundTruthFor(row: ComparisonSummary): string {
   return row.predictions[0]?.ground_truth ?? "N/A";
@@ -117,6 +131,12 @@ export function ExperimentDetailScreen({
   const [reloadToken, setReloadToken] = useState(0);
   const [cancelError, setCancelError] = useState<unknown>(null);
   const [cancelRequested, setCancelRequested] = useState(false);
+  const [exports, setExports] = useState<ExportSummary[] | null>(null);
+  const [exportsError, setExportsError] = useState<unknown>(null);
+  const [exportsToken, setExportsToken] = useState(0);
+  const [creatingExport, setCreatingExport] = useState(false);
+  const [createExportError, setCreateExportError] = useState<unknown>(null);
+  const [lastExport, setLastExport] = useState<ExportSummary | null>(null);
   const [activeTab, setActiveTab] = useState(() =>
     DETAIL_TABS.some((tab) => tab.id === route.query.tab)
       ? (route.query.tab ?? "comparisons")
@@ -202,6 +222,42 @@ export function ExperimentDetailScreen({
     };
   }, [client, route.id, detail, detailStatus, detailCompleted]);
 
+  useEffect(() => {
+    setExports(null);
+    setExportsError(null);
+    setLastExport(null);
+    setCreateExportError(null);
+  }, [route.id]);
+
+  useEffect(() => {
+    if (activeTab !== "artifacts") {
+      return;
+    }
+    const controller = new AbortController();
+    let active = true;
+    async function loadExports() {
+      setExportsError(null);
+      try {
+        const response = await client.listExports(route.id, controller.signal);
+        if (active) {
+          setExports(response.items);
+        }
+      } catch (caught) {
+        if (controller.signal.aborted) {
+          return;
+        }
+        if (active) {
+          setExportsError(caught);
+        }
+      }
+    }
+    void loadExports();
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [activeTab, client, exportsToken, route.id]);
+
   async function handleCancel() {
     if (!detail || cancelRequested) {
       return;
@@ -213,6 +269,24 @@ export function ExperimentDetailScreen({
     } catch (caught) {
       setCancelError(caught);
       setCancelRequested(false);
+    }
+  }
+
+  async function handleCreateExport() {
+    if (!detail || creatingExport || ACTIVE_STATUSES.has(detail.status)) {
+      return;
+    }
+    setCreateExportError(null);
+    setLastExport(null);
+    setCreatingExport(true);
+    try {
+      const created = await client.createExport(route.id);
+      setExports((current) => (current ? [...current, created] : [created]));
+      setLastExport(created);
+    } catch (caught) {
+      setCreateExportError(caught);
+    } finally {
+      setCreatingExport(false);
     }
   }
 
@@ -733,9 +807,100 @@ export function ExperimentDetailScreen({
           <section className="panel" aria-labelledby="experiment-artifacts-heading">
             <h2 id="experiment-artifacts-heading">Artifacts</h2>
             <p className="muted">
-              Export creation and download controls are implemented in the metrics and exports step.
-              This experiment&apos;s stored evidence is already persisted under its manifest digest{" "}
-              <code>{detail.manifest_digest}</code>.
+              Create and download a reproducible ZIP export of this experiment&apos;s stored
+              metrics, comparisons, predictions, traces, findings, and postmortem. Archives include
+              manifest metadata, checksums, and no local filesystem paths.
+            </p>
+            {active ? (
+              <p className="notice" role="note">
+                Experiment is still active. Wait for a terminal status before creating an export.
+              </p>
+            ) : null}
+            {!active && !detail.metrics ? (
+              <p className="notice" role="note">
+                Metrics are not finalized yet. Export becomes available when finalized metrics are
+                stored.
+              </p>
+            ) : null}
+            <div className="button-row">
+              <button
+                type="button"
+                className="button primary"
+                onClick={() => void handleCreateExport()}
+                disabled={active || creatingExport || !detail.metrics}
+                aria-busy={creatingExport}
+              >
+                {creatingExport ? "Creating export..." : "Create export"}
+              </button>
+              <span className="muted" role="status" aria-live="polite">
+                {lastExport ? "Export created and stored. Download it from the list below." : ""}
+              </span>
+            </div>
+            {createExportError ? (
+              <ErrorPanel error={createExportError} title="Could not create export" />
+            ) : null}
+            <h3>Stored exports</h3>
+            {exportsError ? (
+              <ErrorPanel
+                error={exportsError}
+                title="Could not load exports"
+                onRetry={() => setExportsToken((value) => value + 1)}
+              />
+            ) : !exports ? (
+              <LoadingPanel label="Loading exports..." />
+            ) : exports.length === 0 ? (
+              <div className="empty-state">
+                <h3>No exports created yet</h3>
+                <p>Create an export to generate a reproducible ZIP archive for this experiment.</p>
+              </div>
+            ) : (
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Artifact</th>
+                      <th scope="col">Created</th>
+                      <th scope="col">Size</th>
+                      <th scope="col">SHA-256</th>
+                      <th scope="col">Download</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {exports.map((item) => {
+                      const href =
+                        client.exportDownloadUrl(item.export_id) ||
+                        `/exports/${encodeURIComponent(item.export_id)}/download`;
+                      return (
+                        <tr key={item.export_id}>
+                          <td>
+                            <code>{item.artifact_name}</code>
+                            <div className="muted">Format version {item.format_version}</div>
+                          </td>
+                          <td>{formatDate(item.created_at)}</td>
+                          <td>{formatBytes(item.size_bytes)}</td>
+                          <td>
+                            <code title={item.sha256}>{shortHash(item.sha256, 16)}</code>
+                          </td>
+                          <td>
+                            <a
+                              className="button small secondary"
+                              href={href}
+                              download={item.artifact_name}
+                              aria-label={`Download ${item.artifact_name}`}
+                            >
+                              Download
+                            </a>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            <p className="muted">
+              Export schema version 1. The download endpoint verifies the stored SHA-256 digest
+              before serving an archive. Archives contain no local paths or environment variables.
             </p>
           </section>
         ) : null}

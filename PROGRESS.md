@@ -52,7 +52,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 - [x] T5.3 UI shell, corpus, revisions
 - [x] T5.4 Experiment builder and result tables
 - [x] T5.5 Trace and counterexample UI
-- [ ] T5.6 Metrics and exports
+- [x] T5.6 Metrics and exports
 
 ### Milestone 6: independent final evaluation and presentation
 
@@ -446,9 +446,21 @@ Added `RunDetailScreen.test.tsx` and `ComparisonScreen.test.tsx`. Web tests cove
 
 Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, `pytest`, `npm --prefix web run typecheck`, `npm --prefix web run test`, and `npm --prefix web run build`: 285 Python tests and 32 web tests across 12 files passed. Browser automation was unavailable on this device workspace, so visual verification was not performed here.
 
+### T5.6 Metrics and exports
+
+Implemented `reporting/exports.py` and export/runtime API endpoints. `GET /experiments/{id}/runtime` returns median and nearest-rank p95 wall and checker timings from recorded runs with an explicit note that hardware and environment are not recorded and timings are not comparable across machines. `POST /experiments/{id}/exports` builds a deterministic ZIP archive with schema version 1 containing `README.md`, `SHA256SUMS`, `comparisons.csv`, `findings.json`, `manifest.json`, `metadata.json`, `metrics.json`, `postmortem.md`, `predictions.csv`, and `traces.ndjson`. CSV cells escape leading formula characters, archives contain no local filesystem paths or environment variables, content is staged in a temporary directory and atomically renamed, archives are limited to 25 MiB compressed and 100 MiB uncompressed, and server-generated artifact names are confined to the export directory. `GET /experiments/{id}/exports` lists stored exports, `GET /exports/{id}` returns metadata and size, and `GET /exports/{id}/download` verifies the stored SHA-256 before serving and returns 409 on checksum mismatch. `GET /experiments/{id}/metrics` now includes per-method 95% Wilson intervals for recall, precision, false-positive rate, coverage, and conservative recall, with null intervals for zero denominators. Experiment runs record wall and checker timings for runtime summaries, and the worker persists the same postmortem payload for experiment comparisons.
+
+Implemented `MethodComparisonScreen` in place of the placeholder. It selects terminal experiments and subgroups, renders API metric cards with denominators and Wilson intervals, 2x2 confusion matrices, 0-100% CSS bar plots with interval labels and text values, paired difference table, runtime median and p95 cards with the hardware note, coverage/abstention/exclusion table, false-positive and false-negative drilldown with evidence JSON and comparison links, discordant cases, and limits with coverage mismatch warnings. The screen never recomputes canonical counts and shows explicit loading, empty, not-found, error, partial, and subgroup notes.
+
+Replaced the Artifacts tab placeholder with export controls: loading, empty, error with retry, ready, and download states; active experiment and unfinalized metrics notices; a create button with pending state; success status; an artifact table with format version, creation time, size, short SHA-256, and download links; and no phantom row when creation fails.
+
+Added `tests/unit/test_exports.py` and API integration coverage for CSV formula escaping, artifact path confinement, atomic failure cleanup, zero-denominator intervals, runtime p95, deterministic repeated-export SHA-256, archive file set and checksums, CSV rows, metrics intervals, traces, findings, postmortem, README, runtime endpoint, missing download 404, and tampered artifact 409. Added `MethodComparisonScreen.test.tsx` and extended `ExperimentDetailScreen.test.tsx` for metric cards, confusion matrices, plots, paired differences, runtime, coverage, limits, subgroup reloads, error drilldown, discordant cases, empty/not-found/error states, export creation, download links, failed creation without a phantom file, list error retry, and active-experiment export blocking.
+
+Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, `pytest`, `npm --prefix web run typecheck`, `npm --prefix web run test`, and `npm --prefix web run build`: 291 Python tests and 43 web tests across 13 files passed. Browser automation was unavailable on this device workspace, so visual verification was not performed here.
+
 ## Remaining work
 
-Milestones 5 and 6. See the checklist above. Development-split measurements exist in `reports/frozen-results/dev-v1/`; no held-out results exist yet.
+Milestone 5 integration gate and Milestone 6. See the checklist above. Development-split measurements exist in `reports/frozen-results/dev-v1/`; no held-out results exist yet.
 
 ## Design decisions
 
@@ -481,6 +493,8 @@ Milestone 5 T5.2 commit `575564cbe19a04bb18938308748db4e88faec997` is pushed to 
 Milestone 5 T5.3 commit `683743f1a678d7a513c7fa4c807db48a8376fb70` is pushed to `origin/main`. GitHub Actions CI run `53174183843` passed for that commit: Python job passed (lint, format, typecheck, 285 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 15 tests, build).
 
 Milestone 5 T5.4 commit `2340c08d2202384f3933610f81fc3e882b037374` is pushed to `origin/main`. GitHub Actions CI run `53174836473` passed for that commit: Python job passed (lint, format, typecheck, 285 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 24 tests, build).
+
+Milestone 5 T5.5 commit `e0a02965c7b411c7096d2d847abc1db3762a571f` is pushed to `origin/main`. GitHub Actions CI run `53176087841` passed for that commit: Python job passed (lint, format, typecheck, 285 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 32 tests, build).
 
 ## Blockers
 

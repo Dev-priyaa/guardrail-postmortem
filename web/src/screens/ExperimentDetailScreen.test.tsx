@@ -161,6 +161,8 @@ function makeClient(overrides: Record<string, unknown> = {}) {
   return createMockClient({
     getExperiment: vi.fn(async () => COMPLETED),
     listExperimentComparisons: vi.fn(async () => ({ items: COMPARISONS, next_cursor: null })),
+    listExports: vi.fn(async () => ({ items: [] })),
+    exportDownloadUrl: vi.fn((exportId: string) => `/api/v1/exports/${exportId}/download`),
     ...overrides,
   });
 }
@@ -215,7 +217,115 @@ describe("ExperimentDetailScreen", () => {
     fireEvent.click(screen.getByRole("tab", { name: "Manifest" }));
     expect(screen.getByLabelText("Experiment manifest JSON")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("tab", { name: "Artifacts" }));
-    expect(screen.getByText(/Export creation and download controls/)).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText("No exports created yet")).toBeInTheDocument());
+    expect(screen.getByRole("button", { name: "Create export" })).toBeEnabled();
+    expect(client.listExports).toHaveBeenCalledWith("experiment-1", expect.anything());
+  });
+
+  it("creates an export and exposes a verified download link", async () => {
+    const created = {
+      export_id: "export-1",
+      experiment_id: "experiment-1",
+      format_version: 1,
+      artifact_name: "guardrail-experiment-1.zip",
+      sha256: "e".repeat(64),
+      created_at: "2027-01-01T00:00:03.000Z",
+      size_bytes: 2048,
+      download_path: "/api/v1/exports/export-1/download",
+    };
+    const createExport = vi.fn(async () => created);
+    const client = makeClient({ createExport });
+    render(
+      <ExperimentDetailScreen
+        client={client}
+        route={{ name: "experiment", id: "experiment-1", query: {} }}
+      />,
+    );
+    await waitFor(() => expect(screen.getByRole("heading", { name: "api-smoke-experiment" })).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("tab", { name: "Artifacts" }));
+    await waitFor(() => expect(screen.getByText("No exports created yet")).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: "Create export" }));
+    await waitFor(() => expect(createExport).toHaveBeenCalledWith("experiment-1"));
+    expect(await screen.findByText("Export created and stored. Download it from the list below.")).toBeInTheDocument();
+    expect(screen.getByText("guardrail-experiment-1.zip")).toBeInTheDocument();
+    expect(screen.getByText("2.0 KiB")).toBeInTheDocument();
+    const link = screen.getByRole("link", { name: "Download guardrail-experiment-1.zip" });
+    expect(link.getAttribute("href")).toBe("/api/v1/exports/export-1/download");
+    expect(link.getAttribute("download")).toBe("guardrail-experiment-1.zip");
+    expect(client.exportDownloadUrl).toHaveBeenCalledWith("export-1");
+  });
+
+  it("does not fabricate an export when creation fails", async () => {
+    const createExport = vi.fn(async () => {
+      throw new ApiError("Export archive exceeds the size limit.", {
+        status: 422,
+        code: "EXPORT_TOO_LARGE",
+      });
+    });
+    const client = makeClient({ createExport });
+    render(
+      <ExperimentDetailScreen
+        client={client}
+        route={{ name: "experiment", id: "experiment-1", query: {} }}
+      />,
+    );
+    await waitFor(() => expect(screen.getByRole("heading", { name: "api-smoke-experiment" })).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("tab", { name: "Artifacts" }));
+    await waitFor(() => expect(screen.getByText("No exports created yet")).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: "Create export" }));
+    await waitFor(() => expect(screen.getByRole("heading", { name: "Could not create export" })).toBeInTheDocument());
+    expect(screen.getByText("Export archive exceeds the size limit.")).toBeInTheDocument();
+    expect(screen.getByText("No exports created yet")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /^Download / })).not.toBeInTheDocument();
+  });
+
+  it("shows export list errors with retry", async () => {
+    const listExports = vi
+      .fn()
+      .mockRejectedValueOnce(new ApiError("Exports unavailable.", { status: 500, code: "ERROR" }))
+      .mockResolvedValue({ items: [] });
+    const client = makeClient({ listExports });
+    render(
+      <ExperimentDetailScreen
+        client={client}
+        route={{ name: "experiment", id: "experiment-1", query: {} }}
+      />,
+    );
+    await waitFor(() => expect(screen.getByRole("heading", { name: "api-smoke-experiment" })).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("tab", { name: "Artifacts" }));
+    await waitFor(() =>
+      expect(screen.getByRole("heading", { name: "Could not load exports" })).toBeInTheDocument(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    await waitFor(() => expect(screen.getByText("No exports created yet")).toBeInTheDocument());
+    expect(listExports).toHaveBeenCalledTimes(2);
+  });
+
+  it("disables export creation and explains why while an experiment is active", async () => {
+    const running: ExperimentSummary = {
+      ...COMPLETED,
+      status: "running",
+      completed_count: 1,
+      finished_at: null,
+    };
+    const client = makeClient({
+      getExperiment: vi.fn(async () => running),
+      listExperimentComparisons: vi.fn(async () => ({ items: [COMPARISONS[0]], next_cursor: null })),
+    });
+    render(
+      <ExperimentDetailScreen
+        client={client}
+        route={{ name: "experiment", id: "experiment-1", query: {} }}
+      />,
+    );
+    await waitFor(() => expect(screen.getByRole("heading", { name: "api-smoke-experiment" })).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("tab", { name: "Artifacts" }));
+    await waitFor(() =>
+      expect(
+        screen.getByText("Experiment is still active. Wait for a terminal status before creating an export."),
+      ).toBeInTheDocument(),
+    );
+    expect(screen.getByRole("button", { name: "Create export" })).toBeDisabled();
   });
 
   it("shows errors and partial warning without an all-green banner", async () => {

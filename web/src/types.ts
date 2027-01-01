@@ -443,9 +443,42 @@ export interface MethodMetric {
   excluded_by_label: Record<string, number>;
 }
 
+export interface MetricInterval {
+  lower: number;
+  upper: number;
+  method?: string;
+  confidence_level?: number;
+}
+
+export interface MetricIntervals {
+  recall: MetricInterval | null;
+  precision: MetricInterval | null;
+  false_positive_rate: MetricInterval | null;
+  coverage: MetricInterval | null;
+  conservative_recall: MetricInterval | null;
+}
+
+export interface PairedInterval {
+  first_method: string;
+  second_method: string;
+  statistic: string;
+  interval: {
+    lower: number | null;
+    upper: number | null;
+    point_estimate: number | null;
+    method: string;
+    replicates: number | null;
+    clusters: number | null;
+    seed: number | null;
+    statistic: string | null;
+    confidence_level: number;
+    defined_replicates: number | null;
+  };
+}
+
 export interface ExperimentMetrics {
   methods: Record<string, MethodMetric>;
-  paired: Array<Record<string, unknown>>;
+  paired: PairedInterval[];
 }
 
 export interface ExperimentSummary {
@@ -494,13 +527,41 @@ export interface MetricsResponse {
   experiment_id: string;
   subgroup: string;
   methods: Record<string, MetricSet | null>;
-  paired: Array<Record<string, unknown>>;
+  intervals?: Record<string, MetricIntervals>;
+  paired: PairedInterval[];
   reproducibility: Record<string, unknown>;
   status: string;
   partial: boolean;
   planned_count: number;
   completed_count: number;
   error_count: number;
+}
+
+export interface ExportSummary {
+  export_id: string;
+  experiment_id: string;
+  format_version: number;
+  artifact_name: string;
+  sha256: string;
+  created_at: string;
+  size_bytes: number | null;
+  download_path: string;
+}
+
+export interface TimingSummary {
+  count: number;
+  median_ms: number | null;
+  p95_ms: number | null;
+}
+
+export interface ExperimentRuntime {
+  experiment_id: string;
+  status: string;
+  run_count: number;
+  wall_time_ms: TimingSummary;
+  checker_time_ms: TimingSummary;
+  percentile_method: string;
+  hardware_note: string;
 }
 
 export interface ManifestSummary {

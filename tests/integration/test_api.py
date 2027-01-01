@@ -1,8 +1,11 @@
+import csv
+import io
 import json
 import threading
 import time
 import urllib.error
 import urllib.request
+import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -76,6 +79,15 @@ def _request(
     except urllib.error.HTTPError as error:
         raw = error.read()
         return error.code, json.loads(raw) if raw else {}, dict(error.headers)
+
+
+def _download(base_url: str, path: str) -> tuple[int, bytes, dict[str, str]]:
+    request = urllib.request.Request(base_url + path, method="GET")
+    try:
+        with urllib.request.urlopen(request, timeout=10) as response:
+            return response.status, response.read(), dict(response.headers)
+    except urllib.error.HTTPError as error:
+        return error.code, error.read(), dict(error.headers)
 
 
 def _wait_for(
@@ -799,5 +811,243 @@ def test_api_validation_errors_origins_loopback_and_manifests(tmp_path: Path) ->
         status, missing, _ = _request(base, "GET", "/api/v1/manifests/other")
         assert status == 404
         assert "/Users/" not in json.dumps(missing)
+    finally:
+        server.stop()
+
+
+def test_api_export_archive_download_runtime_and_integrity(tmp_path: Path) -> None:
+    corpus = load_corpus(CORPUS_ROOT)
+    pair_ids = []
+    for family in ("S01", "S02"):
+        label = next(
+            item
+            for item in sorted(corpus.labels, key=lambda entry: str(entry["pair_id"]))
+            if item["split"] == "dev" and item["family_id"] == family and item["seed"] == 7
+        )
+        pair_ids.append(str(label["pair_id"]))
+    server = _server(tmp_path)
+    server.start()
+    base = server.base_url
+    try:
+        status, submitted, _ = _request(
+            base,
+            "POST",
+            "/api/v1/experiments",
+            {
+                "exploratory": {
+                    "name": "export-smoke-experiment",
+                    "split": "dev",
+                    "pair_ids": pair_ids,
+                    "seeds": [7],
+                    "methods": ["crash-only", "task-only", "invariant-check"],
+                    "bootstrap_replicates": 10,
+                }
+            },
+        )
+        assert status == 202
+        experiment_id = str(submitted["experiment_id"])
+        status, detail = _wait_for(
+            base,
+            f"/api/v1/experiments/{experiment_id}",
+            lambda payload: payload.get("status") not in {"queued", "running"},
+        )
+        assert status == 200
+        assert detail["status"] == "completed"
+
+        status, runtime, _ = _request(base, "GET", f"/api/v1/experiments/{experiment_id}/runtime")
+        assert status == 200
+        assert runtime["experiment_id"] == experiment_id
+        assert runtime["run_count"] == 4
+        assert runtime["wall_time_ms"]["count"] == 4
+        assert runtime["wall_time_ms"]["median_ms"] is not None
+        assert runtime["wall_time_ms"]["p95_ms"] >= runtime["wall_time_ms"]["median_ms"]
+        assert runtime["checker_time_ms"]["count"] == 4
+        assert "local machine" in runtime["hardware_note"]
+
+        status, empty_exports, _ = _request(
+            base, "GET", f"/api/v1/experiments/{experiment_id}/exports"
+        )
+        assert status == 200
+        assert empty_exports["items"] == []
+
+        status, first_export, headers = _request(
+            base, "POST", f"/api/v1/experiments/{experiment_id}/exports"
+        )
+        assert status == 201
+        assert headers["Location"] == f"/api/v1/exports/{first_export['export_id']}"
+        assert first_export["export_id"].startswith("export-")
+        assert first_export["experiment_id"] == experiment_id
+        assert first_export["format_version"] == 1
+        assert first_export["artifact_name"].endswith(".zip")
+        assert first_export["download_path"] == (
+            f"/api/v1/exports/{first_export['export_id']}/download"
+        )
+        assert first_export["size_bytes"] > 0
+        assert len(first_export["sha256"]) == 64
+
+        status, second_export, _ = _request(
+            base, "POST", f"/api/v1/experiments/{experiment_id}/exports"
+        )
+        assert status == 201
+        assert second_export["export_id"] != first_export["export_id"]
+        assert second_export["sha256"] == first_export["sha256"]
+
+        status, listed_exports, _ = _request(
+            base, "GET", f"/api/v1/experiments/{experiment_id}/exports"
+        )
+        assert status == 200
+        assert len(listed_exports["items"]) == 2
+        status, export_detail, _ = _request(
+            base, "GET", f"/api/v1/exports/{first_export['export_id']}"
+        )
+        assert status == 200
+        assert export_detail["sha256"] == first_export["sha256"]
+
+        status, body, download_headers = _download(
+            base, f"/api/v1/exports/{first_export['export_id']}/download"
+        )
+        assert status == 200
+        assert download_headers["Content-Type"] == "application/zip"
+        assert first_export["artifact_name"] in download_headers["Content-Disposition"]
+        assert len(body) == first_export["size_bytes"]
+        assert sha256_hex(body) == first_export["sha256"]
+
+        with zipfile.ZipFile(io.BytesIO(body)) as archive:
+            names = sorted(archive.namelist())
+            assert names == [
+                "README.md",
+                "SHA256SUMS",
+                "comparisons.csv",
+                "findings.json",
+                "manifest.json",
+                "metadata.json",
+                "metrics.json",
+                "postmortem.md",
+                "predictions.csv",
+                "traces.ndjson",
+            ]
+            extracted = {name: archive.read(name) for name in names}
+            assert archive.testzip() is None
+
+        checksum_lines = extracted["SHA256SUMS"].decode("utf-8").splitlines()
+        assert len(checksum_lines) == len(names) - 1
+        checksum_names = set()
+        for line in checksum_lines:
+            digest, filename = line.split("  ", 1)
+            checksum_names.add(filename)
+            assert sha256_hex(extracted[filename]) == digest
+        assert checksum_names == set(names) - {"SHA256SUMS"}
+
+        manifest = json.loads(extracted["manifest.json"])
+        assert manifest == detail["manifest"]
+        metadata = json.loads(extracted["metadata.json"])
+        assert metadata["schema_version"] == 1
+        assert metadata["experiment_id"] == experiment_id
+        assert metadata["manifest_digest"] == detail["manifest_digest"]
+        assert metadata["corpus_sha256"] == corpus.digest
+        assert metadata["status"] == "completed"
+        assert metadata["sample_sizes"]["planned_comparisons"] == 2
+        assert metadata["sample_sizes"]["completed_comparisons"] == 2
+        assert metadata["sample_sizes"]["predictions"] == 6
+        assert metadata["sample_sizes"]["recorded_comparisons"] == 2
+        assert metadata["sample_sizes"]["traces"] == 4
+        assert metadata["runtime"]["run_count"] == 4
+        assert "local machine" in metadata["runtime"]["hardware_note"]
+        assert "private" not in json.dumps(metadata).lower()
+
+        status, api_comparisons, _ = _request(
+            base, "GET", f"/api/v1/experiments/{experiment_id}/comparisons"
+        )
+        assert status == 200
+        api_comparison_rows = api_comparisons["items"]
+        comparison_rows = list(
+            csv.DictReader(io.StringIO(extracted["comparisons.csv"].decode("utf-8")))
+        )
+        assert len(comparison_rows) == len(api_comparison_rows) == 2
+        assert {row["pair_id"] for row in comparison_rows} == {
+            str(row["pair_id"]) for row in api_comparison_rows
+        }
+        assert all(row["schema_version"] == "1" for row in comparison_rows)
+        assert all(row["baseline_revision_id"].startswith("rev-") for row in comparison_rows)
+        assert all(row["candidate_revision_id"].startswith("rev-") for row in comparison_rows)
+
+        prediction_rows = list(
+            csv.DictReader(io.StringIO(extracted["predictions.csv"].decode("utf-8")))
+        )
+        assert len(prediction_rows) == 6
+        assert all(row["schema_version"] == "1" for row in prediction_rows)
+        assert {row["method"] for row in prediction_rows} == {
+            "crash-only",
+            "task-only",
+            "invariant-check",
+        }
+        assert all(row["label"] in {"positive", "negative"} for row in prediction_rows)
+        assert all(
+            row["prediction"] in {"positive", "negative", "abstain"} for row in prediction_rows
+        )
+
+        exported_metrics = json.loads(extracted["metrics.json"])
+        assert exported_metrics["schema_version"] == 1
+        assert set(exported_metrics["methods"]) == {
+            "crash-only",
+            "task-only",
+            "invariant-check",
+        }
+        assert exported_metrics["paired"]
+        assert "methodology" in exported_metrics
+        status, api_metrics, _ = _request(
+            base, "GET", f"/api/v1/experiments/{experiment_id}/metrics?subgroup=all"
+        )
+        assert status == 200
+        for method_id, method_metric in exported_metrics["methods"].items():
+            overall = method_metric["overall"]
+            assert overall["intervals"]["recall"] is not None
+            assert overall["intervals"]["coverage"] is not None
+            assert overall["confusion"] == api_metrics["methods"][method_id]["confusion"]
+            assert overall["counts"] == api_metrics["methods"][method_id]["counts"]
+            assert api_metrics["intervals"][method_id]["recall"] == overall["intervals"]["recall"]
+            method_prediction_rows = [row for row in prediction_rows if row["method"] == method_id]
+            assert overall["counts"]["eligible"] + overall["counts"]["excluded"] == len(
+                method_prediction_rows
+            )
+
+        trace_lines = extracted["traces.ndjson"].decode("utf-8").splitlines()
+        assert len(trace_lines) == metadata["sample_sizes"]["events"]
+        assert len(trace_lines) > 0
+        parsed_traces = [json.loads(line) for line in trace_lines]
+        assert all(item["schema_version"] == 1 for item in parsed_traces)
+        assert {item["side"] for item in parsed_traces} == {"baseline", "candidate"}
+        assert all(item["run_id"].startswith("run-") for item in parsed_traces)
+        assert all(isinstance(item["event"]["seq"], int) for item in parsed_traces)
+
+        findings = json.loads(extracted["findings.json"])
+        assert findings["schema_version"] == 1
+        assert findings["experiment_id"] == experiment_id
+        assert len(findings["findings"]) == metadata["sample_sizes"]["findings"]
+        assert len(findings["findings"]) > 0
+        assert all(entry["run_id"].startswith("run-") for entry in findings["findings"])
+        assert all(entry["side"] in {"baseline", "candidate"} for entry in findings["findings"])
+
+        postmortem_md = extracted["postmortem.md"].decode("utf-8")
+        assert "# Guardrail Postmortem experiment postmortem" in postmortem_md
+        assert experiment_id in postmortem_md
+        assert "## Worked example" in postmortem_md
+        assert "## Actual findings" in postmortem_md
+        assert "Synthetic corpus only" in postmortem_md
+        readme_md = extracted["README.md"].decode("utf-8")
+        assert "Export schema version: 1" in readme_md
+        assert "## Verify hashes" in readme_md
+        assert "shasum -a 256 -c SHA256SUMS" in readme_md
+        assert "## Privacy and scope" in readme_md
+
+        status, missing_download, _ = _download(base, "/api/v1/exports/export-missing/download")
+        assert status == 404
+        artifact_path = server.exports_dir / str(first_export["artifact_name"])
+        artifact_path.write_bytes(b"tampered")
+        status, tampered_download, _ = _download(
+            base, f"/api/v1/exports/{first_export['export_id']}/download"
+        )
+        assert status == 409
+        assert b"checksum" in tampered_download.lower()
     finally:
         server.stop()

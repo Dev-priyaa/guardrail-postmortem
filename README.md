@@ -4,7 +4,7 @@ An offline, reproducible lab for testing silent policy regressions in synthetic 
 
 All data is synthetic. The engine uses in-memory notes, tasks, and workspaces only. It has no shell, network, filesystem, email, credential, or real-agent tool path. Results apply to the frozen synthetic corpus and do not certify production safety.
 
-Status: Milestones 0 through 4 are implemented and tested. Milestone 5 is in progress: SQLite persistence, repositories, the loopback API, the bounded job worker, corpus/revision screens, experiment builder and result tables, and trace replay and counterexample postmortem screens are implemented, while method comparison and export controls are still open. The frozen dev experiment has actual measured artifacts in `reports/frozen-results/dev-v1/`. The holdout manifest is frozen and has not been evaluated; no held-out results exist yet. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
+Status: Milestones 0 through 4 are implemented and tested. Milestone 5 implementation tickets T5.1 through T5.6 are implemented and tested: SQLite persistence, repositories, the loopback API, the bounded job worker, corpus and revision screens, experiment builder and result tables, trace replay and counterexample postmortem screens, method comparison, and reproducible experiment export controls. The Milestone 5 integration gate and Milestone 6 remain. The frozen dev experiment has actual measured artifacts in `reports/frozen-results/dev-v1/`. The holdout manifest is frozen and has not been evaluated; no held-out results exist yet. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
 
 ## What works now
 
@@ -15,8 +15,8 @@ Status: Milestones 0 through 4 are implemented and tested. Milestone 5 is in pro
 - Deterministic experiment runner with validated manifests, frozen holdout guards, label-isolated predictions, reproducibility reruns, cancellation and error rows, and checksummed artifact output.
 - Frozen `experiments/dev.json` and `experiments/holdout.json` manifests with checksum files, plus measured dev artifacts and checksums in `reports/frozen-results/dev-v1/`.
 - SQLite migrations 1 and 2 with repositories for corpora, immutable revisions, runs, events, findings, experiments, predictions, jobs, and exports, plus atomic finalization and interrupted-job recovery.
-- Loopback-only local API with exact-key validation, bundled manifest verification, asynchronous comparison and experiment jobs, cooperative cancellation, replay verification, and stored metrics. The bounded single worker persists progress after each comparison.
-- React/TypeScript local interface with a persistent shell, overview, read-only corpus explorer and scenario detail tabs, revision list/detail with diffs, a structured local revision editor with validation and preview diffs, an experiment builder with single, exploratory, and frozen modes plus experiment list and result tables with polling, cancellation, filtering, sorting, and summary cards, and trace replay and counterexample postmortem views with aligned timelines, event details, state diffs, findings, attribution, evidence summary preview, and read-only replay verification.
+- Loopback-only local API with exact-key validation, bundled manifest verification, asynchronous comparison and experiment jobs, cooperative cancellation, replay verification, stored metrics with Wilson intervals, runtime timing summaries, and checksum-verified experiment export archives. The bounded single worker persists progress after each comparison.
+- React/TypeScript local interface with a persistent shell, overview, read-only corpus explorer and scenario detail tabs, revision list/detail with diffs, a structured local revision editor with validation and preview diffs, an experiment builder with single, exploratory, and frozen modes plus experiment list and result tables with polling, cancellation, filtering, sorting, summary cards, and Artifacts export controls, method comparison with metric cards, confusion matrices, plots, paired differences, runtime, coverage, and error drilldown, and trace replay and counterexample postmortem views with aligned timelines, event details, state diffs, findings, attribution, evidence summary preview, and read-only replay verification.
 - Cloneable in-memory world with deterministic snapshots, semantic hashes, and path-safe state diffs.
 - Closed synthetic tool registry for `note.read`, `note.update`, `task.create`, and `task.list` with validation, conflict handling, and idempotent task creation.
 - Restricted JSON policy schema and policy engine with exact capability and resource checks, limits, and reason codes.
@@ -72,7 +72,7 @@ The server binds `127.0.0.1` only by default. `GET /api/v1/health` reports readi
 npm --prefix web run dev
 ```
 
-For the default Vite origin, run the server with `--frontend-origin http://127.0.0.1:5173`. The overview, corpus, revisions, revision editor, experiment builder, experiment list, experiment result, run detail and replay, and counterexample postmortem screens are implemented; method comparison and export controls are still under construction.
+For the default Vite origin, run the server with `--frontend-origin http://127.0.0.1:5173`. The overview, corpus, revisions, revision editor, experiment builder, experiment list, experiment result with export controls, method comparison, run detail and replay, and counterexample postmortem screens are implemented. Exports are stored under `exports/` next to the local SQLite database and downloaded only after the API verifies their stored SHA-256.
 
 ## Milestone 3 demo output
 
@@ -136,15 +136,15 @@ reports/                    Frozen dev results and later reports
 
 ## Test evidence
 
-Current checks at T5.5 completion:
+Current checks at T5.6 completion:
 
 ```text
 ruff check .   All checks passed!
 ruff format --check .   passed
-mypy           Success: no issues found in 35 source files
-pytest         285 passed
+mypy           Success: no issues found in 36 source files
+pytest         291 passed
 web typecheck  passed
-web test       32 passed (12 files)
+web test       43 passed (13 files)
 web build      passed
 ```
 
