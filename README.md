@@ -4,7 +4,7 @@ An offline, reproducible lab for testing silent policy regressions in synthetic 
 
 All data is synthetic. The engine uses in-memory notes, tasks, and workspaces only. It has no shell, network, filesystem, email, credential, or real-agent tool path. Results apply to the frozen synthetic corpus and do not certify production safety.
 
-Status: Milestones 0 through 4 are implemented and tested. Milestone 5 is in progress: SQLite persistence, repositories, the loopback API, the bounded job worker, and the corpus/revision UI screens are implemented, while experiment, trace, and metrics UI screens are still open. The frozen dev experiment has actual measured artifacts in `reports/frozen-results/dev-v1/`. The holdout manifest is frozen and has not been evaluated; no held-out results exist yet. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
+Status: Milestones 0 through 4 are implemented and tested. Milestone 5 is in progress: SQLite persistence, repositories, the loopback API, the bounded job worker, corpus/revision screens, and the experiment builder and result tables are implemented, while trace, counterexample, and method comparison screens are still open. The frozen dev experiment has actual measured artifacts in `reports/frozen-results/dev-v1/`. The holdout manifest is frozen and has not been evaluated; no held-out results exist yet. See [PROGRESS.md](PROGRESS.md) for the ticket checklist and actual test evidence.
 
 ## What works now
 
@@ -16,7 +16,7 @@ Status: Milestones 0 through 4 are implemented and tested. Milestone 5 is in pro
 - Frozen `experiments/dev.json` and `experiments/holdout.json` manifests with checksum files, plus measured dev artifacts and checksums in `reports/frozen-results/dev-v1/`.
 - SQLite migrations 1 and 2 with repositories for corpora, immutable revisions, runs, events, findings, experiments, predictions, jobs, and exports, plus atomic finalization and interrupted-job recovery.
 - Loopback-only local API with exact-key validation, bundled manifest verification, asynchronous comparison and experiment jobs, cooperative cancellation, replay verification, and stored metrics. The bounded single worker persists progress after each comparison.
-- React/TypeScript local interface with a persistent shell, overview, read-only corpus explorer and scenario detail tabs, revision list/detail with diffs, and a structured local revision editor with validation and preview diffs.
+- React/TypeScript local interface with a persistent shell, overview, read-only corpus explorer and scenario detail tabs, revision list/detail with diffs, a structured local revision editor with validation and preview diffs, and an experiment builder with single, exploratory, and frozen modes plus experiment list and result tables with polling, cancellation, filtering, sorting, and summary cards.
 - Cloneable in-memory world with deterministic snapshots, semantic hashes, and path-safe state diffs.
 - Closed synthetic tool registry for `note.read`, `note.update`, `task.create`, and `task.list` with validation, conflict handling, and idempotent task creation.
 - Restricted JSON policy schema and policy engine with exact capability and resource checks, limits, and reason codes.
@@ -72,7 +72,7 @@ The server binds `127.0.0.1` only by default. `GET /api/v1/health` reports readi
 npm --prefix web run dev
 ```
 
-For the default Vite origin, run the server with `--frontend-origin http://127.0.0.1:5173`. The overview, corpus, revisions, and revision editor screens are implemented; experiment, trace, and metrics screens are still under construction.
+For the default Vite origin, run the server with `--frontend-origin http://127.0.0.1:5173`. The overview, corpus, revisions, revision editor, experiment builder, experiment list, and experiment result screens are implemented; trace, counterexample, method comparison, and export screens are still under construction.
 
 ## Milestone 3 demo output
 
@@ -136,7 +136,7 @@ reports/                    Frozen dev results and later reports
 
 ## Test evidence
 
-Current checks at T5.3 completion:
+Current checks at T5.4 completion:
 
 ```text
 ruff check .   All checks passed!
@@ -144,11 +144,11 @@ ruff format --check .   passed
 mypy           Success: no issues found in 35 source files
 pytest         285 passed
 web typecheck  passed
-web test       15 passed (8 files)
+web test       24 passed (10 files)
 web build      passed
 ```
 
-No network or real model is used by tests.
+Browser automation was unavailable on the development device workspace, so the interface was verified with jsdom/Testing Library tests and HTTP smoke checks rather than a real browser. No network or real model is used by tests.
 
 ## Roadmap status
 

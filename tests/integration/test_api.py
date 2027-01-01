@@ -169,6 +169,17 @@ def test_api_health_corpus_and_revision_review(tmp_path: Path) -> None:
         assert status == 404
         assert unknown_stats["error"]["code"] == "NOT_FOUND"
 
+        status, pairs, _ = _request(
+            base, "GET", "/api/v1/corpora/guardrail-fixtures-v1/pairs?split=dev"
+        )
+        assert status == 200
+        assert len(pairs["items"]) == 25
+        first_pair = pairs["items"][0]
+        assert first_pair["seeds"] == [7, 19]
+        assert first_pair["candidate_revision_id"].startswith("rev-")
+        assert first_pair["split"] == "dev"
+        assert "rationale" in first_pair
+
         status, scenarios, _ = _request(
             base,
             "GET",

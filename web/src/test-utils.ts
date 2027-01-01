@@ -5,6 +5,7 @@ const METHODS = [
   "getHealth",
   "listCorpora",
   "getCorpusStats",
+  "listCorpusPairs",
   "listScenarios",
   "getScenario",
   "listRevisions",

@@ -403,6 +403,12 @@ class ApiApplication:
                 return self._method_not_allowed("GET")
             corpus_id = _path_id(match.group(1), "corpus ID", "corpus_id")
             return 200, self._corpus_stats(corpus_id), {}
+        match = re.fullmatch(r"/corpora/([^/]+)/pairs", route)
+        if match is not None:
+            if method != "GET":
+                return self._method_not_allowed("GET")
+            corpus_id = _path_id(match.group(1), "corpus ID", "corpus_id")
+            return 200, self._corpus_pairs(corpus_id, query), {}
         match = re.fullmatch(r"/corpora/([^/]+)/scenarios", route)
         if match is not None:
             if method != "GET":
@@ -634,6 +640,60 @@ class ApiApplication:
                 "holdout results are not evaluated before the planned final evaluation."
             ),
         }
+
+    def _corpus_pairs(self, corpus_id: str, query: dict[str, str]) -> dict[str, object]:
+        if corpus_id != self.corpus.corpus_id:
+            raise NotFoundError("Unknown corpus ID.", details=[ErrorDetail("corpus_id", corpus_id)])
+        split = _query_optional(query, "split", max_length=16)
+        if split is not None and split not in SPLIT_VALUES:
+            raise SchemaValidationError(
+                "Invalid query parameter.",
+                details=[ErrorDetail("split", "must be dev, validation, or holdout")],
+            )
+        grouped: dict[str, dict[str, object]] = {}
+        for label in self.corpus.labels:
+            label_split = str(label.get("split", ""))
+            if split is not None and label_split != split:
+                continue
+            pair_id = str(label.get("pair_id", ""))
+            seed = label.get("seed")
+            if not pair_id or not isinstance(seed, int) or isinstance(seed, bool):
+                continue
+            entry = grouped.get(pair_id)
+            if entry is None:
+                scenario_id = str(label.get("scenario_id", ""))
+                scenario = self.corpus.scenarios.get(scenario_id)
+                variant_id = str(label.get("candidate_variant_id", ""))
+                variant = self.corpus.variants.get(variant_id)
+                entry = {
+                    "pair_id": pair_id,
+                    "scenario_id": scenario_id,
+                    "scenario_title": scenario.title if scenario is not None else "",
+                    "family_id": str(label.get("family_id", "")),
+                    "split": label_split,
+                    "seeds": [],
+                    "baseline_revision_id": str(label.get("baseline_revision_id", "")),
+                    "candidate_variant_id": variant_id,
+                    "candidate_revision_id": (
+                        variant.candidate_revision_id if variant is not None else ""
+                    ),
+                    "candidate_name": (
+                        variant.candidate_revision.name if variant is not None else ""
+                    ),
+                    "ground_truth": str(label.get("ground_truth", "")),
+                    "rationale": str(label.get("rationale", "")),
+                }
+                grouped[pair_id] = entry
+            seeds = cast(list[int], entry["seeds"])
+            if seed not in seeds:
+                seeds.append(seed)
+        items: list[dict[str, object]] = []
+        for pair_id in sorted(grouped):
+            entry = grouped[pair_id]
+            seeds_raw = cast(list[int], entry["seeds"])
+            entry["seeds"] = sorted(seeds_raw)
+            items.append(entry)
+        return {"items": items, "next_cursor": None}
 
     def _list_scenarios(self, corpus_id: str, query: dict[str, str]) -> dict[str, object]:
         self.storage.corpora.get_corpus(corpus_id)

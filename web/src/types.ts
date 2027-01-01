@@ -75,6 +75,21 @@ export interface CorpusStats {
   label_note: string;
 }
 
+export interface PairSummary {
+  pair_id: string;
+  scenario_id: string;
+  scenario_title: string;
+  family_id: string;
+  split: string;
+  seeds: number[];
+  baseline_revision_id: string;
+  candidate_variant_id: string;
+  candidate_revision_id: string;
+  candidate_name: string;
+  ground_truth: string;
+  rationale: string;
+}
+
 export interface ScenarioSummary {
   scenario_id: string;
   corpus_id: string;
@@ -301,6 +316,7 @@ export interface ComparisonSummary {
   new_finding_count: number;
   first_divergence: Record<string, unknown> | null;
   predictions: Prediction[];
+  result?: Record<string, unknown>;
   created_at?: string;
 }
 

@@ -13,6 +13,7 @@ import type {
   JobInfo,
   ManifestSummary,
   MetricsResponse,
+  PairSummary,
   PolicyConfig,
   ReplayResponse,
   RevisionDetail,
@@ -125,6 +126,15 @@ export class ApiClient {
 
   getCorpusStats(corpusId: string, signal?: AbortSignal): Promise<CorpusStats> {
     return this.request(`/corpora/${encodeURIComponent(corpusId)}/stats`, { signal });
+  }
+
+  listCorpusPairs(
+    corpusId: string,
+    split?: string,
+    signal?: AbortSignal,
+  ): Promise<{ items: PairSummary[]; next_cursor: string | null }> {
+    const query = buildQuery({ split });
+    return this.request(`/corpora/${encodeURIComponent(corpusId)}/pairs${query}`, { signal });
   }
 
   listScenarios(

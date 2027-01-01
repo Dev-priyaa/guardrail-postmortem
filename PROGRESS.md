@@ -50,7 +50,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 - [x] T5.1 SQLite migrations and repositories
 - [x] T5.2 Local API and worker
 - [x] T5.3 UI shell, corpus, revisions
-- [ ] T5.4 Experiment builder and result tables
+- [x] T5.4 Experiment builder and result tables
 - [ ] T5.5 Trace and counterexample UI
 - [ ] T5.6 Metrics and exports
 
@@ -422,6 +422,18 @@ Added jsdom and Testing Library dev dependencies pinned in `web/package.json` an
 
 Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, `pytest`, `npm --prefix web run typecheck`, `npm --prefix web run test`, and `npm --prefix web run build`: 285 Python tests and 15 web tests passed. Browser automation was unavailable on this device workspace, so visual verification was not performed here.
 
+### T5.4 Experiment builder and result tables
+
+Added `GET /corpora/{id}/pairs` to expose public frozen pair metadata for the exploratory builder: pair ID, scenario ID and title, family, split, available seeds, baseline and candidate revision IDs, candidate variant ID and name, ground truth, and rationale. The endpoint accepts an optional `split` query limited to `dev`, `validation`, or `holdout` and rejects unknown corpora or split values.
+
+Implemented the experiment builder with three modes: single comparison with scenario, baseline, candidate, and seed selectors; exploratory batch with split-scoped pair selection, seed selection, method selection, bounded planned-count preview, and client-side validation before submission; and frozen evaluation with checksum-verified bundled manifests, read-only locked fields, corpus hash display, and a holdout run button that stays disabled when the API reports the holdout release guard is unmet. The builder disables duplicate submission, preserves query-provided selections, reports actionable API errors, and navigates to the persisted experiment on success.
+
+Implemented the experiment list with status filtering, pagination, reset filters, and links to detail pages. Implemented the experiment detail screen with header metadata, summary cards for planned versus completed counts, eligible and excluded labels, abstentions, new violations, task outcomes, and reproducibility checks. It polls active experiments until a terminal state or unmount, supports cancellation with request state, shows recorded errors and explicit partial warnings instead of an all-green banner, filters comparisons by family, result subset, and method prediction, sorts by pair ID or finding count, and provides Comparisons, Metrics, Manifest, and Artifacts tabs. Metrics and manifest content come from stored API data; the Artifacts tab remains a clearly labeled placeholder until export generation is implemented in T5.6.
+
+Added `NewExperimentScreen.test.tsx` and `ExperimentDetailScreen.test.tsx`. Web tests cover single comparison submission and duplicate-submit blocking, failed submit retry, exploratory batch plan validation, frozen manifest checksum verification and holdout blocking, manifest verification errors, summary cards, comparison filters, sorting, tabs, partial/error states without an all-green banner, cancellation state, and unknown experiment not-found handling.
+
+Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, `pytest`, `npm --prefix web run typecheck`, `npm --prefix web run test`, and `npm --prefix web run build`: 285 Python tests and 24 web tests across 10 files passed. Browser automation was unavailable on this device workspace (the paired device has no Chrome runtime), so visual verification was not performed here.
+
 ## Remaining work
 
 Milestones 5 and 6. See the checklist above. Development-split measurements exist in `reports/frozen-results/dev-v1/`; no held-out results exist yet.
@@ -453,6 +465,8 @@ Milestone 4 final commit `09d223d798936e31df92c46782b62e14019d3d68` is pushed to
 Milestone 5 T5.1 commit `cc888319cc67e46946b5e4bc2f92353282226dcf` is pushed to `origin/main`. GitHub Actions CI run `53171162931` passed for that commit: Python job passed (lint, format, typecheck, 277 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 1 test, build).
 
 Milestone 5 T5.2 commit `575564cbe19a04bb18938308748db4e88faec997` is pushed to `origin/main`. GitHub Actions CI run `53172750845` passed for that commit: Python job passed (lint, format, typecheck, 285 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 1 test, build).
+
+Milestone 5 T5.3 commit `683743f1a678d7a513c7fa4c807db48a8376fb70` is pushed to `origin/main`. GitHub Actions CI run `53174183843` passed for that commit: Python job passed (lint, format, typecheck, 285 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 15 tests, build).
 
 ## Blockers
 

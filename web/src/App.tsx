@@ -13,6 +13,9 @@ import {
 } from "./router";
 import { ComparisonScreen } from "./screens/ComparisonScreen";
 import { CorpusScreen } from "./screens/CorpusScreen";
+import { ExperimentDetailScreen } from "./screens/ExperimentDetailScreen";
+import { ExperimentsScreen } from "./screens/ExperimentsScreen";
+import { NewExperimentScreen } from "./screens/NewExperimentScreen";
 import { OverviewScreen } from "./screens/OverviewScreen";
 import { RevisionDetailScreen } from "./screens/RevisionDetailScreen";
 import { RevisionEditorScreen } from "./screens/RevisionEditorScreen";
@@ -210,24 +213,11 @@ export default function App({
       case "comparison":
         return <ComparisonScreen client={client} route={route} />;
       case "new-experiment":
-        return (
-          <PlaceholderScreen title="New Experiment">
-            The experiment builder is part of the next milestone step. Use the Overview worked
-            example to queue a comparison through the local API.
-          </PlaceholderScreen>
-        );
+        return <NewExperimentScreen client={client} route={route} navigate={navigate} />;
       case "experiments":
-        return (
-          <PlaceholderScreen title="Experiments">
-            Experiment browsing and result tables are part of the next milestone step.
-          </PlaceholderScreen>
-        );
+        return <ExperimentsScreen client={client} route={route} navigate={navigate} />;
       case "experiment":
-        return (
-          <PlaceholderScreen title="Experiment results">
-            Experiment progress and result tables are part of the next milestone step.
-          </PlaceholderScreen>
-        );
+        return <ExperimentDetailScreen client={client} route={route} />;
       case "method-comparison":
         return (
           <PlaceholderScreen title="Method Comparison">
