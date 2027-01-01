@@ -53,6 +53,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 - [x] T5.4 Experiment builder and result tables
 - [x] T5.5 Trace and counterexample UI
 - [x] T5.6 Metrics and exports
+- [x] Milestone 5 integration and acceptance gate
 
 ### Milestone 6: independent final evaluation and presentation
 
@@ -458,13 +459,21 @@ Added `tests/unit/test_exports.py` and API integration coverage for CSV formula 
 
 Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, `pytest`, `npm --prefix web run typecheck`, `npm --prefix web run test`, and `npm --prefix web run build`: 291 Python tests and 43 web tests across 13 files passed. Browser automation was unavailable on this device workspace, so visual verification was not performed here.
 
+### Milestone 5 integration and acceptance gate
+
+Extended the loopback API export integration test with direct SQLite storage assertions: the downloaded archive's `comparisons.csv` row count and `predictions.csv` row count match stored comparisons and predictions, exported confusion counts and metric rates match stored experiment metrics, and the stored export record and artifact bytes match the downloaded SHA-256. Existing tests cover migration idempotence, injected transaction rollback, API schema and origin validation, cooperative cancellation, duplicate active jobs, interrupted recovery, export path confinement, missing artifact 404, tampered artifact 409, and deterministic repeated-export digests. Web tests cover route and shell focus behavior, accessible tab and timeline keyboard navigation, filtering, cancellation, partial-result warnings, method comparison drilldowns, and artifact export states. Full Python lint, format, typecheck, tests, web typecheck, web tests, and production build pass with the counts above.
+
+Browser automation was unavailable on this device workspace (the paired device has no Chrome runtime), so a live browser walkthrough and visual screenshot capture were not performed. Verification used the real loopback HTTP server in integration tests, jsdom/Testing Library keyboard and accessibility tests, and the production build. This environment limitation is recorded rather than claiming an unperformed browser demo.
+
+Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, `pytest`, `npm --prefix web run typecheck`, `npm --prefix web run test`, and `npm --prefix web run build`: 291 Python tests and 43 web tests across 13 files passed.
+
 ## Remaining work
 
-Milestone 5 integration gate and Milestone 6. See the checklist above. Development-split measurements exist in `reports/frozen-results/dev-v1/`; no held-out results exist yet.
+Milestone 6. See the checklist above. Development-split measurements exist in `reports/frozen-results/dev-v1/`; no held-out results exist yet.
 
 ## Design decisions
 
-Decisions are recorded in `docs/decisions.md` as they are made. Milestones 1 through 4 use an in-memory engine and JSON artifacts only. The CLI `--db` option is reserved for Milestone 5 SQLite persistence.
+Decisions are recorded in `docs/decisions.md` as they are made. Milestones 1 through 4 use an in-memory engine and JSON artifacts. Milestone 5 adds SQLite persistence, the loopback API, the bounded worker, the local React interface, and export archives; `init` and `serve` persist to SQLite while the demo, compare, postmortem, and evaluate commands still run in memory.
 
 ## Publication
 
@@ -495,6 +504,8 @@ Milestone 5 T5.3 commit `683743f1a678d7a513c7fa4c807db48a8376fb70` is pushed to 
 Milestone 5 T5.4 commit `2340c08d2202384f3933610f81fc3e882b037374` is pushed to `origin/main`. GitHub Actions CI run `53174836473` passed for that commit: Python job passed (lint, format, typecheck, 285 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 24 tests, build).
 
 Milestone 5 T5.5 commit `e0a02965c7b411c7096d2d847abc1db3762a571f` is pushed to `origin/main`. GitHub Actions CI run `53176087841` passed for that commit: Python job passed (lint, format, typecheck, 285 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 32 tests, build).
+
+Milestone 5 T5.6 commit `d83939dd4b240638c83057c6fd008b74b4dfa5d6` is pushed to `origin/main`. GitHub Actions CI run `53177889621` passed for that commit: Python job passed (lint, format, typecheck, 291 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 43 tests, build).
 
 ## Blockers
 

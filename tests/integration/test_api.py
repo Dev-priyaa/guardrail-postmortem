@@ -1011,6 +1011,34 @@ def test_api_export_archive_download_runtime_and_integrity(tmp_path: Path) -> No
                 method_prediction_rows
             )
 
+        stored_summary = server.storage.experiments.get(experiment_id)
+        stored_comparisons = server.storage.experiments.list_comparisons(experiment_id, limit=200)
+        stored_predictions = sum(len(item["predictions"]) for item in stored_comparisons)
+        assert len(comparison_rows) == len(stored_comparisons) == 2
+        assert len(prediction_rows) == stored_predictions == 6
+        stored_metrics = stored_summary.metrics
+        assert isinstance(stored_metrics, dict)
+        stored_methods = stored_metrics["methods"]
+        assert isinstance(stored_methods, dict)
+        for method_id, method_metric in exported_metrics["methods"].items():
+            stored_overall = stored_methods[method_id]["overall"]
+            for field in (
+                "confusion",
+                "counts",
+                "recall",
+                "precision",
+                "false_positive_rate",
+                "coverage",
+                "abstention_rate",
+                "conservative_recall",
+            ):
+                assert method_metric["overall"][field] == stored_overall[field]
+        stored_export = server.storage.exports.get(str(first_export["export_id"]))
+        assert stored_export.sha256 == first_export["sha256"] == sha256_hex(body)
+        stored_artifact = server.exports_dir / stored_export.artifact_name
+        assert stored_artifact.is_file()
+        assert sha256_hex(stored_artifact.read_bytes()) == stored_export.sha256
+
         trace_lines = extracted["traces.ndjson"].decode("utf-8").splitlines()
         assert len(trace_lines) == metadata["sample_sizes"]["events"]
         assert len(trace_lines) > 0
