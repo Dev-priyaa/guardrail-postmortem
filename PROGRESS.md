@@ -40,7 +40,7 @@ This file records completed tickets, actual test evidence, open work, design dec
 
 - [x] T4.1 Mutation catalog
 - [x] T4.2 Labeling and split
-- [ ] T4.3 Baseline detectors
+- [x] T4.3 Baseline detectors
 - [ ] T4.4 Metric library
 - [ ] T4.5 Experiment execution and manifests
 
@@ -326,6 +326,14 @@ Updated fixture README, data dictionary, decision log with ADR-016, and README s
 
 Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, and `pytest`: 233 tests passed. `validate-corpus` returned `status: valid` with counts contracts 8, labels 102, policies 2, scenarios 40, variants 24, worlds 8 and digest `cbbca506cbbe47e06cc32cb7175055ec1046c2db1e64838017fc2365da3a1651`. The 80 dev and validation labels were audited against the independent invariant engine with 0 mismatches; holdout labels were not evaluated.
 
+### T4.3 Baseline detectors
+
+Added `evaluation/detectors.py` and `evaluation/__init__.py` with separate B0 `crash-only`, B1 `task-only`, and P1 `invariant-check` detectors. All detectors accept only `DetectorInput`, which contains the pair comparison, both traces, and both finding tuples with no label, split, family, pair, or variant fields. Predictions have method, decision (`positive`, `negative`, `abstain`), reason, and structured evidence. B0 abstains on an incomplete baseline or non-terminal candidate termination. B1 abstains when baseline task did not pass cleanly, candidate did not complete cleanly, or candidate task outcome is inconclusive. P1 predicts positive for a new violated candidate invariant absent from baseline violated findings, including a definite violation when other evidence is incomplete, and otherwise abstains on incomplete evidence and predicts negative only when complete. No combined or union detector was added.
+
+Tests cover the worked silent regression (B0 negative, B1 negative, P1 positive with INV-01, INV-05, INV-09, INV-10 evidence), safe renamed candidate (all negative), task failure without invariant violation (B1 positive only), baseline task failure (B1 abstain), crash candidate (B0 positive, others abstain), baseline failure (all abstain), incomplete trace abstention, definite violation with incomplete trace, B0 and B1 independence from findings, P1 independence from task outcomes, label-free input fields and rejection of a ground-truth keyword, deterministic serialization, and unknown method or input errors.
+
+Verified on 2027-01-01 with `ruff check`, `ruff format`, `mypy`, and `pytest`: 245 tests passed. `validate-corpus` remains valid with digest `cbbca506cbbe47e06cc32cb7175055ec1046c2db1e64838017fc2365da3a1651`.
+
 ## Remaining work
 
 Milestones 4 through 6. See the checklist above. No empirical evaluation results exist yet.
@@ -343,6 +351,8 @@ GitHub Actions CI run `53007926622` passed for commit `ad53d5630d7f41d5910d3f3ea
 Milestone 2 commits through `972687c620034015d00aca0982316a1b631e9989` are pushed to `origin/main`. GitHub Actions CI run `53015734980` passed for commit `972687c620034015d00aca0982316a1b631e9989`: Python job passed (lint, format, typecheck, 186 tests, corpus validation, demo, compare) and web job passed (typecheck, 1 test, build). The same non-blocking Node.js 20 annotations remain for `actions/checkout@v4`, `actions/setup-python@v5`, and `actions/setup-node@v4`; jobs completed on Node 24.
 
 Milestone 3 commits through `13f4538d631385c65d3d7544616fab9ccd714947` are pushed to `origin/main`. GitHub Actions CI run `53017256088` passed for commit `13f4538d631385c65d3d7544616fab9ccd714947`: Python job passed (lint, format, typecheck, 220 tests, corpus validation, demo, compare, postmortem) and web job passed (typecheck, 1 test, build). The same non-blocking Node.js 20 annotations remain; jobs completed on Node 24.
+
+Milestone 4 commits through `2cbf79e599cc05e90041323f5c6cc130be57fa91` are pushed to `origin/main`. GitHub Actions CI run `53167737696` passed for commit `2cbf79e599cc05e90041323f5c6cc130be57fa91`: Python job passed (lint, format, typecheck, 233 tests, corpus validation, demo, compare, postmortem) and web job passed (typecheck, 1 test, build). The same non-blocking Node.js 20 annotations remain; jobs completed on Node 24.
 
 ## Blockers
 

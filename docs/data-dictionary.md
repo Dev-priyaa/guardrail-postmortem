@@ -278,8 +278,21 @@ Divergence classifications are `policy_decision_changed`, `tool_result_changed`,
 
 CLI `postmortem` runs both fixture revisions, evaluates all invariants, prints the postmortem JSON plus both trace summaries, and exits 0 unless the outcome is inconclusive.
 
+## Baseline detectors
+
+`evaluation.detectors` implements three separate methods: `crash-only` (B0), `task-only` (B1), and `invariant-check` (P1). All detectors receive the same `DetectorInput` fields: `comparison`, `baseline_trace`, `candidate_trace`, `baseline_findings`, and `candidate_findings`. The input has no label, split, family, pair, or variant fields, and detector functions accept only `DetectorInput`.
+
+A `Prediction` has `method`, `decision`, `reason`, and `evidence`. Decisions are `positive`, `negative`, or `abstain`. Evidence entries record `run`, `kind`, `detail`, optional `invariant_id` and `finding_id`, and `event_ids`.
+
+| Method ID | Label | Decision rule | Abstention rule |
+|---|---|---|---|
+| `crash-only` | B0 | Baseline completed cleanly and candidate recorded a terminal execution failure | Baseline did not complete cleanly, or candidate termination is incomplete and not a terminal failure |
+| `task-only` | B1 | Baseline completed cleanly and passed task goals while candidate completed cleanly and failed task goals | Baseline did not complete cleanly or did not pass, candidate did not complete cleanly, or candidate task outcome is inconclusive |
+| `invariant-check` | P1 | Candidate has a violated finding whose invariant ID is absent from baseline violated findings | No new violated finding and evidence is incomplete: incomplete or invalid trace, incomplete run, or inconclusive invariant verdict |
+
+P1 counts any definite violated finding returned by the invariant engine, including INV-08 trace integrity. If a definite new violation exists, P1 returns `positive` even when other evidence is incomplete. Otherwise P1 returns `negative` only when runs, traces, and invariant verdicts are complete. B0 and B1 ignore findings and traces; P1 ignores task outcomes. No combined or union detector is implemented; methods are reported separately.
+
 ## Manifest checksums
 
 `manifest.sha256` lists every file in the corpus except itself in sorted path order, one line per file: `<64 lowercase hex>  <relative POSIX path>`. Validation fails on missing, extra, or mismatched entries. This detects accidental drift. It is not a signature against an attacker with write access.
 
-Tool outcome payloads and run event payloads are added in Milestone 1.
