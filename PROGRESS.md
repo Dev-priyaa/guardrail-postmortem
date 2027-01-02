@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 
 This file records completed tickets, actual test evidence, open work, design decisions, and blockers. Development-split measurements exist in `reports/frozen-results/dev-v1/` and the single held-out evaluation result exists in `reports/frozen-results/holdout-v1/`. Every number below comes from a command run in this workspace.
 
@@ -550,6 +550,8 @@ Milestone 6 T6.2 commit `b382dc1a266a46f05cf79c80c275edf3850b3f59` is pushed to 
 
 Milestone 6 T6.3 commit `7af061241e8f8fb7aef7392262d2630e612c3317` is pushed to `origin/main`. GitHub Actions CI run `53178942984` passed for that commit: Python job passed (lint, format, typecheck, 293 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 44 tests, build).
 
+Milestone 6 T6.4 commit `1933f89db296a3dfb3dcfeb6e995707ca2af9287` is pushed to `origin/main`. GitHub Actions CI run `53179248246` passed for that commit: Python job passed (lint, format, typecheck, 293 tests, corpus validation, demo, compare, postmortem, frozen dev experiment) and web job passed (typecheck, 44 tests, build).
+
 ## Blockers
 
-None. Milestones 5 and 6 remain open work, not blockers.
+None. Milestones 0 through 6 are complete. Browser automation was unavailable on this device workspace, so live-browser screenshots and video were not produced; interface verification used jsdom/Testing Library tests, loopback HTTP integration tests, and the production build.
